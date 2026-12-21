@@ -39,7 +39,8 @@
       "annoy",
       "nndescent",
       "exhaustive",
-      "ivf"
+      "ivf",
+      "pipnn"
     )
   )
   assertNnParams(nn_params)
@@ -51,31 +52,7 @@
   final_params[["spread"]] <- spread
   final_params[["knn_method"]] <- knn_method
 
-  # determine n_epochs if not specified; SGD drops to 200 on large data like
-  # umap-learn, Adam always gets 500
-  if (is.null(final_params$n_epochs)) {
-    sgd <- final_params$optimiser %in% c("sgd", "sgd_parallel")
-    if (sgd && n > 10000L) {
-      if (.verbose) {
-        message(
-          "Using n_epochs = 200 (dataset >10k samples with an SGD optimiser)"
-        )
-      }
-      final_params$n_epochs <- 200L
-    } else {
-      if (.verbose) {
-        message(
-          "Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)"
-        )
-      }
-      final_params$n_epochs <- 500L
-    }
-  } else {
-    if (.verbose) {
-      message(
-        "Using user defined n_epochs"
-      )
-    }
+  if (!is.null(final_params$n_epochs)) {
     final_params$n_epochs <- as.integer(final_params$n_epochs)
   }
 
@@ -107,8 +84,8 @@
 #' @param spread Numeric. Effective scale of embedded points. Determines the
 #' scale at which embedded points will be spread out. Defaults to `1.0`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"nndescent"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param umap_params Named list. UMAP algorithm parameters, see
@@ -145,7 +122,8 @@ umap <- function(
     "hnsw",
     "annoy",
     "exhaustive",
-    "ivf"
+    "ivf",
+    "pipnn"
   ),
   nn_params = params_nn(),
   umap_params = params_umap(),

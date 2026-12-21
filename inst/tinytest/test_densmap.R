@@ -261,7 +261,7 @@ expect_equal(
 
 ### n_epochs resolution is inherited from umap ---------------------------------
 
-expect_equal(
+expect_null(
   current = .prepare_densmap_params(
     n = 50000L,
     min_dist = 0.5,
@@ -272,14 +272,7 @@ expect_equal(
     dens_params = params_densmap(),
     .verbose = FALSE
   )$n_epochs,
-  target = 200L,
-  info = "n_epochs resolution is inherited from .prepare_umap_params"
-)
-
-expect_equal(
-  current = prep_composed$n_epochs,
-  target = 500L,
-  info = "n_epochs defaults to 500 for the adam_parallel/small data case"
+  info = "NULL n_epochs is passed through for manifolds-rs to resolve"
 )
 
 ### defaults -------------------------------------------------------------------

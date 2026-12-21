@@ -140,8 +140,9 @@ ggplot(
   ggtitle("Diffusion maps on clustered data")
 ```
 
-You can typically read off cluster identity from the discrete positions, but
-any internal structure within each cluster is gone. If this is what your data
+In two dimensions only a few clusters get a position of their own, the rest
+sit on top of each other at the origin, and any internal structure within each
+cluster is gone. If this is what your data
 looks like, reach for t-SNE, UMAP or PaCMAP instead.
 
 ### Swiss roll

@@ -28,3 +28,4 @@
 ^CRAN-SUBMISSION$
 ^inst/params$
 ^\.git$
+^AGENTS\.md$

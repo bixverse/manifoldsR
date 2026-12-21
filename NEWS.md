@@ -1,3 +1,27 @@
+# manifoldsR 0.8.0
+
+## Breaking changes
+
+Expect different coordinates than 0.7.0 at the same seed for every method that
+builds a kNN graph or uses the spectral initialisation, and different clusters
+from `kmeans_cluster()` with up to 200 centroids.
+
+- manifolds-rs 0.13.0, evoc-rs 0.10.0, ann-search-rs 0.15.0 and bixverse-r
+  0.15.0.
+- UMAP and densMAP with `n_epochs = NULL` run 500 epochs up to 10,000 samples
+  and 200 above for every optimiser. Adam used to stay at 500.
+
+## Features
+
+- `"pipnn"` kNN backend for every method, a lower-memory alternative to
+  NN-Descent. `params_nn()` gains `pipnn_r` and `pipnn_ef_search`.
+- `params_umap()`: `optimiser = "ibumap"` and `"ibumap_moments"`, ibUMAP's FFT
+  field repulsion in place of negative sampling. 2D UMAP only.
+
+## Other
+
+- Repository and website moved to the bixverse GitHub organisation.
+
 # manifoldsR 0.7.0
 
 ## Breaking changes

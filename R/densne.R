@@ -71,8 +71,8 @@
 #' forward and three inverse FFTs per epoch instead of four each). Defaults to
 #' `"bh"`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"ivf"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param tsne_params Named list. t-SNE algorithm parameters, see
@@ -108,7 +108,8 @@ densne <- function(
     "hnsw",
     "annoy",
     "nndescent",
-    "exhaustive"
+    "exhaustive",
+    "pipnn"
   ),
   nn_params = params_nn(),
   tsne_params = params_tsne(),
@@ -141,7 +142,7 @@ densne <- function(
   )
   checkmate::assertChoice(
     knn_method,
-    c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "exhaustive", "ivf")
+    c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "exhaustive", "ivf", "pipnn")
   )
   assertNnParams(nn_params)
   assertTsneParams(tsne_params)

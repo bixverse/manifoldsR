@@ -1,11 +1,26 @@
-## Submission
+## Update
 
-First submission.
+This is an update from 0.5.0 to 0.8.0. Versions 0.6.0 and 0.7.0 were only
+released on GitHub and r-universe. User-visible changes since 0.5.0:
+
+- New `ncvis()` and `localmap()` embeddings, a PiPNN nearest neighbour
+  backend and the ibUMAP optimisers for `umap()`.
+- `kmeans_cluster()` defaults to e-means; `method = "full"` is deprecated in
+  favour of `"lloyd"`.
+- Everything runs in `f32`: the `use_high_precision` argument is gone, and
+  `params_nn()` dropped three arguments.
+- Newer versions of the Rust crates change results at the same seed for most
+  methods. NEWS.md lists the details.
+- The repository and website moved from the GregorLueg GitHub account to the
+  bixverse organisation. The maintainer is unchanged.
+
+## Reverse dependencies
+
+None on CRAN.
 
 ## Rust
 
-The package wraps the Rust crates 'manifolds-rs', 'ann-search-rs' and
-'evoc-rs' via 'extendr'. It follows the CRAN guidance for Rust packages:
+The setup is the same as in 0.5.0:
 
 - All crates are vendored in `src/rust/vendor.tar.xz` (xz compressed) and the
   build runs `cargo build --offline -j 2`, so nothing is downloaded at install.
@@ -14,24 +29,19 @@ The package wraps the Rust crates 'manifolds-rs', 'ann-search-rs' and
 - The rustc and cargo versions are printed by `configure` before compilation.
 - Authors and licences of all vendored crates are in `inst/AUTHORS` and
   referenced from the `Authors@R` and `Copyright` fields.
-- The helper binary that regenerates the R wrappers only builds during
-  development (under roxygen2), never at install, which keeps link paths short
-  on Windows.
 - Rayon's thread pool is capped at two threads when `_R_CHECK_LIMIT_CORES_` is
   set, unless the user already set `RAYON_NUM_THREADS`.
 
-The tarball is 7.9 MB, almost all of it the vendored crates (`vendor.tar.xz`
-is 7.3 MB after dropping crates that only compile on platforms CRAN does not
-build for, and unused Win32 bindings in 'windows-sys').
+The tarball is 8.8 MB, almost all of it the vendored crates
+(`vendor.tar.xz` is 8.1 MB).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+TODO: rerun once the repository has moved. The local run (macOS arm64,
+`--as-cran --no-manual`) gave 0 errors, 1 warning (no `checkbashisms` on that
+machine) and 1 note: the new bixverse URLs, which 404 until the move.
 
-- New submission.
-- Possibly misspelled words in DESCRIPTION: McInnes, van der Maaten, Narayan
-  and Jacomy are author names; UMAP, SNE, densMAP, PHATE, PaCMAP, EVoC and
-  ForceAtlas are method names; "neighbour" is British spelling.
+- TODO: GitHub Actions and win-builder after the move to the bixverse org.
 
-The installed size is 18.1 MB, of which `libs` is 17.3 MB: the statically
+The installed size is 20.9 MB, of which `libs` is 20.0 MB: the statically
 linked Rust library.

@@ -1,11 +1,11 @@
 # manifoldsR <img src="man/figures/logo.png" align="right" height="138" alt="manifoldsR logo" />
 
-[![r_package](https://img.shields.io/github/r-package/v/GregorLueg/manifoldsR?label=R_package&color=orange)](https://github.com/GregorLueg/manifoldsR/blob/main/DESCRIPTION)
+[![r_package](https://img.shields.io/github/r-package/v/bixverse/manifoldsR?label=R_package&color=orange)](https://github.com/bixverse/manifoldsR/blob/main/DESCRIPTION)
 [![CRAN status](https://www.r-pkg.org/badges/version/manifoldsR)](https://CRAN.R-project.org/package=manifoldsR)
-[![manifoldsR status badge](https://gregorlueg.r-universe.dev/manifoldsR/badges/version)](https://gregorlueg.r-universe.dev/manifoldsR)
-[![CI](https://github.com/GregorLueg/manifoldsR/actions/workflows/R-cmd-check.yml/badge.svg)](https://github.com/GregorLueg/manifoldsR/actions/workflows/R-cmd-check.yml)
+[![manifoldsR status badge](https://bixverse.r-universe.dev/manifoldsR/badges/version)](https://bixverse.r-universe.dev/manifoldsR)
+[![CI](https://github.com/bixverse/manifoldsR/actions/workflows/R-cmd-check.yml/badge.svg)](https://github.com/bixverse/manifoldsR/actions/workflows/R-cmd-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![pkgdown](https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github)](https://gregorlueg.github.io/manifoldsR/)
+[![pkgdown](https://img.shields.io/badge/pkgdown-website-1b5e9f?logo=github)](https://bixverse.github.io/manifoldsR/)
 [![extendr](https://img.shields.io/badge/extendr-^0.9.0-276DC2)](https://extendr.rs/extendr/extendr_api/)
 
 **Rust-accelerated** manifold learning methods with R bindings. For the 
@@ -22,7 +22,7 @@ reduction techniques:
 
 - **UMAP** (Uniform Manifold Approximation and Projection with various 
   optimisers which makes this fast, including the umap-learn 0.6 Adam and
-  recursive initialisation.)
+  recursive initialisation, and ibUMAP's FFT field repulsion.)
 - **t-SNE** (t-Distributed Stochastic Neighbor Embedding - Barnes-Hut, 
   quick-and-dirty Barnes-Hut and FFT-accelerated Interpolation-based versions)
 - **PHATE** (Potential of Heat-diffusion for Affinity-based Trajectory 
@@ -41,7 +41,7 @@ The core algorithms are implemented purely in Rust without any kernel switching
 for speed while providing user-friendly R interfaces. The optimisations here
 make them in parts substantially faster than other libraries typically used
 in the R ecosystem to run these methods. The backbone here are the Rust crates
-that enable [approximate nearest neighbour searches](https://github.com/GregorLueg/ann-search-rs) and the underlying [manifold learning methods](https://github.com/GregorLueg/manifolds-rs).</br>
+that enable [approximate nearest neighbour searches](https://github.com/bixverse/ann-search-rs) and the underlying [manifold learning methods](https://github.com/bixverse/manifolds-rs).</br>
 The underlying philosophy is to strip out most additional features and focus
 on the core mechanics and make them as fast as possible, avoid abstraction 
 layers and indirection wherever possible and let llvm do its magic to generate
@@ -97,7 +97,7 @@ Want the latest development version? Grab it from
 # Install from r-universe (pre-compiled)
 install.packages(
   'manifoldsR', 
-  repos = c('https://gregorlueg.r-universe.dev', 'https://cloud.r-project.org')
+  repos = c('https://bixverse.r-universe.dev', 'https://cloud.r-project.org')
 )
 ```
 
@@ -105,13 +105,13 @@ Or install from source. That will compile all of the Rust crates from scratch.
 
 ```r
 # Install from source
-remotes::install_github("GregorLueg/manifoldsR")
+remotes::install_github("bixverse/manifoldsR")
 ```
 
 ## How to use the package ... ?
 
-Please check out the [website](https://gregorlueg.github.io/manifoldsR/index.html)
-and associated vignettes. Changelog can be found [here](https://github.com/GregorLueg/manifoldsR/blob/main/NEWS.md).
+Please check out the [website](https://bixverse.github.io/manifoldsR/index.html)
+and associated vignettes. Changelog can be found [here](https://github.com/bixverse/manifoldsR/blob/main/NEWS.md).
 
 ## Roadmap
 

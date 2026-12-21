@@ -116,6 +116,8 @@ where
             .unwrap_or("emeans"),
     );
 
+    let (pipnn, pipnn_ef_search) = crate::utils::get_params_pipnn(&nn_params);
+
     Ok(NearestNeighbourParamsEvoc {
         dist_metric,
         n_tree,
@@ -129,6 +131,8 @@ where
         n_list,
         n_probes,
         k_means,
+        pipnn,
+        pipnn_ef_search,
     })
 }
 

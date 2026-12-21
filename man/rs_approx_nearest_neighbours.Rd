@@ -13,7 +13,7 @@ rs_approx_nearest_neighbours(data, k, ann_method, nn_params, seed, verbose)
 \item{k}{Integer. Number of neighbours to return}
 
 \item{ann_method}{String. Which of the methods to use. One of
-\code{c("exhaustive", "kmknn", "balltree", "annoy", "hnsw", "nndescent", "ivf")}}
+\code{c("exhaustive", "kmknn", "balltree", "annoy", "hnsw", "nndescent", "ivf", "pipnn")}}
 
 \item{nn_params}{Named list. Contains the nearest neighbour parameters, see
 \code{\link[=params_nn]{params_nn()}}.}

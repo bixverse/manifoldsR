@@ -57,6 +57,20 @@ spec_nn <- param_spec(
         "more even partitions than Lloyd's, so IVF may need a higher",
         "`n_probes` for the same recall."
       )
+    ),
+    pipnn_r = p_int(
+      NULL,
+      range = "[1,)",
+      null_ok = TRUE,
+      doc = "Maximum out-degree of the PiPNN graph. If `NULL`, uses `32`."
+    ),
+    pipnn_ef_search = p_int(
+      64L,
+      range = "[1,)",
+      doc = paste(
+        "Beam width of the PiPNN self-query. Higher means better recall and",
+        "a slower search."
+      )
     )
   )
 )
@@ -89,8 +103,8 @@ spec_umap <- param_spec(
       range = "[1,)",
       null_ok = TRUE,
       doc = paste(
-        "Number of optimisation epochs. If `NULL`, resolved downstream based",
-        "on data size."
+        "Number of optimisation epochs. If `NULL`, uses `500` up to 10,000",
+        "samples and `200` above, as umap-learn and uwot."
       )
     ),
     neg_sample_rate = p_int(
@@ -100,12 +114,24 @@ spec_umap <- param_spec(
     gamma = p_dbl(1.0, doc = "Repulsion strength."),
     optimiser = p_choice(
       "adam_parallel",
-      c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06"),
+      c(
+        "adam_parallel",
+        "sgd",
+        "sgd_parallel",
+        "adam",
+        "adam_v06",
+        "ibumap",
+        "ibumap_moments"
+      ),
       doc = paste(
         "The optimiser. `\"sgd_parallel\"` is lock-free (Hogwild!) and not",
         "reproducible run to run with more than one thread. `\"adam_v06\"` is",
         "the Adam of umap-learn 0.6, meant to pair with",
-        "`init = \"recursive\"`. UMAP only, not densMAP."
+        "`init = \"recursive\"`. `\"ibumap\"` replaces negative sampling",
+        "with ibUMAP's dense repulsive field on an FFT grid,",
+        "`\"ibumap_moments\"` is the paper's own form of that field; both 2D",
+        "only. `\"adam_v06\"` and the ibUMAP optimisers are UMAP only, not",
+        "densMAP."
       )
     ),
     init = p_choice(

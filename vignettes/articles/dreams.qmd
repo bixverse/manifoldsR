@@ -168,8 +168,9 @@ ggplot(
 ```
 
 PCA gets the four supergroups in the right places and smears the subclusters
-within them. t-SNE separates all 16 subclusters cleanly, and then scatters
-them over the plane with no regard for which supergroup they belong to.
+within them. t-SNE separates all 16 subclusters cleanly, but only loosely
+keeps the supergroups together: subclusters of one supergroup drift apart with
+other supergroups in between.
 DREAMS keeps the 16 subclusters separated and keeps each supergroup together.
 
 ```{r}
@@ -316,7 +317,7 @@ ggplot(
 ```
 
 Mixed bag. The branch order along the main stem follows PHATE, where t-SNE
-just piles branches 3 and 5 on top of each other. But the long PHATE tips of
+piles branches 4 and 5 on top of each other. But the long PHATE tips of
 branches 2 and 5 tear off into separate islands. That's DREAMS itself, not
 this implementation: the authors' openTSNE fork breaks the same two branches
 into the same number of pieces on this data, with a PCA reference as well. At

@@ -11,7 +11,8 @@ ncvis(
   k = 15L,
   min_dist = 0.001,
   spread = 1,
-  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf"),
+  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf",
+    "pipnn"),
   nn_params = params_nn(),
   ncvis_params = params_ncvis(),
   seed = 42L,
@@ -40,8 +41,8 @@ fits the \code{a} and \code{b} of the kernel like in UMAP. Must be >= 0. Default
 \code{b} of the kernel. Defaults to \code{1.0}.}
 
 \item{knn_method}{Character. (Approximate) Nearest neighbour method to use.
-One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"}, \code{"ivf"}
-or \code{"exhaustive"}. Defaults to \code{"nndescent"}.}
+One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"},
+\code{"ivf"}, \code{"pipnn"} or \code{"exhaustive"}. Defaults to \code{"nndescent"}.}
 
 \item{nn_params}{Named list. Nearest neighbour search parameters, see
 \code{\link[=params_nn]{params_nn()}}.}

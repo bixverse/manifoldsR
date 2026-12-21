@@ -3,7 +3,7 @@
 #' Generate a k-nearest neighbour graph.
 #'
 #' @description
-#' This function generates a kNN graph based on a given numeric matrix. Seven
+#' This function generates a kNN graph based on a given numeric matrix. Eight
 #' different algorithms are implemented with different speed and accuracy
 #' trade-offs:
 #' \itemize{
@@ -18,6 +18,9 @@
 #'   configurable budget.
 #'   \item `"ivf"` - Inverted file index that leverages k-means clustering
 #'   and probing a few of the clusters.
+#'   \item `"pipnn"` - PiPNN graph, a lower-memory alternative to NN-Descent.
+#'   Euclidean and cosine only. See `pipnn_r` and `pipnn_ef_search` in
+#'   [params_nn()].
 #'   \item `"exhaustive"` - Exact nearest neighbour search.
 #'   \item `"kmknn"` - Fast exact nearest neighbour search using triangle
 #'   inequality
@@ -28,7 +31,8 @@
 #' @param k Integer. The number of nearest neighbours to compute.
 #' @param knn_method Character. The algorithm to use for nearest neighbour
 #' search. One of
-#' `c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "exhaustive")`.
+#' `c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "pipnn",
+#' "exhaustive")`.
 #' Defaults to `"kmknn"`.
 #' @param nn_params List. Output of [manifoldsR::params_nn()]. Controls
 #' algorithm-specific parameters.
@@ -56,6 +60,7 @@ generate_knn_graph <- function(
     "nndescent",
     "balltree",
     "ivf",
+    "pipnn",
     "exhaustive"
   ),
   nn_params = params_nn(),
@@ -76,6 +81,7 @@ generate_knn_graph <- function(
       "nndescent",
       "balltree",
       "ivf",
+      "pipnn",
       "exhaustive"
     )
   )

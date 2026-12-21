@@ -818,6 +818,10 @@ params_ncvis <- function(
 #' `"emeans"` gives more even partitions than Lloyd's, so IVF may need a higher
 #' `n_probes` for the same recall. One of `c("emeans", "lloyd")`. Defaults to
 #' `"emeans"`.
+#' @param pipnn_r Integer or `NULL`. Maximum out-degree of the PiPNN graph. If
+#' `NULL`, uses `32`. Defaults to `NULL`.
+#' @param pipnn_ef_search Integer. Beam width of the PiPNN self-query. Higher
+#' means better recall and a slower search. Defaults to `64L`.
 #'
 #' @returns A named list with the following elements:
 #' \itemize{
@@ -846,6 +850,10 @@ params_ncvis <- function(
 #'  `"emeans"` gives more even partitions than Lloyd's, so IVF may need a higher
 #'  `n_probes` for the same recall. One of `c("emeans", "lloyd")`. Defaults to
 #'  `"emeans"`.
+#'  \item pipnn_r - Integer or `NULL`. Maximum out-degree of the PiPNN graph. If
+#'  `NULL`, uses `32`. Defaults to `NULL`.
+#'  \item pipnn_ef_search - Integer. Beam width of the PiPNN self-query. Higher
+#'  means better recall and a slower search. Defaults to `64L`.
 #' }
 #'
 #' @export
@@ -861,7 +869,9 @@ params_nn <- function(
   bt_budget = 0.1,
   n_list = NULL,
   n_probes = NULL,
-  k_means = c("emeans", "lloyd")
+  k_means = c("emeans", "lloyd"),
+  pipnn_r = NULL,
+  pipnn_ef_search = 64L
 ) {
   dist_metric <- match.arg(dist_metric)
   k_means <- match.arg(k_means)
@@ -879,6 +889,8 @@ params_nn <- function(
   checkmate::qassert(n_list, c("I1", "0"))
   checkmate::qassert(n_probes, c("I1", "0"))
   checkmate::assertChoice(k_means, c("emeans", "lloyd"))
+  checkmate::qassert(pipnn_r, c("I1[1,)", "0"))
+  checkmate::qassert(pipnn_ef_search, "I1[1,)")
 
   # Return
   list(
@@ -893,7 +905,9 @@ params_nn <- function(
     bt_budget = bt_budget,
     n_list = n_list,
     n_probes = n_probes,
-    k_means = k_means
+    k_means = k_means,
+    pipnn_r = pipnn_r,
+    pipnn_ef_search = pipnn_ef_search
   )
 }
 
@@ -1335,15 +1349,19 @@ params_tsne <- function(
 #' during symmetrisation. Defaults to `1.0`.
 #' @param lr Numeric. Learning rate. Defaults to `1.0`.
 #' @param n_epochs Integer or `NULL`. Number of optimisation epochs. If `NULL`,
-#' resolved downstream based on data size. Defaults to `NULL`.
+#' uses `500` up to 10,000 samples and `200` above, as umap-learn and uwot.
+#' Defaults to `NULL`.
 #' @param neg_sample_rate Integer. Number of negative samples per positive
 #' sample. Defaults to `5L`.
 #' @param gamma Numeric. Repulsion strength. Defaults to `1.0`.
 #' @param optimiser String. The optimiser. `"sgd_parallel"` is lock-free
 #' (Hogwild!) and not reproducible run to run with more than one thread.
 #' `"adam_v06"` is the Adam of umap-learn 0.6, meant to pair with `init =
-#' "recursive"`. UMAP only, not densMAP. One of `c("adam_parallel", "sgd",
-#' "sgd_parallel", "adam", "adam_v06")`. Defaults to `"adam_parallel"`.
+#' "recursive"`. `"ibumap"` replaces negative sampling with ibUMAP's dense
+#' repulsive field on an FFT grid, `"ibumap_moments"` is the paper's own form of
+#' that field; both 2D only. `"adam_v06"` and the ibUMAP optimisers are UMAP
+#' only, not densMAP. One of `c("adam_parallel", "sgd", "sgd_parallel", "adam",
+#' "adam_v06", "ibumap", "ibumap_moments")`. Defaults to `"adam_parallel"`.
 #' @param init String. Embedding initialisation method. `"recursive"` is the
 #' recursive label propagation initialisation of umap-learn 0.6. One of
 #' `c("spectral", "pca", "random", "recursive")`. Defaults to `"spectral"`.
@@ -1360,15 +1378,19 @@ params_tsne <- function(
 #'  during symmetrisation. Defaults to `1.0`.
 #'  \item lr - Numeric. Learning rate. Defaults to `1.0`.
 #'  \item n_epochs - Integer or `NULL`. Number of optimisation epochs. If
-#'  `NULL`, resolved downstream based on data size. Defaults to `NULL`.
+#'  `NULL`, uses `500` up to 10,000 samples and `200` above, as umap-learn and
+#'  uwot. Defaults to `NULL`.
 #'  \item neg_sample_rate - Integer. Number of negative samples per positive
 #'  sample. Defaults to `5L`.
 #'  \item gamma - Numeric. Repulsion strength. Defaults to `1.0`.
 #'  \item optimiser - String. The optimiser. `"sgd_parallel"` is lock-free
 #'  (Hogwild!) and not reproducible run to run with more than one thread.
 #'  `"adam_v06"` is the Adam of umap-learn 0.6, meant to pair with `init =
-#'  "recursive"`. UMAP only, not densMAP. One of `c("adam_parallel", "sgd",
-#'  "sgd_parallel", "adam", "adam_v06")`. Defaults to `"adam_parallel"`.
+#'  "recursive"`. `"ibumap"` replaces negative sampling with ibUMAP's dense
+#'  repulsive field on an FFT grid, `"ibumap_moments"` is the paper's own form
+#'  of that field; both 2D only. `"adam_v06"` and the ibUMAP optimisers are UMAP
+#'  only, not densMAP. One of `c("adam_parallel", "sgd", "sgd_parallel", "adam",
+#'  "adam_v06", "ibumap", "ibumap_moments")`. Defaults to `"adam_parallel"`.
 #'  \item init - String. Embedding initialisation method. `"recursive"` is the
 #'  recursive label propagation initialisation of umap-learn 0.6. One of
 #'  `c("spectral", "pca", "random", "recursive")`. Defaults to `"spectral"`.
@@ -1385,7 +1407,15 @@ params_umap <- function(
   n_epochs = NULL,
   neg_sample_rate = 5L,
   gamma = 1.0,
-  optimiser = c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06"),
+  optimiser = c(
+    "adam_parallel",
+    "sgd",
+    "sgd_parallel",
+    "adam",
+    "adam_v06",
+    "ibumap",
+    "ibumap_moments"
+  ),
   init = c("spectral", "pca", "random", "recursive"),
   randomised = FALSE
 ) {
@@ -1402,7 +1432,15 @@ params_umap <- function(
   checkmate::qassert(gamma, "N1")
   checkmate::assertChoice(
     optimiser,
-    c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06")
+    c(
+      "adam_parallel",
+      "sgd",
+      "sgd_parallel",
+      "adam",
+      "adam_v06",
+      "ibumap",
+      "ibumap_moments"
+    )
   )
   checkmate::assertChoice(init, c("spectral", "pca", "random", "recursive"))
   checkmate::qassert(randomised, "B1")
