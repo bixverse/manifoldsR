@@ -37,11 +37,11 @@ The tarball is 8.8 MB, almost all of it the vendored crates
 
 ## R CMD check results
 
-TODO: rerun once the repository has moved. The local run (macOS arm64,
-`--as-cran --no-manual`) gave 0 errors, 1 warning (no `checkbashisms` on that
-machine) and 1 note: the new bixverse URLs, which 404 until the move.
-
-- TODO: GitHub Actions and win-builder after the move to the bixverse org.
+- Local: macOS arm64, R 4.6.1, `--as-cran --no-manual`. 0 errors, 1 warning
+  (no `checkbashisms` on that machine), 1 note: the new bixverse URLs, which
+  404 until the repository has moved.
+- win-builder: R-devel. TODO: result pending.
+- GitHub Actions: TODO after the move to the bixverse org.
 
 The installed size is 20.9 MB, of which `libs` is 20.0 MB: the statically
 linked Rust library.
