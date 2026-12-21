@@ -32,6 +32,31 @@ pub fn robj_to_f64(v: &Robj) -> Option<f64> {
 // Nearest neighbours //
 ////////////////////////
 
+/// Read the PiPNN knobs from a parameter list
+///
+/// ### Params
+///
+/// * `nn_params` - The parsed nearest neighbour parameter list.
+///
+/// ### Returns
+///
+/// Tuple of the build parameters (`None` for the ann-search-rs defaults) and
+/// the beam width of the self-query (default `64`).
+pub fn get_params_pipnn(nn_params: &HashMap<&str, Robj>) -> (Option<PipnnParams>, usize) {
+    let pipnn = nn_params
+        .get("pipnn_r")
+        .and_then(|v| v.as_integer())
+        .map(|r| PipnnParams {
+            r: r as usize,
+            ..PipnnParams::default()
+        });
+    let pipnn_ef_search = nn_params
+        .get("pipnn_ef_search")
+        .and_then(|v| v.as_integer())
+        .unwrap_or(64) as usize;
+    (pipnn, pipnn_ef_search)
+}
+
 /// Helper function to generate the UMAP NN parameters
 ///
 /// ### Params
@@ -102,6 +127,7 @@ where
             .and_then(|v| v.as_str())
             .unwrap_or("emeans"),
     );
+    let (pipnn, pipnn_ef_search) = get_params_pipnn(&nn_params);
 
     Ok(NearestNeighbourParams {
         dist_metric,
@@ -112,10 +138,13 @@ where
         ef_search,
         delta,
         nnd_n_trees,
+        nnd_n_clusters: None,
         bt_budget,
         n_list,
         n_probes,
         k_means,
+        pipnn,
+        pipnn_ef_search,
         external_knn: None,
     })
 }

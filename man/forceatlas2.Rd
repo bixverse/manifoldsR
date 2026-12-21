@@ -8,7 +8,8 @@ forceatlas2(
   data,
   knn = NULL,
   k = 15L,
-  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf"),
+  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf",
+    "pipnn"),
   nn_params = params_nn(),
   fa2_params = params_fa2(),
   seed = 42L,
@@ -26,8 +27,8 @@ neighbour search is skipped and this one is used. A wider graph is cut to
 \item{k}{Integer. Number of nearest neighbours. Defaults to \code{15L}.}
 
 \item{knn_method}{Character. (Approximate) Nearest neighbour method to use.
-One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"}, \code{"ivf"}
-or \code{"exhaustive"}. Defaults to \code{"nndescent"}.}
+One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"},
+\code{"ivf"}, \code{"pipnn"} or \code{"exhaustive"}. Defaults to \code{"nndescent"}.}
 
 \item{nn_params}{Named list. Nearest neighbour search parameters, see
 \code{\link[=params_nn]{params_nn()}}.}

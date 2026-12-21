@@ -719,7 +719,8 @@ rs_k_means_mini_batch <- function(data, k, kmeans_params, seed, verbose) .Call(w
 #' (approximate) nearest neighbours
 #' @param k Integer. Number of neighbours to return
 #' @param ann_method String. Which of the methods to use. One of
-#' `c("exhaustive", "kmknn", "balltree", "annoy", "hnsw", "nndescent", "ivf")`
+#' `c("exhaustive", "kmknn", "balltree", "annoy", "hnsw", "nndescent", "ivf",
+#' "pipnn")`
 #' @param nn_params Named list. Contains the nearest neighbour parameters, see
 #' [params_nn()].
 #' @param seed Integer. Seed for reproducibility

@@ -29,7 +29,8 @@
       "annoy",
       "nndescent",
       "exhaustive",
-      "ivf"
+      "ivf",
+      "pipnn"
     )
   )
   assertNnParams(nn_params)
@@ -69,8 +70,8 @@
 #' @param spread Numeric. Effective scale of embedded points, fits the `a` and
 #' `b` of the kernel. Defaults to `1.0`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"nndescent"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param ncvis_params Named list. NCVis algorithm parameters, see
@@ -106,7 +107,8 @@ ncvis <- function(
     "hnsw",
     "annoy",
     "exhaustive",
-    "ivf"
+    "ivf",
+    "pipnn"
   ),
   nn_params = params_nn(),
   ncvis_params = params_ncvis(),

@@ -231,84 +231,19 @@ expect_error(
 
 ### n_epochs resolution --------------------------------------------------------
 
-prep_adam_parallel <- .prepare_umap_params(
-  n = 5000L,
-  min_dist = 0.1,
-  spread = 1.0,
-  knn_method = "hnsw",
-  nn_params = params_nn(),
-  umap_params = params_umap(optimiser = "adam_parallel"),
-  .verbose = FALSE
-)
-
-expect_equal(
-  current = prep_adam_parallel$n_epochs,
-  target = 500L,
-  info = "adam_parallel always gets n_epochs = 500"
-)
-
-prep_sgd_small <- .prepare_umap_params(
-  n = 5000L,
-  min_dist = 0.1,
-  spread = 1.0,
-  knn_method = "hnsw",
-  nn_params = params_nn(),
-  umap_params = params_umap(optimiser = "sgd"),
-  .verbose = FALSE
-)
-
-expect_equal(
-  current = prep_sgd_small$n_epochs,
-  target = 500L,
-  info = "sgd with n <= 10000 gets n_epochs = 500"
-)
-
-prep_sgd_large <- .prepare_umap_params(
+prep_default_epochs <- .prepare_umap_params(
   n = 20000L,
   min_dist = 0.1,
   spread = 1.0,
   knn_method = "hnsw",
   nn_params = params_nn(),
-  umap_params = params_umap(optimiser = "sgd"),
+  umap_params = params_umap(),
   .verbose = FALSE
 )
 
-expect_equal(
-  current = prep_sgd_large$n_epochs,
-  target = 200L,
-  info = "sgd with n > 10000 gets n_epochs = 200"
-)
-
-prep_sgd_par_large <- .prepare_umap_params(
-  n = 20000L,
-  min_dist = 0.1,
-  spread = 1.0,
-  knn_method = "hnsw",
-  nn_params = params_nn(),
-  umap_params = params_umap(optimiser = "sgd_parallel"),
-  .verbose = FALSE
-)
-
-expect_equal(
-  current = prep_sgd_par_large$n_epochs,
-  target = 200L,
-  info = "sgd_parallel with n > 10000 gets n_epochs = 200"
-)
-
-prep_adam_large <- .prepare_umap_params(
-  n = 20000L,
-  min_dist = 0.1,
-  spread = 1.0,
-  knn_method = "hnsw",
-  nn_params = params_nn(),
-  umap_params = params_umap(optimiser = "adam"),
-  .verbose = FALSE
-)
-
-expect_equal(
-  current = prep_adam_large$n_epochs,
-  target = 500L,
-  info = "sequential adam with n > 10000 keeps n_epochs = 500"
+expect_null(
+  current = prep_default_epochs$n_epochs,
+  info = "NULL n_epochs is passed through for manifolds-rs to resolve"
 )
 
 prep_user_epochs <- .prepare_umap_params(

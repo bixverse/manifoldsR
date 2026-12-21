@@ -7,7 +7,8 @@
 generate_knn_graph(
   data,
   k,
-  knn_method = c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "exhaustive"),
+  knn_method = c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "pipnn",
+    "exhaustive"),
   nn_params = params_nn(),
   seed = 42L,
   .verbose = TRUE
@@ -21,7 +22,7 @@ neighbours on. Rows are observations, columns are features.}
 
 \item{knn_method}{Character. The algorithm to use for nearest neighbour
 search. One of
-\code{c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "exhaustive")}.
+\code{c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "pipnn", "exhaustive")}.
 Defaults to \code{"kmknn"}.}
 
 \item{nn_params}{List. Output of \code{\link[=params_nn]{params_nn()}}. Controls
@@ -38,7 +39,7 @@ after, so \code{dist_metric = "euclidean"} returns Euclidean distance, not the
 squared Euclidean the backends sort on internally.
 }
 \description{
-This function generates a kNN graph based on a given numeric matrix. Seven
+This function generates a kNN graph based on a given numeric matrix. Eight
 different algorithms are implemented with different speed and accuracy
 trade-offs:
 \itemize{
@@ -53,6 +54,9 @@ algorithm, a good all-rounder that performs well on very large data sets.
 configurable budget.
 \item \code{"ivf"} - Inverted file index that leverages k-means clustering
 and probing a few of the clusters.
+\item \code{"pipnn"} - PiPNN graph, a lower-memory alternative to NN-Descent.
+Euclidean and cosine only. See \code{pipnn_r} and \code{pipnn_ef_search} in
+\code{\link[=params_nn]{params_nn()}}.
 \item \code{"exhaustive"} - Exact nearest neighbour search.
 \item \code{"kmknn"} - Fast exact nearest neighbour search using triangle
 inequality

@@ -8,7 +8,8 @@ evoc(
   data,
   knn = NULL,
   n_neighbours = 15L,
-  knn_method = c("nndescent", "kmknn", "hnsw", "annoy", "balltree", "ivf", "exhaustive"),
+  knn_method = c("nndescent", "kmknn", "hnsw", "annoy", "balltree", "ivf", "pipnn",
+    "exhaustive"),
   nn_params = params_nn(),
   evoc_params = params_evoc(),
   return_knn = FALSE,
@@ -27,8 +28,8 @@ the kNN graph generation and use this one. Defaults to \code{NULL}.}
 construction. Defaults to \code{15L}.}
 
 \item{knn_method}{Character. (Approximate) Nearest neighbour method to use.
-One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"}, \code{"ivf"}
-or \code{"exhaustive"}. Defaults to \code{"nndescent"}.}
+One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"},
+\code{"ivf"}, \code{"pipnn"} or \code{"exhaustive"}. Defaults to \code{"nndescent"}.}
 
 \item{nn_params}{Named list. Nearest neighbour search parameters, see
 \code{\link[=params_nn]{params_nn()}}.}

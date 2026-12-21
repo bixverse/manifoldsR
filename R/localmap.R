@@ -29,7 +29,8 @@
       "annoy",
       "nndescent",
       "exhaustive",
-      "ivf"
+      "ivf",
+      "pipnn"
     )
   )
   assertNnParams(nn_params)
@@ -73,8 +74,8 @@
 #' @param n_dim Integer. Number of dimensions in the embedding space.
 #' Defaults to `2L`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"ivf"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param localmap_params Named list. LocalMAP algorithm parameters, see
@@ -106,7 +107,8 @@ localmap <- function(
     "balltree",
     "hnsw",
     "annoy",
-    "exhaustive"
+    "exhaustive",
+    "pipnn"
   ),
   nn_params = params_nn(),
   localmap_params = params_localmap(),

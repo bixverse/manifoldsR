@@ -23,7 +23,8 @@
       "annoy",
       "nndescent",
       "exhaustive",
-      "ivf"
+      "ivf",
+      "pipnn"
     )
   )
   assertNnParams(nn_params)
@@ -55,8 +56,8 @@
 #' @param k Integer. Number of nearest neighbours that set the kernel bandwidth.
 #' The kNN search itself runs `6 * k + 5` wide. Defaults to `5L`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"ivf"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param phate_params Named list. PHATE algorithm parameters, see
@@ -87,7 +88,8 @@ phate <- function(
     "hnsw",
     "annoy",
     "nndescent",
-    "exhaustive"
+    "exhaustive",
+    "pipnn"
   ),
   nn_params = params_nn(),
   phate_params = params_phate(),
@@ -114,7 +116,7 @@ phate <- function(
   checkmate::qassert(k, "I1[1,)")
   checkmate::assertChoice(
     knn_method,
-    c("kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive", "ivf")
+    c("kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive", "ivf", "pipnn")
   )
   assertNnParams(nn_params)
   assertPhateParams(phate_params)

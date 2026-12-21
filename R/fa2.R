@@ -24,7 +24,8 @@
       "annoy",
       "nndescent",
       "exhaustive",
-      "ivf"
+      "ivf",
+      "pipnn"
     )
   )
   assertNnParams(nn_params)
@@ -53,8 +54,8 @@
 #' `k`, with a warning on stderr. Defaults to `NULL`.
 #' @param k Integer. Number of nearest neighbours. Defaults to `15L`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"nndescent"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param fa2_params Named list. ForceAtlas2 parameters, see [params_fa2()].
@@ -85,7 +86,8 @@ forceatlas2 <- function(
     "hnsw",
     "annoy",
     "exhaustive",
-    "ivf"
+    "ivf",
+    "pipnn"
   ),
   nn_params = params_nn(),
   fa2_params = params_fa2(),

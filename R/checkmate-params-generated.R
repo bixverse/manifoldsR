@@ -670,7 +670,9 @@ checkNnParams <- function(x) {
       "bt_budget",
       "n_list",
       "n_probes",
-      "k_means"
+      "k_means",
+      "pipnn_r",
+      "pipnn_ef_search"
     )
   )
   if (!isTRUE(res)) {
@@ -689,7 +691,9 @@ checkNnParams <- function(x) {
       nnd_n_trees = c("I1[1,)", "0"),
       bt_budget = "N1",
       n_list = c("I1", "0"),
-      n_probes = c("I1", "0")
+      n_probes = c("I1", "0"),
+      pipnn_r = c("I1[1,)", "0"),
+      pipnn_ef_search = "I1[1,)"
     ),
     label = "nearest neighbour params"
   )
@@ -1167,7 +1171,15 @@ checkUmapParams <- function(x) {
   res <- apply_choice_rules(
     x,
     list(
-      optimiser = c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06"),
+      optimiser = c(
+        "adam_parallel",
+        "sgd",
+        "sgd_parallel",
+        "adam",
+        "adam_v06",
+        "ibumap",
+        "ibumap_moments"
+      ),
       init = c("spectral", "pca", "random", "recursive")
     ),
     label = "UMAP params"

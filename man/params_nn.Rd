@@ -16,7 +16,9 @@ params_nn(
   bt_budget = 0.1,
   n_list = NULL,
   n_probes = NULL,
-  k_means = c("emeans", "lloyd")
+  k_means = c("emeans", "lloyd"),
+  pipnn_r = NULL,
+  pipnn_ef_search = 64L
 )
 }
 \arguments{
@@ -54,6 +56,12 @@ graph. If \code{NULL}, uses \code{5 + sqrt(n) / 20}, capped at \code{64}. Defaul
 \code{"emeans"} gives more even partitions than Lloyd's, so IVF may need a higher
 \code{n_probes} for the same recall. One of \code{c("emeans", "lloyd")}. Defaults to
 \code{"emeans"}.}
+
+\item{pipnn_r}{Integer or \code{NULL}. Maximum out-degree of the PiPNN graph. If
+\code{NULL}, uses \code{32}. Defaults to \code{NULL}.}
+
+\item{pipnn_ef_search}{Integer. Beam width of the PiPNN self-query. Higher
+means better recall and a slower search. Defaults to \code{64L}.}
 }
 \value{
 A named list with the following elements:
@@ -83,6 +91,10 @@ Defaults to \code{NULL}.
 \code{"emeans"} gives more even partitions than Lloyd's, so IVF may need a higher
 \code{n_probes} for the same recall. One of \code{c("emeans", "lloyd")}. Defaults to
 \code{"emeans"}.
+\item pipnn_r - Integer or \code{NULL}. Maximum out-degree of the PiPNN graph. If
+\code{NULL}, uses \code{32}. Defaults to \code{NULL}.
+\item pipnn_ef_search - Integer. Beam width of the PiPNN self-query. Higher
+means better recall and a slower search. Defaults to \code{64L}.
 }
 }
 \description{

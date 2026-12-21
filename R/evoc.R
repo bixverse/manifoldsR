@@ -27,7 +27,8 @@
       "annoy",
       "nndescent",
       "exhaustive",
-      "ivf"
+      "ivf",
+      "pipnn"
     )
   )
   assertNnParams(nn_params)
@@ -54,8 +55,8 @@
 #' @param n_neighbours Integer. Number of nearest neighbours for graph
 #' construction. Defaults to `15L`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
-#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-#' or `"exhaustive"`. Defaults to `"nndescent"`.
+#' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
+#' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 #' @param nn_params Named list. Nearest neighbour search parameters, see
 #' [params_nn()].
 #' @param evoc_params Named list. EVoC algorithm parameters, see
@@ -86,6 +87,7 @@ evoc <- function(
     "annoy",
     "balltree",
     "ivf",
+    "pipnn",
     "exhaustive"
   ),
   nn_params = params_nn(),
