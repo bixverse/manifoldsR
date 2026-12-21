@@ -18,7 +18,7 @@
 <link href="clustering_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Clustering methods in manifoldsR (with emphasis on EVoC)">
-<meta property="og:image" content="https://gregorlueg.github.io/manifoldsR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -80,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Clustering methods in manifoldsR (with emphasis on EVoC)</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-30</p>
+      <p class="date">2026-12-21</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/clustering.qmd" class="external-link"><code>vignettes/articles/clustering.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/clustering.qmd" class="external-link"><code>vignettes/articles/clustering.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -96,7 +96,7 @@
 <p><code>manifoldsR</code> provides two clustering approaches (for now): <strong>k-means</strong> (full Lloyd’s and mini-batch) and more importantly <strong>EVoC</strong> (Embedding Vector Oriented Clustering). Both are implemented in Rust with SIMD acceleration, heavy parallelism and the cache-friendly memory layouts for speed. The package also ships some cluster evaluation metrics (ARI, silhouette score and inertia) so you can assess the results without having to load in another package (of course also made fast in Rust… You know the drill by now).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://magrittr.tidyverse.org" class="external-link">magrittr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
@@ -140,7 +140,6 @@
 <span>  k <span class="op">=</span> <span class="fl">15L</span>,</span>
 <span>  .verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
 <span></span>
 <span><span class="va">base_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/as.data.table.html" class="external-link">as.data.table</a></span><span class="op">(</span><span class="va">umap_embd</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu">`colnames&lt;-`</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UMAP1"</span>, <span class="st">"UMAP2"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -194,9 +193,9 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"ARI:"</span>, <span class="fu"><a href="../reference/calc_ari.html">calc_ari</a></span><span class="op">(</span><span class="va">cluster_data</span><span class="op">$</span><span class="va">membership</span>, <span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_correct</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ARI: 0.8671586</span></span>
+<span><span class="co">#&gt; ARI: 0.8470106</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Inertia:"</span>, <span class="fu"><a href="../reference/calc_inertia.html">calc_inertia</a></span><span class="op">(</span><span class="va">km_correct</span>, data <span class="op">=</span> <span class="va">cluster_data</span><span class="op">$</span><span class="va">data</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Inertia: 4973336</span></span>
+<span><span class="co">#&gt; Inertia: 5170605</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Silhouette:"</span>,</span>
 <span>  <span class="fu"><a href="../reference/calc_silhouette_score.html">calc_silhouette_score</a></span><span class="op">(</span></span>
@@ -205,7 +204,7 @@
 <span>  <span class="op">)</span><span class="op">$</span><span class="va">mean_silhouette</span>,</span>
 <span>  <span class="st">"\n"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Silhouette: 0.6270099</span></span></code></pre></div>
+<span><span class="co">#&gt; Silhouette: 0.6345681</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h4 id="e-means-at-the-correct-k">e-means at the correct k<a class="anchor" aria-label="anchor" href="#e-means-at-the-correct-k"></a>
 </h4>
@@ -235,7 +234,7 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;    method       ari inertia</span></span>
 <span><span class="co">#&gt;    &lt;char&gt;     &lt;num&gt;   &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:  lloyd 0.8671586 4973336</span></span>
+<span><span class="co">#&gt; 1:  lloyd 0.8470106 5170605</span></span>
 <span><span class="co">#&gt; 2: emeans 1.0000000 3201178</span></span></code></pre></div>
 </div>
 <p>On this run e-means recovers the 15 clusters exactly, at a clearly lower inertia than Lloyd’s. Lloyd’s got stuck in a local optimum: it splits two true clusters in half and has to merge others to pay for it. That’s the usual failure of Lloyd’s: it only polishes the seeding it starts from. e-means’ noisy batch updates and its revival of starved centroids get it out of those.</p>
@@ -308,13 +307,13 @@
 </div>
 </div>
 </div>
-<p>Lloyd’s and e-means both spread the points across all 25 centroids and split true clusters to do it. e-means revives starved centroids by design, so it won’t leave any idle either. Mini-batch k-means, due to its incremental learning rate, lets the extra centroids starve: they attract very few points and the result mirrors the true structure much more closely. If you over-specify <code>k</code> on purpose, mini-batch is still the one to reach for.</p>
+<p>Lloyd’s and e-means both spread the points across all 25 centroids and split true clusters to do it. e-means revives starved centroids by design, so it won’t leave any idle either. Mini-batch k-means uses all 25 as well, but its incremental learning rate splits fewer of the true clusters, and it scores the highest ARI of the three. If you over-specify <code>k</code> on purpose, mini-batch is still the one to reach for.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Lloyd's k-means:\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Lloyd's k-means:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"  ARI:"</span>, <span class="fu"><a href="../reference/calc_ari.html">calc_ari</a></span><span class="op">(</span><span class="va">cluster_data</span><span class="op">$</span><span class="va">membership</span>, <span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_full</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   ARI: 0.7086227</span></span>
+<span><span class="co">#&gt;   ARI: 0.8520255</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"  Effective clusters:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_full</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   Effective clusters: 25</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
@@ -325,7 +324,7 @@
 <span>  <span class="op">)</span><span class="op">$</span><span class="va">mean_silhouette</span>,</span>
 <span>  <span class="st">"\n"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;   Silhouette: 0.4140061</span></span>
+<span><span class="co">#&gt;   Silhouette: 0.546402</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\ne-means:\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -335,7 +334,7 @@
 <span>  <span class="fu"><a href="../reference/calc_ari.html">calc_ari</a></span><span class="op">(</span><span class="va">cluster_data</span><span class="op">$</span><span class="va">membership</span>, <span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_emeans_over</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="st">"\n"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;   ARI: 0.7683307</span></span>
+<span><span class="co">#&gt;   ARI: 0.7336723</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"  Effective clusters:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_emeans_over</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   Effective clusters: 25</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
@@ -346,13 +345,13 @@
 <span>  <span class="op">)</span><span class="op">$</span><span class="va">mean_silhouette</span>,</span>
 <span>  <span class="st">"\n"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;   Silhouette: 0.3862118</span></span>
+<span><span class="co">#&gt;   Silhouette: 0.3885987</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\nMini-batch k-means:\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Mini-batch k-means:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"  ARI:"</span>, <span class="fu"><a href="../reference/calc_ari.html">calc_ari</a></span><span class="op">(</span><span class="va">cluster_data</span><span class="op">$</span><span class="va">membership</span>, <span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_mini</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   ARI: 0.9051442</span></span>
+<span><span class="co">#&gt;   ARI: 0.9034588</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"  Effective clusters:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="../reference/membership.html">membership</a></span><span class="op">(</span><span class="va">km_mini</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   Effective clusters: 25</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
@@ -363,11 +362,11 @@
 <span>  <span class="op">)</span><span class="op">$</span><span class="va">mean_silhouette</span>,</span>
 <span>  <span class="st">"\n"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;   Silhouette: 0.4005103</span></span></code></pre></div>
+<span><span class="co">#&gt;   Silhouette: 0.5331044</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h4 id="elbow-plot-with-inertia">Elbow plot with inertia<a class="anchor" aria-label="anchor" href="#elbow-plot-with-inertia"></a>
 </h4>
-<p>Inertia (within-cluster sum of squares) decreases monotonically as <code>k</code> increases. The “elbow”, the point where adding more clusters stops yielding meaningful improvement, suggests a reasonable <code>k</code>.</p>
+<p>Inertia (within-cluster sum of squares) broadly decreases as <code>k</code> increases. Each <code>k</code> is a separate Lloyd’s run that can settle in a different local optimum, so the curve is not strictly monotone. The “elbow”, the point where adding more clusters stops yielding meaningful improvement, suggests a reasonable <code>k</code>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">k_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">2L</span>, <span class="fl">30L</span>, by <span class="op">=</span> <span class="fl">2L</span><span class="op">)</span></span>
@@ -426,7 +425,7 @@
 </div>
 </div>
 </div>
-<p>ARI peaks at the true number of clusters and degrades as k-means is forced to split well-separated groups.</p>
+<p>ARI peaks right next to the true number of clusters (the grid steps by 2, so <code>k = 14</code> and <code>k = 16</code> bracket 15) and degrades as k-means is forced to split well-separated groups.</p>
 </section></section><section class="level2"><h3 id="evoc-clustering">EVoC clustering<a class="anchor" aria-label="anchor" href="#evoc-clustering"></a>
 </h3>
 <p>EVoC does not require specifying <code>k</code>. It discovers cluster structure automatically and returns multiple layers of granularity.</p>
@@ -443,7 +442,7 @@
 <span><span class="co">#&gt; Evoc</span></span>
 <span><span class="co">#&gt;   layers:               2 </span></span>
 <span><span class="co">#&gt;   best layer:           2 </span></span>
-<span><span class="co">#&gt;   best persistence:     2607.223 </span></span>
+<span><span class="co">#&gt;   best persistence:     2597.486 </span></span>
 <span><span class="co">#&gt;   knn:                  not stored</span></span></code></pre></div>
 </div>
 <div class="cell">
@@ -453,7 +452,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Selected layer:"</span>, <span class="va">evoc_best</span><span class="op">$</span><span class="va">layer</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Selected layer: 2</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Persistence score:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">evoc_best</span><span class="op">$</span><span class="va">persistence</span>, <span class="fl">4</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Persistence score: 2607.223</span></span>
+<span><span class="co">#&gt; Persistence score: 2597.486</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Clusters found:"</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">evoc_best</span><span class="op">$</span><span class="va">labels</span><span class="op">[</span><span class="va">evoc_best</span><span class="op">$</span><span class="va">labels</span> <span class="op">!=</span> <span class="op">-</span><span class="fl">1L</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>

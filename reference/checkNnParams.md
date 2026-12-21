@@ -1,7 +1,7 @@
 # Check nearest neighbour params
 
 Checkmate extension for the output of
-[`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+[`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 ## Usage
 

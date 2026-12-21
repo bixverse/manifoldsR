@@ -12,7 +12,8 @@ phate(
   knn = NULL,
   n_dim = 2L,
   k = 5L,
-  knn_method = c("ivf", "kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive"),
+  knn_method = c("ivf", "kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive",
+    "pipnn"),
   nn_params = params_nn(),
   phate_params = params_phate(),
   seed = 42L,
@@ -48,18 +49,18 @@ phate(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"ivf"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - phate_params:
 
   Named list. PHATE algorithm parameters, see
-  [`params_phate()`](https://gregorlueg.github.io/manifoldsR/reference/params_phate.md).
+  [`params_phate()`](https://bixverse.github.io/manifoldsR/reference/params_phate.md).
 
 - seed:
 

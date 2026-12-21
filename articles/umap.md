@@ -107,7 +107,6 @@ umap_clusters <- umap(
   data = cluster_data$data,
   k = 15L
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_clustered_df <- as.data.table(umap_clusters) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -168,7 +167,6 @@ umap_swissroll <- umap(
   knn_method = "exhaustive",
   k = 10L # reduced because smaller
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_swissroll_df <- as.data.table(umap_swissroll) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -234,7 +232,6 @@ umap_trajectory <- umap(
   data = trajectory_data$data,
   knn_method = "exhaustive"
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_trajectory_df <- as.data.table(umap_trajectory) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -267,7 +264,7 @@ them. That does not represent the underlying data at all.
 Want to test a range of parameters while keeping the number of
 neighbours constant? Compute the kNN graph once and hand the
 `NearestNeighbours` object to
-[`umap()`](https://gregorlueg.github.io/manifoldsR/reference/umap.md):
+[`umap()`](https://bixverse.github.io/manifoldsR/reference/umap.md):
 
 ``` r
 
@@ -282,7 +279,6 @@ umap_clusters_from_knn <- umap(
   knn = precomputed_knn,
   k = 15L
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_clustered_from_knn_df <- as.data.table(umap_clusters_from_knn) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -313,7 +309,6 @@ umap_clusters_from_knn <- umap(
   min_dist = 1.0, # let's make the min_dist bigger
   k = 15L
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_clustered_from_knn_df <- as.data.table(umap_clusters_from_knn) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -348,8 +343,8 @@ that look like those, pick one of the two SGD optimisers:
   from. The price: with more than one thread it is **not reproducible**
   run to run, even with the same seed.
 
-Like `umap-learn`, both drop to 200 epochs above 10k samples unless you
-set `n_epochs` yourself.
+Like `umap-learn` and `uwot`, every optimiser runs 500 epochs up to 10k
+samples and 200 above, unless you set `n_epochs` yourself.
 
 ``` r
 
@@ -360,7 +355,6 @@ umap_clusters_sgd <- umap(
   k = 15L,
   .verbose = TRUE
 )
-#> Using n_epochs = 200 (dataset >10k samples with an SGD optimiser)
 
 umap_clusters_sgd_par <- umap(
   data = cluster_data$data,
@@ -369,7 +363,6 @@ umap_clusters_sgd_par <- umap(
   k = 15L,
   .verbose = TRUE
 )
-#> Using n_epochs = 200 (dataset >10k samples with an SGD optimiser)
 
 umap_sgd_df <- rbind(
   as.data.table(umap_clusters_sgd)[, optimiser := "sgd"],
@@ -438,7 +431,7 @@ initialisation. `manifoldsR` has both:
 The two are meant to go together: only with `init = "recursive"` does
 `"adam_v06"` treat the start as a good layout and use the short, gentle
 warm-up. UMAP only,
-[`densmap()`](https://gregorlueg.github.io/manifoldsR/reference/densmap.md)
+[`densmap()`](https://bixverse.github.io/manifoldsR/reference/densmap.md)
 rejects `"adam_v06"`.
 
 ``` r
@@ -450,7 +443,6 @@ umap_clusters_v06 <- umap(
   umap_params = params_umap(optimiser = "adam_v06", init = "recursive"),
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_v06_df <- rbind(
   as.data.table(umap_clusters_from_knn)[, optimiser := "adam_parallel"],
@@ -488,7 +480,6 @@ umap_trajectory_v06 <- umap(
   umap_params = params_umap(optimiser = "adam_v06", init = "recursive"),
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_trajectory_v06_df <- rbind(
   as.data.table(umap_trajectory)[, optimiser := "adam_parallel"],
@@ -514,10 +505,64 @@ ggplot(
 
 ![](umap_files/figure-html/umap%20-%20adam_v06%20trajectory-1.png)
 
-Same tree, same branch order, same blobs where the branches are dense.
-The umap-learn 0.6 behaviour doesn’t fix UMAP’s habit of clumping a
-continuum; pick it when you want results that line up with current
-umap-learn.
+The 0.6 pair tears the continuum apart: the long thin branch breaks off
+and the tree falls into separate pieces. umap-learn 0.6 itself does the
+same on this data, so this is the reference behaviour, not a quirk of
+the port. The default keeps the tree in one piece. Pick the 0.6 pair
+when you want results that line up with current umap-learn, not for
+trajectories.
+
+### ibUMAP: repulsion from a field
+
+[ibUMAP](https://arxiv.org/abs/2610.01445) (Chen et al., 2026) swaps
+UMAP’s negative sampling for a dense, degree-weighted repulsive field.
+Every point pushes on every other, and the field is convolved on an FFT
+grid, much like the FFT variants of t-SNE. No sampled negatives means no
+random number generator, so the result is deterministic. Two forms of
+the field:
+
+- `optimiser = "ibumap"`: one unit charge grid convolved with the
+  kernel’s derivatives, the layout of the three-kernel t-SNE path. Fewer
+  transforms and closer to the exact field at the same grid size.
+- `optimiser = "ibumap_moments"`: the paper’s own form, three charges
+  against one kernel.
+
+Both are 2D only and UMAP only,
+[`densmap()`](https://bixverse.github.io/manifoldsR/reference/densmap.md)
+rejects them.
+
+``` r
+
+umap_clusters_ib <- umap(
+  data = cluster_data$data,
+  knn = precomputed_knn,
+  k = 15L,
+  umap_params = params_umap(optimiser = "ibumap"),
+  .verbose = TRUE
+)
+
+umap_ib_df <- rbind(
+  as.data.table(umap_clusters_from_knn)[, optimiser := "adam_parallel"],
+  as.data.table(umap_clusters_ib)[, optimiser := "ibumap"]
+) %>%
+  `colnames<-`(c("UMAP1", "UMAP2", "optimiser")) %>%
+  .[, cluster := as.factor(rep(cluster_data$membership, 2L))]
+
+ggplot(
+  data = umap_ib_df,
+  mapping = aes(x = UMAP1, y = UMAP2)
+) +
+  geom_point(
+    mapping = aes(colour = cluster),
+    alpha = 0.5,
+    size = 0.75
+  ) +
+  facet_wrap(~optimiser, scales = "free") +
+  theme_bw() +
+  ggtitle("UMAP: negative sampling vs ibUMAP field")
+```
+
+![](umap_files/figure-html/umap%20-%20ibumap%20clusters-1.png)
 
 ### Benchmarks
 
@@ -617,17 +662,17 @@ microbenchmark::microbenchmark(
 #> times to avoid potential integer overflows
 #> Unit: milliseconds
 #>             expr        min         lq       mean     median         uq
-#>             umap 12082.4779 12082.4779 12082.4779 12082.4779 12082.4779
-#>  umap_reticulate 13881.0682 13881.0682 13881.0682 13881.0682 13881.0682
-#>             uwot  4734.7588  4734.7588  4734.7588  4734.7588  4734.7588
-#>          uwot_v2  1094.7790  1094.7790  1094.7790  1094.7790  1094.7790
-#>    manifold_umap   258.6964   258.6964   258.6964   258.6964   258.6964
+#>             umap 11858.2264 11858.2264 11858.2264 11858.2264 11858.2264
+#>  umap_reticulate 13397.9756 13397.9756 13397.9756 13397.9756 13397.9756
+#>             uwot  4570.5542  4570.5542  4570.5542  4570.5542  4570.5542
+#>          uwot_v2  1129.6110  1129.6110  1129.6110  1129.6110  1129.6110
+#>    manifold_umap   106.7985   106.7985   106.7985   106.7985   106.7985
 #>         max neval
-#>  12082.4779     1
-#>  13881.0682     1
-#>   4734.7588     1
-#>   1094.7790     1
-#>    258.6964     1
+#>  11858.2264     1
+#>  13397.9756     1
+#>   4570.5542     1
+#>   1129.6110     1
+#>    106.7985     1
 ```
 
 The standard R version is slow (as expected). The Python version (with
@@ -724,23 +769,23 @@ microbenchmark::microbenchmark(
   },
   times = 1L # single comparison for speed
 )
-#> Unit: seconds
-#>                    expr      min       lq     mean   median       uq      max
-#>                 uwot_v2 6.147506 6.147506 6.147506 6.147506 6.147506 6.147506
-#>  manifold_adam_parallel 1.773753 1.773753 1.773753 1.773753 1.773753 1.773753
-#>         umap_learn_adam 3.736136 3.736136 3.736136 3.736136 3.736136 3.736136
-#>       manifold_adam_v06 2.465061 2.465061 2.465061 2.465061 2.465061 2.465061
-#>                uwot_sgd 5.979884 5.979884 5.979884 5.979884 5.979884 5.979884
-#>          umap_learn_sgd 4.437690 4.437690 4.437690 4.437690 4.437690 4.437690
-#>   manifold_sgd_parallel 1.474250 1.474250 1.474250 1.474250 1.474250 1.474250
-#>  neval
-#>      1
-#>      1
-#>      1
-#>      1
-#>      1
-#>      1
-#>      1
+#> Unit: milliseconds
+#>                    expr       min        lq      mean    median        uq
+#>                 uwot_v2 5999.8983 5999.8983 5999.8983 5999.8983 5999.8983
+#>  manifold_adam_parallel  632.5232  632.5232  632.5232  632.5232  632.5232
+#>         umap_learn_adam 3828.7185 3828.7185 3828.7185 3828.7185 3828.7185
+#>       manifold_adam_v06  721.2018  721.2018  721.2018  721.2018  721.2018
+#>                uwot_sgd 6387.8580 6387.8580 6387.8580 6387.8580 6387.8580
+#>          umap_learn_sgd 4760.2613 4760.2613 4760.2613 4760.2613 4760.2613
+#>   manifold_sgd_parallel 1726.5239 1726.5239 1726.5239 1726.5239 1726.5239
+#>        max neval
+#>  5999.8983     1
+#>   632.5232     1
+#>  3828.7185     1
+#>   721.2018     1
+#>  6387.8580     1
+#>  4760.2613     1
+#>  1726.5239     1
 ```
 
 Optimised memory layouts, aggressive in-lining, heavy parallelism and

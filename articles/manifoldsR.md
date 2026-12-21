@@ -1,9 +1,9 @@
 # Getting started with manifoldsR
 
 manifoldsR gives R the embedding and clustering methods of the Rust
-crates [manifolds-rs](https://github.com/GregorLueg/manifolds-rs),
-[ann-search-rs](https://github.com/GregorLueg/ann-search-rs) and
-[evoc-rs](https://github.com/GregorLueg/evoc-rs). UMAP, t-SNE, PHATE,
+crates [manifolds-rs](https://github.com/bixverse/manifolds-rs),
+[ann-search-rs](https://github.com/bixverse/ann-search-rs) and
+[evoc-rs](https://github.com/bixverse/evoc-rs). UMAP, t-SNE, PHATE,
 PaCMAP and friends all share one interface: a numeric matrix in, an
 embedding out.
 
@@ -14,7 +14,7 @@ library(manifoldsR)
 
 ## Data
 
-[`manifold_synthetic_data()`](https://gregorlueg.github.io/manifoldsR/reference/manifold_synthetic_data.md)
+[`manifold_synthetic_data()`](https://bixverse.github.io/manifoldsR/reference/manifold_synthetic_data.md)
 generates the toy data sets the tests use. Here, 2,000 points spread
 across Gaussian clusters in 32 dimensions.
 
@@ -46,7 +46,7 @@ plot(
 ## Reuse the kNN graph
 
 Every method starts with a kNN search. Build it once with
-[`generate_knn_graph()`](https://gregorlueg.github.io/manifoldsR/reference/generate_knn_graph.md)
+[`generate_knn_graph()`](https://bixverse.github.io/manifoldsR/reference/generate_knn_graph.md)
 and hand it to as many methods as you like via `knn =`, so the search
 only runs once. Check each method’s `knn` docs for how wide the graph
 needs to be: t-SNE and PHATE want more neighbours than UMAP.
@@ -92,6 +92,6 @@ table(best_membership(clusters)$labels, dat$membership)
 
 ## Where next
 
-The [articles](https://gregorlueg.github.io/manifoldsR/articles/) on the
+The [articles](https://bixverse.github.io/manifoldsR/articles/) on the
 package website go through each method in depth, with comparisons
 against `uwot`, `Rtsne`, `phateR` and friends.

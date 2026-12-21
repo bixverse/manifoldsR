@@ -1,7 +1,7 @@
 # Check NCVis params
 
 Checkmate extension for the output of
-[`params_ncvis()`](https://gregorlueg.github.io/manifoldsR/reference/params_ncvis.md).
+[`params_ncvis()`](https://bixverse.github.io/manifoldsR/reference/params_ncvis.md).
 
 ## Usage
 

@@ -13,7 +13,8 @@ params_umap(
   n_epochs = NULL,
   neg_sample_rate = 5L,
   gamma = 1,
-  optimiser = c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06"),
+  optimiser = c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06", "ibumap",
+    "ibumap_moments"),
   init = c("spectral", "pca", "random", "recursive"),
   randomised = FALSE
 )
@@ -42,8 +43,9 @@ params_umap(
 
 - n_epochs:
 
-  Integer or `NULL`. Number of optimisation epochs. If `NULL`, resolved
-  downstream based on data size. Defaults to `NULL`.
+  Integer or `NULL`. Number of optimisation epochs. If `NULL`, uses
+  `500` up to 10,000 samples and `200` above, as umap-learn and uwot.
+  Defaults to `NULL`.
 
 - neg_sample_rate:
 
@@ -59,8 +61,11 @@ params_umap(
   String. The optimiser. `"sgd_parallel"` is lock-free (Hogwild!) and
   not reproducible run to run with more than one thread. `"adam_v06"` is
   the Adam of umap-learn 0.6, meant to pair with `init = "recursive"`.
+  `"ibumap"` replaces negative sampling with ibUMAP's dense repulsive
+  field on an FFT grid, `"ibumap_moments"` is the paper's own form of
+  that field; both 2D only. `"adam_v06"` and the ibUMAP optimisers are
   UMAP only, not densMAP. One of
-  `c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06")`.
+  `c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06", "ibumap", "ibumap_moments")`.
   Defaults to `"adam_parallel"`.
 
 - init:
@@ -91,7 +96,8 @@ A named list with the following elements:
 - lr - Numeric. Learning rate. Defaults to `1.0`.
 
 - n_epochs - Integer or `NULL`. Number of optimisation epochs. If
-  `NULL`, resolved downstream based on data size. Defaults to `NULL`.
+  `NULL`, uses `500` up to 10,000 samples and `200` above, as umap-learn
+  and uwot. Defaults to `NULL`.
 
 - neg_sample_rate - Integer. Number of negative samples per positive
   sample. Defaults to `5L`.
@@ -101,8 +107,11 @@ A named list with the following elements:
 - optimiser - String. The optimiser. `"sgd_parallel"` is lock-free
   (Hogwild!) and not reproducible run to run with more than one thread.
   `"adam_v06"` is the Adam of umap-learn 0.6, meant to pair with
-  `init = "recursive"`. UMAP only, not densMAP. One of
-  `c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06")`.
+  `init = "recursive"`. `"ibumap"` replaces negative sampling with
+  ibUMAP's dense repulsive field on an FFT grid, `"ibumap_moments"` is
+  the paper's own form of that field; both 2D only. `"adam_v06"` and the
+  ibUMAP optimisers are UMAP only, not densMAP. One of
+  `c("adam_parallel", "sgd", "sgd_parallel", "adam", "adam_v06", "ibumap", "ibumap_moments")`.
   Defaults to `"adam_parallel"`.
 
 - init - String. Embedding initialisation method. `"recursive"` is the

@@ -1,7 +1,7 @@
 # Check PaCMAP params
 
 Checkmate extension for the output of
-[`params_pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_pacmap.md).
+[`params_pacmap()`](https://bixverse.github.io/manifoldsR/reference/params_pacmap.md).
 
 ## Usage
 

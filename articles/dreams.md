@@ -39,11 +39,11 @@ $`y_e`$ is the centred reference, $`\alpha = \|Y\|_F / \|Y_e\|_F`$
 rescales it to the current size of the embedding, and $`\eta`$ is the
 automatic openTSNE learning rate. The optimisation starts from the
 reference too, so the `init` element of
-[`params_tsne()`](https://gregorlueg.github.io/manifoldsR/reference/params_tsne.md)
+[`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md)
 is ignored.
 
 One knob, set via
-[`params_dreams()`](https://gregorlueg.github.io/manifoldsR/reference/params_dreams.md):
+[`params_dreams()`](https://bixverse.github.io/manifoldsR/reference/params_dreams.md):
 
 - `lambda`. Regularisation strength in `[0, 1]`. `0` is t-SNE (started
   from the reference), `1` returns the reference. Defaults to `0.15`,
@@ -51,8 +51,7 @@ One knob, set via
 
 The regulariser is `O(n)` per epoch on top of the Barnes-Hut or FFT
 repulsion, so DREAMS costs about what t-SNE costs. Every `approx_type`
-from
-[`tsne()`](https://gregorlueg.github.io/manifoldsR/reference/tsne.md)
+from [`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md)
 works here as well.
 
 ### Measuring both ends
@@ -169,10 +168,10 @@ ggplot(
 ![](dreams_files/figure-html/pca%20tsne%20dreams%20plot-1.png)
 
 PCA gets the four supergroups in the right places and smears the
-subclusters within them. t-SNE separates all 16 subclusters cleanly, and
-then scatters them over the plane with no regard for which supergroup
-they belong to. DREAMS keeps the 16 subclusters separated and keeps each
-supergroup together.
+subclusters within them. t-SNE separates all 16 subclusters cleanly, but
+only loosely keeps the supergroups together: subclusters of one
+supergroup drift apart with other supergroups in between. DREAMS keeps
+the 16 subclusters separated and keeps each supergroup together.
 
 ``` r
 
@@ -187,7 +186,7 @@ lapply(embeddings, \(embd) {
 #>    method global local
 #>    <char>  <num> <num>
 #> 1:    PCA  0.896 0.061
-#> 2:   tSNE  0.501 0.228
+#> 2:   tSNE  0.518 0.230
 #> 3: DREAMS  0.881 0.191
 ```
 
@@ -224,10 +223,10 @@ lapply(lambda_sweep, \(embd) {
   .[, lapply(.SD, round, 3), by = lambda]
 #>           lambda global local
 #>           <char>  <num> <num>
-#> 1: lambda = 0.00  0.379 0.231
-#> 2: lambda = 0.05  0.800 0.222
+#> 1: lambda = 0.00  0.400 0.230
+#> 2: lambda = 0.05  0.807 0.223
 #> 3: lambda = 0.15  0.881 0.191
-#> 4: lambda = 0.50  0.903 0.134
+#> 4: lambda = 0.50  0.911 0.136
 #> 5: lambda = 1.00  0.896 0.061
 ```
 
@@ -332,12 +331,12 @@ ggplot(
 ![](dreams_files/figure-html/trajectory%20plot-1.png)
 
 Mixed bag. The branch order along the main stem follows PHATE, where
-t-SNE just piles branches 3 and 5 on top of each other. But the long
-PHATE tips of branches 2 and 5 tear off into separate islands. That’s
-DREAMS itself, not this implementation: the authors’ openTSNE fork
-breaks the same two branches into the same number of pieces on this
-data, with a PCA reference as well. At `lambda = 0.05` both branches
-stay in one piece, so on long trajectories go lower than the default.
+t-SNE piles branches 4 and 5 on top of each other. But the long PHATE
+tips of branches 2 and 5 tear off into separate islands. That’s DREAMS
+itself, not this implementation: the authors’ openTSNE fork breaks the
+same two branches into the same number of pieces on this data, with a
+PCA reference as well. At `lambda = 0.05` both branches stay in one
+piece, so on long trajectories go lower than the default.
 
 Already have a `NearestNeighbours` object? Pass it via `knn =` and
 DREAMS skips the search, same as every other method in the package.

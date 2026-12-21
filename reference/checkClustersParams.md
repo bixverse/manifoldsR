@@ -1,7 +1,7 @@
 # Check cluster params
 
 Checkmate extension for the output of
-[`params_clusters()`](https://gregorlueg.github.io/manifoldsR/reference/params_clusters.md).
+[`params_clusters()`](https://bixverse.github.io/manifoldsR/reference/params_clusters.md).
 
 ## Usage
 

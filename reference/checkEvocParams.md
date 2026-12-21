@@ -1,7 +1,7 @@
 # Check EVoC params
 
 Checkmate extension for the output of
-[`params_evoc()`](https://gregorlueg.github.io/manifoldsR/reference/params_evoc.md).
+[`params_evoc()`](https://bixverse.github.io/manifoldsR/reference/params_evoc.md).
 
 ## Usage
 

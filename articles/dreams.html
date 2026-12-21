@@ -18,7 +18,7 @@
 <link href="dreams_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="DREAMS">
-<meta property="og:image" content="https://gregorlueg.github.io/manifoldsR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -80,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>DREAMS</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-30</p>
+      <p class="date">2026-12-21</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/dreams.qmd" class="external-link"><code>vignettes/articles/dreams.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/dreams.qmd" class="external-link"><code>vignettes/articles/dreams.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -97,7 +97,7 @@
 <p>DREAMS sits in between. It is t-SNE with an extra pull towards a global reference embedding, PCA by default. You keep the clusters of t-SNE and their positions relative to each other start meaning something again. Original work by Kury, Kobak &amp; Damrich, Transactions on Machine Learning Research, 2026.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://magrittr.tidyverse.org" class="external-link">magrittr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
@@ -223,7 +223,7 @@
 </div>
 </div>
 </div>
-<p>PCA gets the four supergroups in the right places and smears the subclusters within them. t-SNE separates all 16 subclusters cleanly, and then scatters them over the plane with no regard for which supergroup they belong to. DREAMS keeps the 16 subclusters separated and keeps each supergroup together.</p>
+<p>PCA gets the four supergroups in the right places and smears the subclusters within them. t-SNE separates all 16 subclusters cleanly, but only loosely keeps the supergroups together: subclusters of one supergroup drift apart with other supergroups in between. DREAMS keeps the 16 subclusters separated and keeps each supergroup together.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">embeddings</span>, \<span class="op">(</span><span class="va">embd</span><span class="op">)</span> <span class="op">{</span></span>
@@ -237,7 +237,7 @@
 <span><span class="co">#&gt;    method global local</span></span>
 <span><span class="co">#&gt;    &lt;char&gt;  &lt;num&gt; &lt;num&gt;</span></span>
 <span><span class="co">#&gt; 1:    PCA  0.896 0.061</span></span>
-<span><span class="co">#&gt; 2:   tSNE  0.501 0.228</span></span>
+<span><span class="co">#&gt; 2:   tSNE  0.518 0.230</span></span>
 <span><span class="co">#&gt; 3: DREAMS  0.881 0.191</span></span></code></pre></div>
 </div>
 <p>The numbers say the same thing. DREAMS matches PCA on the global score and keeps most of the kNN preservation of t-SNE. PCA’s local score is dismal: two dimensions out of fifty is not enough to keep anyone’s neighbours.</p>
@@ -268,10 +268,10 @@
 <span>  <span class="va">.</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">.SD</span>, <span class="va">round</span>, <span class="fl">3</span><span class="op">)</span>, by <span class="op">=</span> <span class="va">lambda</span><span class="op">]</span></span>
 <span><span class="co">#&gt;           lambda global local</span></span>
 <span><span class="co">#&gt;           &lt;char&gt;  &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: lambda = 0.00  0.379 0.231</span></span>
-<span><span class="co">#&gt; 2: lambda = 0.05  0.800 0.222</span></span>
+<span><span class="co">#&gt; 1: lambda = 0.00  0.400 0.230</span></span>
+<span><span class="co">#&gt; 2: lambda = 0.05  0.807 0.223</span></span>
 <span><span class="co">#&gt; 3: lambda = 0.15  0.881 0.191</span></span>
-<span><span class="co">#&gt; 4: lambda = 0.50  0.903 0.134</span></span>
+<span><span class="co">#&gt; 4: lambda = 0.50  0.911 0.136</span></span>
 <span><span class="co">#&gt; 5: lambda = 1.00  0.896 0.061</span></span></code></pre></div>
 </div>
 <div class="cell">
@@ -369,7 +369,7 @@
 </div>
 </div>
 </div>
-<p>Mixed bag. The branch order along the main stem follows PHATE, where t-SNE just piles branches 3 and 5 on top of each other. But the long PHATE tips of branches 2 and 5 tear off into separate islands. That’s DREAMS itself, not this implementation: the authors’ openTSNE fork breaks the same two branches into the same number of pieces on this data, with a PCA reference as well. At <code>lambda = 0.05</code> both branches stay in one piece, so on long trajectories go lower than the default.</p>
+<p>Mixed bag. The branch order along the main stem follows PHATE, where t-SNE piles branches 4 and 5 on top of each other. But the long PHATE tips of branches 2 and 5 tear off into separate islands. That’s DREAMS itself, not this implementation: the authors’ openTSNE fork breaks the same two branches into the same number of pieces on this data, with a PCA reference as well. At <code>lambda = 0.05</code> both branches stay in one piece, so on long trajectories go lower than the default.</p>
 <p>Already have a <code>NearestNeighbours</code> object? Pass it via <code>knn =</code> and DREAMS skips the search, same as every other method in the package.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

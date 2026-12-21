@@ -39,7 +39,7 @@ kmeans_cluster(
 - kmeans_params:
 
   Named list. K-means parameters, see
-  [`params_kmeans()`](https://gregorlueg.github.io/manifoldsR/reference/params_kmeans.md).
+  [`params_kmeans()`](https://bixverse.github.io/manifoldsR/reference/params_kmeans.md).
 
 - seed:
 
@@ -77,5 +77,5 @@ km
 #>   metric:     euclidean 
 #>   k:          4 
 #>   n:          500 
-#>   sizes:      min= 0  median= 39  max= 121 
+#>   sizes:      min= 0  median= 127  max= 190 
 ```

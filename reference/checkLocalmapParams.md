@@ -1,7 +1,7 @@
 # Check LocalMAP params
 
 Checkmate extension for the output of
-[`params_localmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_localmap.md).
+[`params_localmap()`](https://bixverse.github.io/manifoldsR/reference/params_localmap.md).
 
 ## Usage
 

@@ -11,7 +11,8 @@ pacmap(
   data,
   knn = NULL,
   n_dim = 2L,
-  knn_method = c("ivf", "nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive"),
+  knn_method = c("ivf", "nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive",
+    "pipnn"),
   nn_params = params_nn(),
   pacmap_params = params_pacmap(),
   seed = 42L,
@@ -42,18 +43,18 @@ pacmap(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"ivf"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - pacmap_params:
 
   Named list. PaCMAP algorithm parameters, see
-  [`params_pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_pacmap.md).
+  [`params_pacmap()`](https://bixverse.github.io/manifoldsR/reference/params_pacmap.md).
   Controls near/mid-near/further pair counts. The kNN search runs
   `n_near + 50` wide and the near pairs are the best of those by locally
   scaled distance.

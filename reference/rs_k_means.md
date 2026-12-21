@@ -29,7 +29,7 @@ rs_k_means(data, k, algorithm, kmeans_params, seed, verbose)
 - kmeans_params:
 
   Named list. Parameters produced by
-  [`params_kmeans()`](https://gregorlueg.github.io/manifoldsR/reference/params_kmeans.md).
+  [`params_kmeans()`](https://bixverse.github.io/manifoldsR/reference/params_kmeans.md).
 
 - seed:
 

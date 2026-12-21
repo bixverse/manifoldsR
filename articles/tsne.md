@@ -344,7 +344,7 @@ ggplot(
 `"bh_qd"` is the quick-and-dirty Barnes-Hut flavour from
 [qdtsne](https://github.com/libscran/qdtsne). Two shortcuts: the tree
 depth is capped at `max_depth` (see
-[`params_tsne()`](https://gregorlueg.github.io/manifoldsR/reference/params_tsne.md),
+[`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md),
 default `7L`), and the repulsion is computed once per leaf from its
 centre of mass instead of once per point. Each point then only adds its
 interactions with the rest of its own leaf. You lose a bit of precision
@@ -514,11 +514,11 @@ microbenchmark::microbenchmark(
 )
 #> Warning in microbenchmark::microbenchmark(Rtsne = {: less accurate nanosecond
 #> times to avoid potential integer overflows
-#> Unit: seconds
+#> Unit: milliseconds
 #>            expr      min       lq     mean   median       uq      max neval
-#>           Rtsne 7.311697 7.311697 7.311697 7.311697 7.311697 7.311697     1
-#>     manifold_bh 1.773327 1.773327 1.773327 1.773327 1.773327 1.773327     1
-#>  manifold_bh_qd 1.046854 1.046854 1.046854 1.046854 1.046854 1.046854     1
+#>           Rtsne 7059.033 7059.033 7059.033 7059.033 7059.033 7059.033     1
+#>     manifold_bh 1649.526 1649.526 1649.526 1649.526 1649.526 1649.526     1
+#>  manifold_bh_qd  995.933  995.933  995.933  995.933  995.933  995.933     1
 ```
 
 The impact here is massive already. Let’s see what happens with both BH
@@ -573,10 +573,10 @@ microbenchmark::microbenchmark(
 )
 #> Unit: seconds
 #>             expr       min        lq      mean    median        uq       max
-#>      manifold_bh 25.213231 25.213231 25.213231 25.213231 25.213231 25.213231
-#>   manifold_bh_qd  4.724965  4.724965  4.724965  4.724965  4.724965  4.724965
-#>     manifold_fft  6.508320  6.508320  6.508320  6.508320  6.508320  6.508320
-#>  manifold_fft_3k  5.222061  5.222061  5.222061  5.222061  5.222061  5.222061
+#>      manifold_bh 24.408149 24.408149 24.408149 24.408149 24.408149 24.408149
+#>   manifold_bh_qd  4.988873  4.988873  4.988873  4.988873  4.988873  4.988873
+#>     manifold_fft  6.597907  6.597907  6.597907  6.597907  6.597907  6.597907
+#>  manifold_fft_3k  5.386958  5.386958  5.386958  5.386958  5.386958  5.386958
 #>  neval
 #>      1
 #>      1

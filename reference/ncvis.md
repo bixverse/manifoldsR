@@ -18,7 +18,8 @@ ncvis(
   k = 15L,
   min_dist = 0.001,
   spread = 1,
-  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf"),
+  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf",
+    "pipnn"),
   nn_params = params_nn(),
   ncvis_params = params_ncvis(),
   seed = 42L,
@@ -63,18 +64,18 @@ ncvis(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"nndescent"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - ncvis_params:
 
   Named list. NCVis algorithm parameters, see
-  [`params_ncvis()`](https://gregorlueg.github.io/manifoldsR/reference/params_ncvis.md).
+  [`params_ncvis()`](https://bixverse.github.io/manifoldsR/reference/params_ncvis.md).
 
 - seed:
 

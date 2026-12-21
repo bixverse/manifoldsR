@@ -55,9 +55,8 @@ exhaustive
 #>   k_neighbours: 10
 ```
 
-There is a set of getters for these classes, see below. An important
-note is that the indices are *0-based (from Rust)*, so if you wish to
-use them in R, you need to be aware of this!
+There is a set of getters for these classes, see below. The indices are
+1-based, so you can use them in R directly.
 
 ``` r
 
@@ -109,9 +108,9 @@ all(get_idx_flat(kmknn) == get_idx_flat(exhaustive))
 
 This package is designed to deal with large datasets and leverages under
 the hood the [`ann-search-rs`
-crate](https://github.com/GregorLueg/ann-search-rs) which provides
-various approximate nearest neighbour searches. The 4 methods exposed in
-this package are (+ the exhaustive version above):
+crate](https://github.com/bixverse/ann-search-rs) which provides various
+approximate nearest neighbour searches. The six methods exposed in this
+package are (+ the exact versions above):
 
 | Method | Features | Class | Use case |
 |----|----|----|----|
@@ -119,6 +118,7 @@ this package are (+ the exhaustive version above):
 | Annoy | Classic in single cell, scales well to data sets of up to 500,000 | Tree-based | Large data sets, small dimensionality |
 | HNSW | Powerful on large datasets (≥ 500,000), slightly slower index build type, fast queries. The implementation here uses a benign race condition during index building. | Graph-based | Large data sets, small to large dimensionality |
 | NNDescent | Another graph-based version, good all-rounder when certain sizes are reached (≥ 100,000) | Graph-based | Medium data sets, small to large dimensionality |
+| PiPNN | Lower-memory alternative to NNDescent: a pruned graph built from overlapping partitions, then beam-searched for the kNN. `pipnn_ef_search` trades recall for speed. Euclidean and cosine only. | Graph-based | Large data sets where memory is tight |
 | IVF | A fast cluster-based index powering libraries like FAISS. | Cluster-based | Large data sets, any dimensionality. You can squeeze out aggressively speed with the n_probe parameter if need be. Be careful to set n_list pending your data structure. If you have few well defined data clusters, it is better to set it lower for this method. |
 
 manifoldsR defaults to `kMkNN`, but you can play around with the
@@ -203,19 +203,28 @@ microbenchmark::microbenchmark(
       .verbose = FALSE
     )
   },
+  pipnn = {
+    generate_knn_graph(
+      data = cluster_data$data,
+      k = k,
+      knn_method = "pipnn",
+      .verbose = FALSE
+    )
+  },
   times = 1L # single comparison for speed
 )
 #> Warning in microbenchmark::microbenchmark(exhaustive = {: less accurate
 #> nanosecond times to avoid potential integer overflows
 #> Unit: milliseconds
 #>        expr       min        lq      mean    median        uq       max neval
-#>  exhaustive  1.471900  1.471900  1.471900  1.471900  1.471900  1.471900     1
-#>       kmknn 13.231643 13.231643 13.231643 13.231643 13.231643 13.231643     1
-#>       annoy  7.560851  7.560851  7.560851  7.560851  7.560851  7.560851     1
-#>        hnsw  8.500366  8.500366  8.500366  8.500366  8.500366  8.500366     1
-#>    balltree  1.759269  1.759269  1.759269  1.759269  1.759269  1.759269     1
-#>   nndescent  5.163089  5.163089  5.163089  5.163089  5.163089  5.163089     1
-#>         ivf 12.535463 12.535463 12.535463 12.535463 12.535463 12.535463     1
+#>  exhaustive  1.995593  1.995593  1.995593  1.995593  1.995593  1.995593     1
+#>       kmknn 12.922216 12.922216 12.922216 12.922216 12.922216 12.922216     1
+#>       annoy  8.905651  8.905651  8.905651  8.905651  8.905651  8.905651     1
+#>        hnsw  9.595558  9.595558  9.595558  9.595558  9.595558  9.595558     1
+#>    balltree  1.944138  1.944138  1.944138  1.944138  1.944138  1.944138     1
+#>   nndescent  5.493631  5.493631  5.493631  5.493631  5.493631  5.493631     1
+#>         ivf 14.799319 14.799319 14.799319 14.799319 14.799319 14.799319     1
+#>       pipnn  6.875987  6.875987  6.875987  6.875987  6.875987  6.875987     1
 ```
 
 On small datasets, the exhaustive search beats everything. We need to
@@ -289,22 +298,32 @@ microbenchmark::microbenchmark(
       .verbose = FALSE
     )
   },
+  pipnn = {
+    generate_knn_graph(
+      data = benchmark_data$data,
+      k = k,
+      knn_method = "pipnn",
+      .verbose = FALSE
+    )
+  },
   times = 1L # single comparison for speed
 )
 #> Unit: milliseconds
 #>        expr      min       lq     mean   median       uq      max neval
-#>  exhaustive 528.6729 528.6729 528.6729 528.6729 528.6729 528.6729     1
-#>       kmknn 140.6889 140.6889 140.6889 140.6889 140.6889 140.6889     1
-#>       annoy 723.0372 723.0372 723.0372 723.0372 723.0372 723.0372     1
-#>        hnsw 793.4261 793.4261 793.4261 793.4261 793.4261 793.4261     1
-#>    balltree 199.9731 199.9731 199.9731 199.9731 199.9731 199.9731     1
-#>   nndescent 111.8500 111.8500 111.8500 111.8500 111.8500 111.8500     1
-#>         ivf 173.2884 173.2884 173.2884 173.2884 173.2884 173.2884     1
+#>  exhaustive 591.6803 591.6803 591.6803 591.6803 591.6803 591.6803     1
+#>       kmknn 168.0328 168.0328 168.0328 168.0328 168.0328 168.0328     1
+#>       annoy 821.5434 821.5434 821.5434 821.5434 821.5434 821.5434     1
+#>        hnsw 924.1032 924.1032 924.1032 924.1032 924.1032 924.1032     1
+#>    balltree 242.4990 242.4990 242.4990 242.4990 242.4990 242.4990     1
+#>   nndescent 149.8677 149.8677 149.8677 149.8677 149.8677 149.8677     1
+#>         ivf 156.7157 156.7157 156.7157 156.7157 156.7157 156.7157     1
+#>       pipnn 298.2103 298.2103 298.2103 298.2103 298.2103 298.2103     1
 ```
 
-We start observing the first pattern, that the approximate nearest
-neighbour searches are faster than the exhaustive search. The delta
-becomes more pronounced with more samples:
+We start observing the first pattern: NN-Descent, IVF, PiPNN and the
+ball tree beat the exhaustive search, while Annoy and HNSW still pay for
+their index build at this size. The delta becomes more pronounced with
+more samples:
 
 ``` r
 
@@ -372,17 +391,26 @@ microbenchmark::microbenchmark(
       .verbose = FALSE
     )
   },
+  pipnn = {
+    generate_knn_graph(
+      data = benchmark_data$data,
+      k = k,
+      knn_method = "pipnn",
+      .verbose = FALSE
+    )
+  },
   times = 1L # single comparison for speed
 )
 #> Unit: milliseconds
 #>        expr       min        lq      mean    median        uq       max neval
-#>  exhaustive 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179     1
-#>       kmknn  359.9743  359.9743  359.9743  359.9743  359.9743  359.9743     1
-#>       annoy 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793     1
-#>        hnsw 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684     1
-#>    balltree  682.7617  682.7617  682.7617  682.7617  682.7617  682.7617     1
-#>   nndescent  243.1813  243.1813  243.1813  243.1813  243.1813  243.1813     1
-#>         ivf  340.3645  340.3645  340.3645  340.3645  340.3645  340.3645     1
+#>  exhaustive 2270.8562 2270.8562 2270.8562 2270.8562 2270.8562 2270.8562     1
+#>       kmknn  349.4255  349.4255  349.4255  349.4255  349.4255  349.4255     1
+#>       annoy 1954.4846 1954.4846 1954.4846 1954.4846 1954.4846 1954.4846     1
+#>        hnsw 2143.2262 2143.2262 2143.2262 2143.2262 2143.2262 2143.2262     1
+#>    balltree  729.7090  729.7090  729.7090  729.7090  729.7090  729.7090     1
+#>   nndescent  276.4967  276.4967  276.4967  276.4967  276.4967  276.4967     1
+#>         ivf  303.4908  303.4908  303.4908  303.4908  303.4908  303.4908     1
+#>       pipnn  561.2334  561.2334  561.2334  561.2334  561.2334  561.2334     1
 ```
 
 #### Precision
@@ -418,7 +446,9 @@ exhaustive <- generate_knn_graph(
 true_idx <- get_idx_mat(exhaustive)
 true_dist <- get_dist_mat(exhaustive)
 
-indices <- c("hnsw", "annoy", "nndescent", "balltree", "ivf", "kmknn")
+indices <- c(
+  "hnsw", "annoy", "nndescent", "pipnn", "balltree", "ivf", "kmknn"
+)
 
 precision <- purrr::map(indices, \(idx) {
   knn_i <- generate_knn_graph(
@@ -450,11 +480,12 @@ knitr::kable(
 
 | Method    | Recall@k | Mean distance ratio |
 |:----------|---------:|--------------------:|
-| hnsw      |   0.9999 |              1.0000 |
+| hnsw      |   0.9998 |              1.0000 |
 | annoy     |   1.0000 |              1.0000 |
 | nndescent |   0.9653 |              1.0011 |
+| pipnn     |   0.9993 |              1.0000 |
 | balltree  |   0.9942 |              1.0002 |
-| ivf       |   0.9965 |              1.0001 |
+| ivf       |   0.9997 |              1.0000 |
 | kmknn     |   1.0000 |              1.0000 |
 
 NNDescent has the lowest recall here, but the distance ratio tells the
@@ -464,4 +495,4 @@ sit at near identical distances and swapping one for another costs
 nothing. For manifold learning that is exactly the kind of miss you
 don’t care about. If you wish to understand more how these methods work,
 how they compare, etc., please check this
-[out](https://github.com/GregorLueg/ann-search-rs).
+[out](https://github.com/bixverse/ann-search-rs).

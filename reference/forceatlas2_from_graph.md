@@ -37,7 +37,7 @@ forceatlas2_from_graph(
 - fa2_params:
 
   Named list. ForceAtlas2 parameters, see
-  [`params_fa2()`](https://gregorlueg.github.io/manifoldsR/reference/params_fa2.md).
+  [`params_fa2()`](https://bixverse.github.io/manifoldsR/reference/params_fa2.md).
 
 - seed:
 

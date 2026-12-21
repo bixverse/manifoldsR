@@ -27,11 +27,11 @@ Multi-threaded via 'Rayon'.
 
 Useful links:
 
-- <https://gregorlueg.github.io/manifoldsR/>
+- <https://bixverse.github.io/manifoldsR/>
 
-- <https://github.com/GregorLueg/manifoldsR>
+- <https://github.com/bixverse/manifoldsR>
 
-- Report bugs at <https://github.com/GregorLueg/manifoldsR/issues>
+- Report bugs at <https://github.com/bixverse/manifoldsR/issues>
 
 ## Author
 

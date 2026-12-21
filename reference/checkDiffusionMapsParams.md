@@ -1,7 +1,7 @@
 # Check diffusion maps params
 
 Checkmate extension for the output of
-[`params_diffusion_maps()`](https://gregorlueg.github.io/manifoldsR/reference/params_diffusion_maps.md).
+[`params_diffusion_maps()`](https://bixverse.github.io/manifoldsR/reference/params_diffusion_maps.md).
 
 ## Usage
 

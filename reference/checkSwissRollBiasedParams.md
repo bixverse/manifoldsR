@@ -1,7 +1,7 @@
 # Check biased swiss roll params
 
 Checkmate extension for the output of
-[`params_swiss_roll_biased()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll_biased.md).
+[`params_swiss_roll_biased()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll_biased.md).
 
 ## Usage
 

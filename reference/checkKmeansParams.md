@@ -1,7 +1,7 @@
 # Check k-means params
 
 Checkmate extension for the output of
-[`params_kmeans()`](https://gregorlueg.github.io/manifoldsR/reference/params_kmeans.md).
+[`params_kmeans()`](https://bixverse.github.io/manifoldsR/reference/params_kmeans.md).
 
 ## Usage
 

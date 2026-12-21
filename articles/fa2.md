@@ -40,10 +40,10 @@ between `scaling_ratio` (repulsion) and the edge weights (attraction).
 
 There are two entry points:
 
-- [`forceatlas2()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2.md)
+- [`forceatlas2()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2.md)
   takes the data (or a `NearestNeighbours` object), builds the UMAP
   fuzzy union graph like scanpy does and lays it out.
-- [`forceatlas2_from_graph()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2_from_graph.md)
+- [`forceatlas2_from_graph()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2_from_graph.md)
   takes any undirected `igraph` object, e.g. an SNN graph, a graph from
   another package or one you built by hand.
 
@@ -101,7 +101,6 @@ umap_clusters <- umap(
   data = cluster_data$data,
   k = 15L
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_clusters_df <- as.data.table(umap_clusters) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -160,7 +159,7 @@ of islands.
 ### The knobs
 
 All knobs live in
-[`params_fa2()`](https://gregorlueg.github.io/manifoldsR/reference/params_fa2.md).
+[`params_fa2()`](https://bixverse.github.io/manifoldsR/reference/params_fa2.md).
 The ones that matter:
 
 - `scaling_ratio`: repulsion strength. Bigger values spread everything
@@ -210,7 +209,7 @@ everything into a point.
 ### Bring your own graph
 
 Already have a graph? Hand it to
-[`forceatlas2_from_graph()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2_from_graph.md).
+[`forceatlas2_from_graph()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2_from_graph.md).
 Here we build a plain unweighted kNN graph in igraph from a
 `NearestNeighbours` object.
 [`igraph::simplify()`](https://r.igraph.org/reference/simplify.html)
@@ -233,8 +232,8 @@ knn_graph <- igraph::graph_from_edgelist(
   igraph::simplify()
 
 knn_graph
-#> IGRAPH ba1cdf6 U--- 25000 323921 -- 
-#> + edges from ba1cdf6:
+#> IGRAPH 5193dba U--- 25000 323922 -- 
+#> + edges from 5193dba:
 #>  [1] 1-- 114 1-- 133 1-- 309 1-- 528 1-- 643 1--1003 1--1081 1--1100 1--1213
 #> [10] 1--1219 1--1274 1--1477 1--1478 1--1577 1--2246 1--2260 1--2495 1--2541
 #> [19] 1--2601 1--2784 1--3249 1--3279 1--3843 1--4052 1--4080 2--  82 2-- 118
@@ -280,7 +279,6 @@ umap_init <- umap(
   knn = knn,
   k = 15L
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 fa2_graph_warm <- forceatlas2_from_graph(
   graph = knn_graph,
@@ -307,10 +305,10 @@ unweighted kNN graph carries enough structure on its own here; the init
 mostly decides the orientation.
 
 Only the optimisation parameters in
-[`params_fa2()`](https://gregorlueg.github.io/manifoldsR/reference/params_fa2.md)
+[`params_fa2()`](https://bixverse.github.io/manifoldsR/reference/params_fa2.md)
 apply here. The graph building and initialisation ones
 (`local_connectivity`, `bandwidth`, `init`, `randomised`) belong to
-[`forceatlas2()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2.md).
+[`forceatlas2()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2.md).
 
 ### NCVis
 

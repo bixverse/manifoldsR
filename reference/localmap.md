@@ -14,7 +14,8 @@ localmap(
   data,
   knn = NULL,
   n_dim = 2L,
-  knn_method = c("ivf", "nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive"),
+  knn_method = c("ivf", "nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive",
+    "pipnn"),
   nn_params = params_nn(),
   localmap_params = params_localmap(),
   seed = 42L,
@@ -45,18 +46,18 @@ localmap(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"ivf"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - localmap_params:
 
   Named list. LocalMAP algorithm parameters, see
-  [`params_localmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_localmap.md).
+  [`params_localmap()`](https://bixverse.github.io/manifoldsR/reference/params_localmap.md).
 
 - seed:
 

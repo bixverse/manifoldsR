@@ -41,9 +41,9 @@ UMAP and t-SNE is untouched: same graph, same repulsion, same
 optimisers.
 
 Three knobs, set via
-[`params_densmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_densmap.md)
+[`params_densmap()`](https://bixverse.github.io/manifoldsR/reference/params_densmap.md)
 and
-[`params_densne()`](https://gregorlueg.github.io/manifoldsR/reference/params_densne.md):
+[`params_densne()`](https://bixverse.github.io/manifoldsR/reference/params_densne.md):
 
 - `lambda`. Weight of the density term. `0` gets you plain UMAP or t-SNE
   back, bit for bit. Defaults are `2.0` for densMAP and `0.5` for
@@ -120,14 +120,12 @@ umap_clusters <- umap(
   seed = 42L,
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 densmap_clusters <- densmap(
   data = cluster_data$data,
   seed = 42L,
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 ```
 
 Colour both by the *input-space* radius. If the method preserved
@@ -184,10 +182,10 @@ data.table(
   method = c("UMAP", "densMAP"),
   rho = c(dens_cor(umap_clusters), dens_cor(densmap_clusters))
 )
-#>     method   rho
-#>     <char> <num>
-#> 1:    UMAP 0.012
-#> 2: densMAP 0.925
+#>     method    rho
+#>     <char>  <num>
+#> 1:    UMAP -0.001
+#> 2: densMAP  0.927
 ```
 
 Set `lambda = 0` and you are back to plain UMAP, which is a handy sanity
@@ -264,8 +262,8 @@ data.table(
 )
 #>     method   rho
 #>     <char> <num>
-#> 1:   t-SNE 0.075
-#> 2: den-SNE 0.591
+#> 1:   t-SNE 0.082
+#> 2: den-SNE 0.596
 ```
 
 t-SNE starts from a marginally better place than UMAP, since the
@@ -357,8 +355,8 @@ data.table(
 )
 #>     method   rho
 #>     <char> <num>
-#> 1:    UMAP 0.194
-#> 2: densMAP 0.789
+#> 1:    UMAP 0.298
+#> 2: densMAP 0.797
 ```
 
 ### Using pre-computed kNN graphs
@@ -385,7 +383,6 @@ densmap_from_knn <- densmap(
   seed = 42L,
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 densne_from_knn <- densne(
   data = cluster_data$data,
@@ -401,7 +398,7 @@ data.table(
 )
 #>           method   rho
 #>           <char> <num>
-#> 1: densMAP (kNN) 0.926
+#> 1: densMAP (kNN) 0.925
 #> 2: den-SNE (kNN) 0.747
 ```
 
@@ -471,20 +468,15 @@ lambda_sweep <- rbindlist(lapply(c(0, 0.5, 2, 5, 10), \(l) {
     separation = round(mean(sep$between_dists) / mean(sep$within_dists), 2)
   )
 }))
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 lambda_sweep
 #>    lambda   rho separation
 #>     <num> <num>      <num>
-#> 1:    0.0 0.033      15.28
-#> 2:    0.5 0.923      27.08
-#> 3:    2.0 0.935      27.50
-#> 4:    5.0 0.938      25.06
-#> 5:   10.0 0.942      21.47
+#> 1:    0.0 0.022      14.50
+#> 2:    0.5 0.928      27.31
+#> 3:    2.0 0.939      26.24
+#> 4:    5.0 0.943      23.17
+#> 5:   10.0 0.944      20.27
 ```
 
 ``` r

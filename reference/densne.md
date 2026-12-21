@@ -16,7 +16,8 @@ densne(
   n_dim = 2L,
   perplexity = 30,
   approx_type = c("bh", "bh_qd", "fft", "fft_3k"),
-  knn_method = c("ivf", "kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive"),
+  knn_method = c("ivf", "kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive",
+    "pipnn"),
   nn_params = params_nn(),
   tsne_params = params_tsne(),
   dens_params = params_densne(),
@@ -55,7 +56,7 @@ densne(
   Character. Approximation method for computing repulsive forces. One of
   `"bh"` for Barnes-Hut, `"bh_qd"` for the quick-and-dirty Barnes-Hut of
   qdtsne (tree depth capped at `max_depth` in
-  [`params_tsne()`](https://gregorlueg.github.io/manifoldsR/reference/params_tsne.md),
+  [`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md),
   repulsion computed once per leaf), `"fft"` for FFT-accelerated
   interpolation or `"fft_3k"` for the three-kernel variant of the latter
   (one forward and three inverse FFTs per epoch instead of four each).
@@ -64,23 +65,23 @@ densne(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"ivf"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - tsne_params:
 
   Named list. t-SNE algorithm parameters, see
-  [`params_tsne()`](https://gregorlueg.github.io/manifoldsR/reference/params_tsne.md).
+  [`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md).
 
 - dens_params:
 
   Named list. Density-preservation parameters, see
-  [`params_densne()`](https://gregorlueg.github.io/manifoldsR/reference/params_densne.md).
+  [`params_densne()`](https://bixverse.github.io/manifoldsR/reference/params_densne.md).
 
 - seed:
 
@@ -101,9 +102,9 @@ den-SNE embedding.
 
 The number of neighbours will be `3 * perplexity`, as this is a usual
 default in tSNE. Setting `lambda` to `0` in
-[`params_densne()`](https://gregorlueg.github.io/manifoldsR/reference/params_densne.md)
+[`params_densne()`](https://bixverse.github.io/manifoldsR/reference/params_densne.md)
 recovers plain
-[`tsne()`](https://gregorlueg.github.io/manifoldsR/reference/tsne.md)
+[`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md)
 exactly. The default `lambda` is twenty times smaller than the densMAP
 one, matching the reference implementations.
 

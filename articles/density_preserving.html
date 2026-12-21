@@ -18,7 +18,7 @@
 <link href="density_preserving_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Density-preserving embeddings">
-<meta property="og:image" content="https://gregorlueg.github.io/manifoldsR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -80,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Density-preserving embeddings</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-30</p>
+      <p class="date">2026-12-21</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/density_preserving.qmd" class="external-link"><code>vignettes/articles/density_preserving.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/density_preserving.qmd" class="external-link"><code>vignettes/articles/density_preserving.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -97,7 +97,7 @@
 <p>densMAP and den-SNE fix that, and <code>manifoldsR</code> wraps the fast Rust implementations of both. Original work by <a href="https://www.nature.com/articles/s41587-020-00801-7" class="external-link">Narayan, Berger &amp; Cho</a>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://magrittr.tidyverse.org" class="external-link">magrittr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
@@ -172,14 +172,12 @@
 <span>  seed <span class="op">=</span> <span class="fl">42L</span>,</span>
 <span>  .verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
 <span></span>
 <span><span class="va">densmap_clusters</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/densmap.html">densmap</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">cluster_data</span><span class="op">$</span><span class="va">data</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">42L</span>,</span>
 <span>  .verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>Colour both by the <em>input-space</em> radius. If the method preserved density, the colour gradient should track how big the blobs look.</p>
 <div class="cell">
@@ -233,10 +231,10 @@
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UMAP"</span>, <span class="st">"densMAP"</span><span class="op">)</span>,</span>
 <span>  rho <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu">dens_cor</span><span class="op">(</span><span class="va">umap_clusters</span><span class="op">)</span>, <span class="fu">dens_cor</span><span class="op">(</span><span class="va">densmap_clusters</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;     method   rho</span></span>
-<span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    UMAP 0.012</span></span>
-<span><span class="co">#&gt; 2: densMAP 0.925</span></span></code></pre></div>
+<span><span class="co">#&gt;     method    rho</span></span>
+<span><span class="co">#&gt;     &lt;char&gt;  &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:    UMAP -0.001</span></span>
+<span><span class="co">#&gt; 2: densMAP  0.927</span></span></code></pre></div>
 </div>
 <p>Set <code>lambda = 0</code> and you are back to plain UMAP, which is a handy sanity check and also the cheapest way to A/B the thing:</p>
 <div class="cell">
@@ -311,8 +309,8 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:   t-SNE 0.075</span></span>
-<span><span class="co">#&gt; 2: den-SNE 0.591</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:   t-SNE 0.082</span></span>
+<span><span class="co">#&gt; 2: den-SNE 0.596</span></span></code></pre></div>
 </div>
 <p>t-SNE starts from a marginally better place than UMAP, since the exaggeration schedule leaves a little size variation intact, but it is still close to nothing. den-SNE pulls well clear of it, though it does not reach densMAP. That gap is real and expected: the default <code>lambda</code> is four times smaller, and the t-SNE repulsion fights the density term harder.</p>
 <p><strong>Note:</strong> den-SNE inherits every t-SNE constraint. Two dimensions only, and if you hand it a pre-computed kNN graph the <code>k</code> has to exceed the perplexity. It also takes the same <code>approx_type</code> options, including the quick-and-dirty Barnes-Hut (<code>"bh_qd"</code>) if you want it faster.</p>
@@ -393,8 +391,8 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    UMAP 0.194</span></span>
-<span><span class="co">#&gt; 2: densMAP 0.789</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:    UMAP 0.298</span></span>
+<span><span class="co">#&gt; 2: densMAP 0.797</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="using-pre-computed-knn-graphs">Using pre-computed kNN graphs<a class="anchor" aria-label="anchor" href="#using-pre-computed-knn-graphs"></a>
 </h3>
@@ -414,7 +412,6 @@
 <span>  seed <span class="op">=</span> <span class="fl">42L</span>,</span>
 <span>  .verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
 <span></span>
 <span><span class="va">densne_from_knn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/densne.html">densne</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">cluster_data</span><span class="op">$</span><span class="va">data</span>,</span>
@@ -430,7 +427,7 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;           method   rho</span></span>
 <span><span class="co">#&gt;           &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: densMAP (kNN) 0.926</span></span>
+<span><span class="co">#&gt; 1: densMAP (kNN) 0.925</span></span>
 <span><span class="co">#&gt; 2: den-SNE (kNN) 0.747</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="tuning-lambda">Tuning lambda<a class="anchor" aria-label="anchor" href="#tuning-lambda"></a>
@@ -493,20 +490,15 @@
 <span>    separation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sep</span><span class="op">$</span><span class="va">between_dists</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sep</span><span class="op">$</span><span class="va">within_dists</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
-<span><span class="co">#&gt; Using n_epochs = 500 (Adam optimiser or dataset &lt;=10k samples)</span></span>
 <span></span>
 <span><span class="va">lambda_sweep</span></span>
 <span><span class="co">#&gt;    lambda   rho separation</span></span>
 <span><span class="co">#&gt;     &lt;num&gt; &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    0.0 0.033      15.28</span></span>
-<span><span class="co">#&gt; 2:    0.5 0.923      27.08</span></span>
-<span><span class="co">#&gt; 3:    2.0 0.935      27.50</span></span>
-<span><span class="co">#&gt; 4:    5.0 0.938      25.06</span></span>
-<span><span class="co">#&gt; 5:   10.0 0.942      21.47</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:    0.0 0.022      14.50</span></span>
+<span><span class="co">#&gt; 2:    0.5 0.928      27.31</span></span>
+<span><span class="co">#&gt; 3:    2.0 0.939      26.24</span></span>
+<span><span class="co">#&gt; 4:    5.0 0.943      23.17</span></span>
+<span><span class="co">#&gt; 5:   10.0 0.944      20.27</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">

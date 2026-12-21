@@ -1,7 +1,7 @@
 # Check hierarchical cluster params
 
 Checkmate extension for the output of
-[`params_hierarchical()`](https://gregorlueg.github.io/manifoldsR/reference/params_hierarchical.md).
+[`params_hierarchical()`](https://bixverse.github.io/manifoldsR/reference/params_hierarchical.md).
 
 ## Usage
 

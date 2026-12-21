@@ -4,19 +4,19 @@
 Each forwards to its replacement after a deprecation warning.
 
 - `params_swiss_role()` -\>
-  [`params_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll.md)
+  [`params_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll.md)
 
 - `params_swiss_role_biased()` -\>
-  [`params_swiss_roll_biased()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll_biased.md)
+  [`params_swiss_roll_biased()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll_biased.md)
 
 - `rs_data_swiss_role()` -\>
-  [`rs_data_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/rs_data_swiss_roll.md)
+  [`rs_data_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/rs_data_swiss_roll.md)
 
 - `rs_data_biased_swiss_role()` -\>
-  [`rs_data_biased_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/rs_data_biased_swiss_roll.md)
+  [`rs_data_biased_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/rs_data_biased_swiss_roll.md)
 
 - `rs_intertia()` -\>
-  [`rs_inertia()`](https://gregorlueg.github.io/manifoldsR/reference/rs_inertia.md)
+  [`rs_inertia()`](https://bixverse.github.io/manifoldsR/reference/rs_inertia.md)
 
 ## Usage
 

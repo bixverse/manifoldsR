@@ -2,7 +2,7 @@
 
 densMAP takes the same parameters as UMAP plus the three density knobs,
 so this delegates to
-[`.prepare_umap_params()`](https://gregorlueg.github.io/manifoldsR/reference/dot-prepare_umap_params.md)
+[`.prepare_umap_params()`](https://bixverse.github.io/manifoldsR/reference/dot-prepare_umap_params.md)
 and appends them.
 
 ## Usage

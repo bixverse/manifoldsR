@@ -46,7 +46,7 @@ reassignment is performed each iteration. Lower-dimensional data (dim \<
 96) falls back to direct SIMD-accelerated loops, which avoid the GEMM
 kernel overhead at small dimensions. (If you wish you can actually
 control the exact dispatch. The
-[`params_kmeans()`](https://gregorlueg.github.io/manifoldsR/reference/params_kmeans.md)
+[`params_kmeans()`](https://bixverse.github.io/manifoldsR/reference/params_kmeans.md)
 give you tight control if needed.)
 
 **e-means** ([Bessa et al. 2026](https://arxiv.org/abs/2611.09501)) is
@@ -121,7 +121,6 @@ umap_embd <- umap(
   k = 15L,
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 base_df <- as.data.table(umap_embd) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -174,9 +173,9 @@ ggplot(base_df, aes(x = UMAP1, y = UMAP2)) +
 ``` r
 
 cat("ARI:", calc_ari(cluster_data$membership, membership(km_correct)), "\n")
-#> ARI: 0.8671586
+#> ARI: 0.8470106
 cat("Inertia:", calc_inertia(km_correct, data = cluster_data$data), "\n")
-#> Inertia: 4973336
+#> Inertia: 5170605
 cat(
   "Silhouette:",
   calc_silhouette_score(
@@ -185,7 +184,7 @@ cat(
   )$mean_silhouette,
   "\n"
 )
-#> Silhouette: 0.6270099
+#> Silhouette: 0.6345681
 ```
 
 #### e-means at the correct k
@@ -218,7 +217,7 @@ data.table(
 )
 #>    method       ari inertia
 #>    <char>     <num>   <num>
-#> 1:  lloyd 0.8671586 4973336
+#> 1:  lloyd 0.8470106 5170605
 #> 2: emeans 1.0000000 3201178
 ```
 
@@ -301,18 +300,17 @@ gridExtra::grid.arrange(p_full, p_emeans, p_mini, ncol = 3)
 
 Lloyd’s and e-means both spread the points across all 25 centroids and
 split true clusters to do it. e-means revives starved centroids by
-design, so it won’t leave any idle either. Mini-batch k-means, due to
-its incremental learning rate, lets the extra centroids starve: they
-attract very few points and the result mirrors the true structure much
-more closely. If you over-specify `k` on purpose, mini-batch is still
-the one to reach for.
+design, so it won’t leave any idle either. Mini-batch k-means uses all
+25 as well, but its incremental learning rate splits fewer of the true
+clusters, and it scores the highest ARI of the three. If you
+over-specify `k` on purpose, mini-batch is still the one to reach for.
 
 ``` r
 
 cat("Lloyd's k-means:\n")
 #> Lloyd's k-means:
 cat("  ARI:", calc_ari(cluster_data$membership, membership(km_full)), "\n")
-#>   ARI: 0.7086227
+#>   ARI: 0.8520255
 cat("  Effective clusters:", length(unique(membership(km_full))), "\n")
 #>   Effective clusters: 25
 cat(
@@ -323,7 +321,7 @@ cat(
   )$mean_silhouette,
   "\n"
 )
-#>   Silhouette: 0.4140061
+#>   Silhouette: 0.546402
 
 cat("\ne-means:\n")
 #> 
@@ -333,7 +331,7 @@ cat(
   calc_ari(cluster_data$membership, membership(km_emeans_over)),
   "\n"
 )
-#>   ARI: 0.7683307
+#>   ARI: 0.7336723
 cat("  Effective clusters:", length(unique(membership(km_emeans_over))), "\n")
 #>   Effective clusters: 25
 cat(
@@ -344,13 +342,13 @@ cat(
   )$mean_silhouette,
   "\n"
 )
-#>   Silhouette: 0.3862118
+#>   Silhouette: 0.3885987
 
 cat("\nMini-batch k-means:\n")
 #> 
 #> Mini-batch k-means:
 cat("  ARI:", calc_ari(cluster_data$membership, membership(km_mini)), "\n")
-#>   ARI: 0.9051442
+#>   ARI: 0.9034588
 cat("  Effective clusters:", length(unique(membership(km_mini))), "\n")
 #>   Effective clusters: 25
 cat(
@@ -361,14 +359,16 @@ cat(
   )$mean_silhouette,
   "\n"
 )
-#>   Silhouette: 0.4005103
+#>   Silhouette: 0.5331044
 ```
 
 #### Elbow plot with inertia
 
-Inertia (within-cluster sum of squares) decreases monotonically as `k`
-increases. The “elbow”, the point where adding more clusters stops
-yielding meaningful improvement, suggests a reasonable `k`.
+Inertia (within-cluster sum of squares) broadly decreases as `k`
+increases. Each `k` is a separate Lloyd’s run that can settle in a
+different local optimum, so the curve is not strictly monotone. The
+“elbow”, the point where adding more clusters stops yielding meaningful
+improvement, suggests a reasonable `k`.
 
 ``` r
 
@@ -422,7 +422,8 @@ ggplot(elbow_results, aes(x = k, y = ari)) +
 
 ![](clustering_files/figure-html/kmeans%20-%20ari%20by%20k-1.png)
 
-ARI peaks at the true number of clusters and degrades as k-means is
+ARI peaks right next to the true number of clusters (the grid steps by
+2, so `k = 14` and `k = 16` bracket 15) and degrades as k-means is
 forced to split well-separated groups.
 
 ### EVoC clustering
@@ -443,7 +444,7 @@ evoc_res
 #> Evoc
 #>   layers:               2 
 #>   best layer:           2 
-#>   best persistence:     2607.223 
+#>   best persistence:     2597.486 
 #>   knn:                  not stored
 ```
 
@@ -454,7 +455,7 @@ evoc_best <- best_membership(evoc_res)
 cat("Selected layer:", evoc_best$layer, "\n")
 #> Selected layer: 2
 cat("Persistence score:", round(evoc_best$persistence, 4), "\n")
-#> Persistence score: 2607.223
+#> Persistence score: 2597.486
 cat(
   "Clusters found:",
   length(unique(evoc_best$labels[evoc_best$labels != -1L])),

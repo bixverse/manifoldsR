@@ -2,7 +2,7 @@
 
 **\[experimental\]** Leverages the LocalMAP implementation in
 manifolds-rs. This version uses a pre-computed kNN graph, please see
-[`new_nearest_neighbour()`](https://gregorlueg.github.io/manifoldsR/reference/new_nearest_neighbour.md).
+[`new_nearest_neighbour()`](https://bixverse.github.io/manifoldsR/reference/new_nearest_neighbour.md).
 
 ## Usage
 

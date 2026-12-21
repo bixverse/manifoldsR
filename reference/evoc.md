@@ -11,7 +11,8 @@ evoc(
   data,
   knn = NULL,
   n_neighbours = 15L,
-  knn_method = c("nndescent", "kmknn", "hnsw", "annoy", "balltree", "ivf", "exhaustive"),
+  knn_method = c("nndescent", "kmknn", "hnsw", "annoy", "balltree", "ivf", "pipnn",
+    "exhaustive"),
   nn_params = params_nn(),
   evoc_params = params_evoc(),
   return_knn = FALSE,
@@ -40,18 +41,18 @@ evoc(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"nndescent"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - evoc_params:
 
   Named list. EVoC algorithm parameters, see
-  [`params_evoc()`](https://gregorlueg.github.io/manifoldsR/reference/params_evoc.md).
+  [`params_evoc()`](https://bixverse.github.io/manifoldsR/reference/params_evoc.md).
 
 - return_knn:
 
@@ -70,9 +71,9 @@ evoc(
 ## Value
 
 An `Evoc` S3 object (see
-[print.Evoc](https://gregorlueg.github.io/manifoldsR/reference/print.Evoc.md),
-[best_membership](https://gregorlueg.github.io/manifoldsR/reference/best_membership.md),
-[get_layer](https://gregorlueg.github.io/manifoldsR/reference/get_layer.md)).
+[print.Evoc](https://bixverse.github.io/manifoldsR/reference/print.Evoc.md),
+[best_membership](https://bixverse.github.io/manifoldsR/reference/best_membership.md),
+[get_layer](https://bixverse.github.io/manifoldsR/reference/get_layer.md)).
 
 ## Examples
 
@@ -83,6 +84,6 @@ res
 #> Evoc
 #>   layers:               2 
 #>   best layer:           2 
-#>   best persistence:     76.7277 
+#>   best persistence:     76.7282 
 #>   knn:                  not stored 
 ```

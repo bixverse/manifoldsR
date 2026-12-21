@@ -3,8 +3,8 @@
 The graph, initialisation and optimisation knobs for ForceAtlas2.
 `local_connectivity`, `bandwidth`, `init` and `randomised` only apply
 when the graph is built from the data via
-[`forceatlas2()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2.md);
-[`forceatlas2_from_graph()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2_from_graph.md)
+[`forceatlas2()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2.md);
+[`forceatlas2_from_graph()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2_from_graph.md)
 ignores them.
 
 ## Usage

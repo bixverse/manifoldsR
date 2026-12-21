@@ -1,7 +1,7 @@
 # Generate a k-nearest neighbour graph.
 
 This function generates a kNN graph based on a given numeric matrix.
-Seven different algorithms are implemented with different speed and
+Eight different algorithms are implemented with different speed and
 accuracy trade-offs:
 
 - `"hnsw"` - Hierarchical Navigable Small Worlds vector search with
@@ -21,6 +21,10 @@ accuracy trade-offs:
 - `"ivf"` - Inverted file index that leverages k-means clustering and
   probing a few of the clusters.
 
+- `"pipnn"` - PiPNN graph, a lower-memory alternative to NN-Descent.
+  Euclidean and cosine only. See `pipnn_r` and `pipnn_ef_search` in
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
+
 - `"exhaustive"` - Exact nearest neighbour search.
 
 - `"kmknn"` - Fast exact nearest neighbour search using triangle
@@ -32,7 +36,8 @@ accuracy trade-offs:
 generate_knn_graph(
   data,
   k,
-  knn_method = c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "exhaustive"),
+  knn_method = c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "pipnn",
+    "exhaustive"),
   nn_params = params_nn(),
   seed = 42L,
   .verbose = TRUE
@@ -53,13 +58,13 @@ generate_knn_graph(
 - knn_method:
 
   Character. The algorithm to use for nearest neighbour search. One of
-  `c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "exhaustive")`.
+  `c("kmknn", "hnsw", "annoy", "nndescent", "balltree", "ivf", "pipnn", "exhaustive")`.
   Defaults to `"kmknn"`.
 
 - nn_params:
 
   List. Output of
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
   Controls algorithm-specific parameters.
 
 - seed:

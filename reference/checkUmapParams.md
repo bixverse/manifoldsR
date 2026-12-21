@@ -1,7 +1,7 @@
 # Check UMAP params
 
 Checkmate extension for the output of
-[`params_umap()`](https://gregorlueg.github.io/manifoldsR/reference/params_umap.md).
+[`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md).
 
 ## Usage
 

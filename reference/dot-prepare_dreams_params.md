@@ -2,7 +2,7 @@
 
 DREAMS takes the same parameters as t-SNE plus `lambda`, so this
 delegates to
-[`.prepare_tsne_params()`](https://gregorlueg.github.io/manifoldsR/reference/dot-prepare_tsne_params.md)
+[`.prepare_tsne_params()`](https://bixverse.github.io/manifoldsR/reference/dot-prepare_tsne_params.md)
 and appends it.
 
 ## Usage

@@ -1,9 +1,9 @@
 # Check density params
 
 Checkmate extension for the output of
-[`params_densmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_densmap.md)
+[`params_densmap()`](https://bixverse.github.io/manifoldsR/reference/params_densmap.md)
 and
-[`params_densne()`](https://gregorlueg.github.io/manifoldsR/reference/params_densne.md).
+[`params_densne()`](https://bixverse.github.io/manifoldsR/reference/params_densne.md).
 
 ## Usage
 

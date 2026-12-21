@@ -1,7 +1,7 @@
 # Check t-SNE params
 
 Checkmate extension for the output of
-[`params_tsne()`](https://gregorlueg.github.io/manifoldsR/reference/params_tsne.md).
+[`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md).
 
 ## Usage
 

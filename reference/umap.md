@@ -14,7 +14,8 @@ umap(
   k = 15L,
   min_dist = 0.5,
   spread = 1,
-  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf"),
+  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf",
+    "pipnn"),
   nn_params = params_nn(),
   umap_params = params_umap(),
   seed = 42L,
@@ -61,18 +62,18 @@ umap(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"nndescent"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - umap_params:
 
   Named list. UMAP algorithm parameters, see
-  [`params_umap()`](https://gregorlueg.github.io/manifoldsR/reference/params_umap.md).
+  [`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md).
 
 - seed:
 

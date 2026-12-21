@@ -3,7 +3,7 @@
 This function provides a user-friendly interface with input validation
 before calling the Rust implementation."><meta property="og:description" content="Performs PHATE dimensionality reduction on the input data.
 This function provides a user-friendly interface with input validation
-before calling the Rust implementation."><meta property="og:image" content="https://gregorlueg.github.io/manifoldsR/logo.png"></head><body>
+before calling the Rust implementation."><meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -11,7 +11,7 @@ before calling the Rust implementation."><meta property="og:image" content="http
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,7 +43,7 @@ before calling the Rust implementation."><meta property="og:image" content="http
     <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul></div>
 
 
@@ -52,7 +52,7 @@ before calling the Rust implementation."><meta property="og:image" content="http
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Rust-based PHATE</h1>
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/R/phate.R" class="external-link"><code>R/phate.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/R/phate.R" class="external-link"><code>R/phate.R</code></a></small>
       <div class="d-none name"><code>phate.Rd</code></div>
     </div>
 
@@ -69,7 +69,8 @@ before calling the Rust implementation.</p>
 <span>  knn <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  n_dim <span class="op">=</span> <span class="fl">2L</span>,</span>
 <span>  k <span class="op">=</span> <span class="fl">5L</span>,</span>
-<span>  knn_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ivf"</span>, <span class="st">"kmknn"</span>, <span class="st">"balltree"</span>, <span class="st">"hnsw"</span>, <span class="st">"annoy"</span>, <span class="st">"nndescent"</span>, <span class="st">"exhaustive"</span><span class="op">)</span>,</span>
+<span>  knn_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ivf"</span>, <span class="st">"kmknn"</span>, <span class="st">"balltree"</span>, <span class="st">"hnsw"</span>, <span class="st">"annoy"</span>, <span class="st">"nndescent"</span>, <span class="st">"exhaustive"</span>,</span>
+<span>    <span class="st">"pipnn"</span><span class="op">)</span>,</span>
 <span>  nn_params <span class="op">=</span> <span class="fu"><a href="params_nn.html">params_nn</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  phate_params <span class="op">=</span> <span class="fu"><a href="params_phate.html">params_phate</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">42L</span>,</span>
@@ -106,8 +107,8 @@ The kNN search itself runs <code>6 * k + 5</code> wide. Defaults to <code>5L</co
 
 <dt id="arg-knn-method">knn_method<a class="anchor" aria-label="anchor" href="#arg-knn-method"></a></dt>
 <dd><p>Character. (Approximate) Nearest neighbour method to use.
-One of <code>"kmknn"</code>, <code>"hnsw"</code>, <code>"annoy"</code>, <code>"nndescent"</code>, <code>"balltree"</code>, <code>"ivf"</code>
-or <code>"exhaustive"</code>. Defaults to <code>"ivf"</code>.</p></dd>
+One of <code>"kmknn"</code>, <code>"hnsw"</code>, <code>"annoy"</code>, <code>"nndescent"</code>, <code>"balltree"</code>,
+<code>"ivf"</code>, <code>"pipnn"</code> or <code>"exhaustive"</code>. Defaults to <code>"ivf"</code>.</p></dd>
 
 
 <dt id="arg-nn-params">nn_params<a class="anchor" aria-label="anchor" href="#arg-nn-params"></a></dt>

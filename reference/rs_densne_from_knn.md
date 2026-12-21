@@ -5,7 +5,7 @@ manifolds-rs - a very fast Rust-based implementation. den-SNE is tSNE
 with an added density-preserving term, so tight clusters stay tight and
 diffuse ones stay diffuse. This version uses a pre-computed kNN graph,
 please see
-[`new_nearest_neighbour()`](https://gregorlueg.github.io/manifoldsR/reference/new_nearest_neighbour.md).
+[`new_nearest_neighbour()`](https://bixverse.github.io/manifoldsR/reference/new_nearest_neighbour.md).
 
 ## Usage
 

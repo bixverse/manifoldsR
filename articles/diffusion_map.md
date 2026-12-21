@@ -140,9 +140,10 @@ ggplot(
 
 ![](diffusion_map_files/figure-html/clustered%20data%20-%20diffusion%20maps-1.png)
 
-You can typically read off cluster identity from the discrete positions,
-but any internal structure within each cluster is gone. If this is what
-your data looks like, reach for t-SNE, UMAP or PaCMAP instead.
+In two dimensions only a few clusters get a position of their own, the
+rest sit on top of each other at the origin, and any internal structure
+within each cluster is gone. If this is what your data looks like, reach
+for t-SNE, UMAP or PaCMAP instead.
 
 #### Swiss roll
 
@@ -437,9 +438,9 @@ microbenchmark::microbenchmark(
   times = 1L
 )
 #> Unit: milliseconds
-#>        expr       min        lq      mean    median        uq       max neval
-#>     destiny 9702.1298 9702.1298 9702.1298 9702.1298 9702.1298 9702.1298     1
-#>  manifoldsR  196.2598  196.2598  196.2598  196.2598  196.2598  196.2598     1
+#>        expr      min       lq     mean   median       uq      max neval
+#>     destiny 9740.658 9740.658 9740.658 9740.658 9740.658 9740.658     1
+#>  manifoldsR  213.244  213.244  213.244  213.244  213.244  213.244     1
 ```
 
 As elsewhere in `manifoldsR`, the whole pipeline (kNN, kernel, choosing
@@ -486,9 +487,9 @@ microbenchmark::microbenchmark(
 )
 #> Unit: milliseconds
 #>                expr       min        lq      mean    median        uq       max
-#>       full_operator  464.2636  464.2636  464.2636  464.2636  464.2636  464.2636
-#>  landmarks_spectral 1316.8816 1316.8816 1316.8816 1316.8816 1316.8816 1316.8816
-#>    landmarks_random  730.2522  730.2522  730.2522  730.2522  730.2522  730.2522
+#>       full_operator  463.6057  463.6057  463.6057  463.6057  463.6057  463.6057
+#>  landmarks_spectral 1384.5670 1384.5670 1384.5670 1384.5670 1384.5670 1384.5670
+#>    landmarks_random  772.2238  772.2238  772.2238  772.2238  772.2238  772.2238
 #>  neval
 #>      1
 #>      1

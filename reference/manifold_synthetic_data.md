@@ -47,12 +47,12 @@ manifold_synthetic_data(
 - parameters:
 
   A named list of type-specific parameters, constructed via
-  [`params_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll.md),
-  [`params_swiss_roll_biased()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll_biased.md)
-  [`params_clusters()`](https://gregorlueg.github.io/manifoldsR/reference/params_clusters.md),
-  [`params_trajectory()`](https://gregorlueg.github.io/manifoldsR/reference/params_trajectory.md),
+  [`params_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll.md),
+  [`params_swiss_roll_biased()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll_biased.md)
+  [`params_clusters()`](https://bixverse.github.io/manifoldsR/reference/params_clusters.md),
+  [`params_trajectory()`](https://bixverse.github.io/manifoldsR/reference/params_trajectory.md),
   or
-  [`params_hierarchical()`](https://gregorlueg.github.io/manifoldsR/reference/params_hierarchical.md).
+  [`params_hierarchical()`](https://bixverse.github.io/manifoldsR/reference/params_hierarchical.md).
   If `NULL`, defaults for the chosen type are used. A plain list is
   accepted but must contain all required fields for the given type.
 

@@ -5,7 +5,7 @@ Lays out the kNN graph of the data with ForceAtlas2, the way scanpy's
 graph and every edge pulls, every node pair pushes (`1/d`, with masses
 `1 + degree`), plus gravity towards the origin. Repulsion runs on a
 Barnes-Hut tree. Already have a graph? Use
-[`forceatlas2_from_graph()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2_from_graph.md).
+[`forceatlas2_from_graph()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2_from_graph.md).
 
 ## Usage
 
@@ -14,7 +14,8 @@ forceatlas2(
   data,
   knn = NULL,
   k = 15L,
-  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf"),
+  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf",
+    "pipnn"),
   nn_params = params_nn(),
   fa2_params = params_fa2(),
   seed = 42L,
@@ -42,18 +43,18 @@ forceatlas2(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"nndescent"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - fa2_params:
 
   Named list. ForceAtlas2 parameters, see
-  [`params_fa2()`](https://gregorlueg.github.io/manifoldsR/reference/params_fa2.md).
+  [`params_fa2()`](https://bixverse.github.io/manifoldsR/reference/params_fa2.md).
 
 - seed:
 

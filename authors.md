@@ -13,18 +13,18 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/GregorLueg/manifoldsR/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/bixverse/manifoldsR/blob/main/DESCRIPTION)
 
 Lueg G, Neilson G (2026). *manifoldsR: Fast Low-Dimensional Embeddings
-and Clustering via 'Rust'*. R package version 0.7.0,
-<https://gregorlueg.github.io/manifoldsR/>.
+and Clustering via 'Rust'*. R package version 0.8.0,
+<https://bixverse.github.io/manifoldsR/>.
 
     @Manual{,
       title = {manifoldsR: Fast Low-Dimensional Embeddings and Clustering via 'Rust'},
       author = {Gregor Lueg and Grant Neilson},
       year = {2026},
-      note = {R package version 0.7.0},
-      url = {https://gregorlueg.github.io/manifoldsR/},
+      note = {R package version 0.8.0},
+      url = {https://bixverse.github.io/manifoldsR/},
     }
 
 ## Additional details
@@ -48,8 +48,29 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
+    Name:        ann-search-core
+    Repository:  https://github.com/bixverse/ann-search-rs
+    Authors:     Gregor Lueg
+    License:     MIT
+
+    -------------------------------------------------------------
+
+    Name:        ann-search-cpu
+    Repository:  https://github.com/bixverse/ann-search-rs
+    Authors:     Gregor Lueg
+    License:     MIT
+
+    -------------------------------------------------------------
+
     Name:        ann-search-rs
-    Repository:  https://github.com/GregorLueg/ann-search-rs
+    Repository:  https://github.com/bixverse/ann-search-rs
+    Authors:     Gregor Lueg
+    License:     MIT
+
+    -------------------------------------------------------------
+
+    Name:        ann-search-simd
+    Repository:  https://github.com/bixverse/ann-search-rs
     Authors:     Gregor Lueg
     License:     MIT
 
@@ -59,6 +80,13 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     Repository:  https://github.com/rust-cli/anstyle.git
     Authors:
     License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        approx
+    Repository:  https://github.com/brendanzab/approx
+    Authors:     Brendan Zabarauskas
+    License:     Apache-2.0
 
     -------------------------------------------------------------
 
@@ -90,6 +118,20 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
+    Name:        bincode
+    Repository:  https://github.com/bincode-org/bincode
+    Authors:     Ty Overby, Zoey Riordan, Victor Koenders
+    License:     MIT
+
+    -------------------------------------------------------------
+
+    Name:        bincode_derive
+    Repository:  https://github.com/bincode-org/bincode
+    Authors:     Zoey Riordan, Victor Koenders
+    License:     MIT
+
+    -------------------------------------------------------------
+
     Name:        bitflags
     Repository:  https://github.com/bitflags/bitflags
     Authors:     The Rust Project Developers
@@ -98,28 +140,35 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     -------------------------------------------------------------
 
     Name:        bixverse-core
-    Repository:  https://github.com/GregorLueg/bixverse-rs
+    Repository:  https://github.com/bixverse/bixverse-rs
     Authors:     Gregor Lueg
     License:     MIT
 
     -------------------------------------------------------------
 
     Name:        bixverse-methods
-    Repository:  https://github.com/GregorLueg/bixverse-rs
+    Repository:  https://github.com/bixverse/bixverse-rs
     Authors:     Gregor Lueg
     License:     MIT
 
     -------------------------------------------------------------
 
     Name:        bixverse-r
-    Repository:  https://github.com/GregorLueg/bixverse-rs
+    Repository:  https://github.com/bixverse/bixverse-rs
     Authors:     Gregor Lueg
     License:     MIT
 
     -------------------------------------------------------------
 
     Name:        bixverse-rs
-    Repository:  https://github.com/GregorLueg/bixverse-rs
+    Repository:  https://github.com/bixverse/bixverse-rs
+    Authors:     Gregor Lueg
+    License:     MIT
+
+    -------------------------------------------------------------
+
+    Name:        bixverse-sparse
+    Repository:  https://github.com/bixverse/bixverse-rs
     Authors:     Gregor Lueg
     License:     MIT
 
@@ -399,7 +448,7 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     -------------------------------------------------------------
 
     Name:        evoc-rs
-    Repository:  https://github.com/GregorLueg/evoc-rs
+    Repository:  https://github.com/bixverse/evoc-rs
     Authors:     Gregor Lueg
     License:     MIT AND BSD-2-Clause
 
@@ -559,9 +608,30 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
-    Name:        getrandom
-    Repository:  https://github.com/rust-random/getrandom
-    Authors:     The Rand Project Developers
+    Name:        glam
+    Repository:  https://github.com/bitshifter/glam-rs
+    Authors:     Cameron Hart
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        glam
+    Repository:  https://github.com/bitshifter/glam-rs
+    Authors:     Cameron Hart
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        glam
+    Repository:  https://github.com/bitshifter/glam-rs
+    Authors:     Cameron Hart
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        glam
+    Repository:  https://github.com/bitshifter/glam-rs
+    Authors:
     License:     MIT OR Apache-2.0
 
     -------------------------------------------------------------
@@ -665,7 +735,7 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     -------------------------------------------------------------
 
     Name:        manifolds-rs
-    Repository:  https://github.com/GregorLueg/manifolds-rs
+    Repository:  https://github.com/bixverse/manifolds-rs
     Authors:     Gregor Lueg
     License:     MIT
 
@@ -1007,13 +1077,6 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
-    Name:        rand_chacha
-    Repository:  https://github.com/rust-random/rand
-    Authors:     The Rand Project Developers, The Rust Project Developers, The CryptoCorrosion Contributors
-    License:     MIT OR Apache-2.0
-
-    -------------------------------------------------------------
-
     Name:        rand_core
     Repository:  https://github.com/rust-random/rand
     Authors:     The Rand Project Developers, The Rust Project Developers
@@ -1036,7 +1099,7 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     -------------------------------------------------------------
 
     Name:        rand_distr
-    Repository:  https://github.com/rust-random/rand
+    Repository:  https://github.com/rust-random/rand_distr
     Authors:     The Rand Project Developers
     License:     MIT OR Apache-2.0
 
@@ -1147,20 +1210,6 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
-    Name:        safe_arch
-    Repository:  https://github.com/Lokathor/safe_arch
-    Authors:     Lokathor
-    License:     Zlib OR Apache-2.0 OR MIT
-
-    -------------------------------------------------------------
-
-    Name:        safe_arch
-    Repository:  https://github.com/Lokathor/safe_arch
-    Authors:     Lokathor
-    License:     Zlib OR Apache-2.0 OR MIT
-
-    -------------------------------------------------------------
-
     Name:        same-file
     Repository:  https://github.com/BurntSushi/same-file
     Authors:     Andrew Gallant
@@ -1205,7 +1254,7 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     Name:        serde_json
     Repository:  https://github.com/serde-rs/json
-    Authors:     Erick Tryzelaar, David Tolnay
+    Authors:
     License:     MIT OR Apache-2.0
 
     -------------------------------------------------------------
@@ -1413,6 +1462,13 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
+    Name:        unty
+    Repository:  https://github.com/bincode-org/unty
+    Authors:     Victor Koenders
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
     Name:        valuable
     Repository:  https://github.com/tokio-rs/valuable
     Authors:
@@ -1427,6 +1483,13 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
+    Name:        virtue
+    Repository:  https://github.com/bincode-org/virtue
+    Authors:
+    License:     MIT
+
+    -------------------------------------------------------------
+
     Name:        voracious_radix_sort
     Repository:  https://github.com/lakwet/voracious_sort
     Authors:     Axelle Piot
@@ -1438,13 +1501,6 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     Repository:  https://github.com/BurntSushi/walkdir
     Authors:     Andrew Gallant
     License:     Unlicense/MIT
-
-    -------------------------------------------------------------
-
-    Name:        wasi
-    Repository:  https://github.com/bytecodealliance/wasi
-    Authors:     The Cranelift Project Developers
-    License:     Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 
     -------------------------------------------------------------
 
@@ -1497,17 +1553,38 @@ and Clustering via 'Rust'*. R package version 0.7.0,
 
     -------------------------------------------------------------
 
-    Name:        wide
-    Repository:  https://github.com/Lokathor/wide
-    Authors:     Lokathor
-    License:     Zlib OR Apache-2.0 OR MIT
-
-    -------------------------------------------------------------
-
     Name:        winapi-util
     Repository:  https://github.com/BurntSushi/winapi-util
     Authors:     Andrew Gallant
     License:     Unlicense OR MIT
+
+    -------------------------------------------------------------
+
+    Name:        windows-core
+    Repository:  https://github.com/microsoft/windows-rs
+    Authors:
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        windows-implement
+    Repository:  https://github.com/microsoft/windows-rs
+    Authors:
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        windows-interface
+    Repository:  https://github.com/microsoft/windows-rs
+    Authors:
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        windows-link
+    Repository:  https://github.com/microsoft/windows-rs
+    Authors:
+    License:     MIT OR Apache-2.0
 
     -------------------------------------------------------------
 
@@ -1519,6 +1596,13 @@ and Clustering via 'Rust'*. R package version 0.7.0,
     -------------------------------------------------------------
 
     Name:        windows-result
+    Repository:  https://github.com/microsoft/windows-rs
+    Authors:
+    License:     MIT OR Apache-2.0
+
+    -------------------------------------------------------------
+
+    Name:        windows-strings
     Repository:  https://github.com/microsoft/windows-rs
     Authors:
     License:     MIT OR Apache-2.0

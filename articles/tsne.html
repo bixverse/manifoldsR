@@ -18,7 +18,7 @@
 <link href="tsne_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Using t-SNE">
-<meta property="og:image" content="https://gregorlueg.github.io/manifoldsR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -80,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using t-SNE</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-30</p>
+      <p class="date">2026-12-21</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/tsne.qmd" class="external-link"><code>vignettes/articles/tsne.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/tsne.qmd" class="external-link"><code>vignettes/articles/tsne.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -96,7 +96,7 @@
 <p><code>manifoldsR</code> provides a fast Rust-based implementation of <a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html" class="external-link">t-SNE</a> (t-Distributed Stochastic Neighbour Embedding), a widely used method for non-linear dimensionality reduction and visualisation. There is additionally the FFT-accelerated Interpolation-based t-SNE version available, based on the brilliant work of <a href="https://www.nature.com/articles/s41592-018-0308-4" class="external-link">George, et al.</a>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://magrittr.tidyverse.org" class="external-link">magrittr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
@@ -530,11 +530,11 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning in microbenchmark::microbenchmark(Rtsne = {: less accurate nanosecond</span></span>
 <span><span class="co">#&gt; times to avoid potential integer overflows</span></span>
-<span><span class="co">#&gt; Unit: seconds</span></span>
+<span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;            expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;           Rtsne 7.311697 7.311697 7.311697 7.311697 7.311697 7.311697     1</span></span>
-<span><span class="co">#&gt;     manifold_bh 1.773327 1.773327 1.773327 1.773327 1.773327 1.773327     1</span></span>
-<span><span class="co">#&gt;  manifold_bh_qd 1.046854 1.046854 1.046854 1.046854 1.046854 1.046854     1</span></span></code></pre></div>
+<span><span class="co">#&gt;           Rtsne 7059.033 7059.033 7059.033 7059.033 7059.033 7059.033     1</span></span>
+<span><span class="co">#&gt;     manifold_bh 1649.526 1649.526 1649.526 1649.526 1649.526 1649.526     1</span></span>
+<span><span class="co">#&gt;  manifold_bh_qd  995.933  995.933  995.933  995.933  995.933  995.933     1</span></span></code></pre></div>
 </div>
 <p>The impact here is massive already. Let’s see what happens with both BH and both FFT versions? (To note, FFT’s advantage becomes larger the bigger the data set due to its near <code>O(N)</code> complexity.)</p>
 <div class="cell">
@@ -585,10 +585,10 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: seconds</span></span>
 <span><span class="co">#&gt;             expr       min        lq      mean    median        uq       max</span></span>
-<span><span class="co">#&gt;      manifold_bh 25.213231 25.213231 25.213231 25.213231 25.213231 25.213231</span></span>
-<span><span class="co">#&gt;   manifold_bh_qd  4.724965  4.724965  4.724965  4.724965  4.724965  4.724965</span></span>
-<span><span class="co">#&gt;     manifold_fft  6.508320  6.508320  6.508320  6.508320  6.508320  6.508320</span></span>
-<span><span class="co">#&gt;  manifold_fft_3k  5.222061  5.222061  5.222061  5.222061  5.222061  5.222061</span></span>
+<span><span class="co">#&gt;      manifold_bh 24.408149 24.408149 24.408149 24.408149 24.408149 24.408149</span></span>
+<span><span class="co">#&gt;   manifold_bh_qd  4.988873  4.988873  4.988873  4.988873  4.988873  4.988873</span></span>
+<span><span class="co">#&gt;     manifold_fft  6.597907  6.597907  6.597907  6.597907  6.597907  6.597907</span></span>
+<span><span class="co">#&gt;  manifold_fft_3k  5.386958  5.386958  5.386958  5.386958  5.386958  5.386958</span></span>
 <span><span class="co">#&gt;  neval</span></span>
 <span><span class="co">#&gt;      1</span></span>
 <span><span class="co">#&gt;      1</span></span>

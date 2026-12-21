@@ -1,7 +1,7 @@
 # Check trajectory params
 
 Checkmate extension for the output of
-[`params_trajectory()`](https://gregorlueg.github.io/manifoldsR/reference/params_trajectory.md).
+[`params_trajectory()`](https://bixverse.github.io/manifoldsR/reference/params_trajectory.md).
 
 ## Usage
 

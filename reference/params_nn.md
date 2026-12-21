@@ -17,7 +17,9 @@ params_nn(
   bt_budget = 0.1,
   n_list = NULL,
   n_probes = NULL,
-  k_means = c("emeans", "lloyd")
+  k_means = c("emeans", "lloyd"),
+  pipnn_r = NULL,
+  pipnn_ef_search = 64L
 )
 ```
 
@@ -81,6 +83,16 @@ params_nn(
   `n_probes` for the same recall. One of `c("emeans", "lloyd")`.
   Defaults to `"emeans"`.
 
+- pipnn_r:
+
+  Integer or `NULL`. Maximum out-degree of the PiPNN graph. If `NULL`,
+  uses `32`. Defaults to `NULL`.
+
+- pipnn_ef_search:
+
+  Integer. Beam width of the PiPNN self-query. Higher means better
+  recall and a slower search. Defaults to `64L`.
+
 ## Value
 
 A named list with the following elements:
@@ -122,6 +134,12 @@ A named list with the following elements:
   higher `n_probes` for the same recall. One of `c("emeans", "lloyd")`.
   Defaults to `"emeans"`.
 
+- pipnn_r - Integer or `NULL`. Maximum out-degree of the PiPNN graph. If
+  `NULL`, uses `32`. Defaults to `NULL`.
+
+- pipnn_ef_search - Integer. Beam width of the PiPNN self-query. Higher
+  means better recall and a slower search. Defaults to `64L`.
+
 ## Examples
 
 ``` r
@@ -162,6 +180,12 @@ params_nn()
 #> $k_means
 #> [1] "emeans"
 #> 
+#> $pipnn_r
+#> NULL
+#> 
+#> $pipnn_ef_search
+#> [1] 64
+#> 
 params_nn(dist_metric = "cosine", ef_search = 200L)
 #> $dist_metric
 #> [1] "cosine"
@@ -198,5 +222,11 @@ params_nn(dist_metric = "cosine", ef_search = 200L)
 #> 
 #> $k_means
 #> [1] "emeans"
+#> 
+#> $pipnn_r
+#> NULL
+#> 
+#> $pipnn_ef_search
+#> [1] 64
 #> 
 ```

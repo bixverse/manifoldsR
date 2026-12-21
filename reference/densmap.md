@@ -17,7 +17,8 @@ densmap(
   k = 15L,
   min_dist = 0.5,
   spread = 1,
-  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf"),
+  knn_method = c("nndescent", "kmknn", "balltree", "hnsw", "annoy", "exhaustive", "ivf",
+    "pipnn"),
   nn_params = params_nn(),
   umap_params = params_umap(),
   dens_params = params_densmap(),
@@ -65,23 +66,23 @@ densmap(
 - knn_method:
 
   Character. (Approximate) Nearest neighbour method to use. One of
-  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`
-  or `"exhaustive"`. Defaults to `"nndescent"`.
+  `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`, `"ivf"`,
+  `"pipnn"` or `"exhaustive"`. Defaults to `"nndescent"`.
 
 - nn_params:
 
   Named list. Nearest neighbour search parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - umap_params:
 
   Named list. UMAP algorithm parameters, see
-  [`params_umap()`](https://gregorlueg.github.io/manifoldsR/reference/params_umap.md).
+  [`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md).
 
 - dens_params:
 
   Named list. Density-preservation parameters, see
-  [`params_densmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_densmap.md).
+  [`params_densmap()`](https://bixverse.github.io/manifoldsR/reference/params_densmap.md).
 
 - seed:
 
@@ -101,9 +102,9 @@ densMAP embedding.
 ## Details
 
 Setting `lambda` to `0` in
-[`params_densmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_densmap.md)
+[`params_densmap()`](https://bixverse.github.io/manifoldsR/reference/params_densmap.md)
 recovers plain
-[`umap()`](https://gregorlueg.github.io/manifoldsR/reference/umap.md)
+[`umap()`](https://bixverse.github.io/manifoldsR/reference/umap.md)
 exactly. The density term is only active over the final `frac` of the
 epochs, which is why it costs comparatively little.
 

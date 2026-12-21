@@ -25,12 +25,12 @@ rs_approx_nearest_neighbours(data, k, ann_method, nn_params, seed, verbose)
 - ann_method:
 
   String. Which of the methods to use. One of
-  `c("exhaustive", "kmknn", "balltree", "annoy", "hnsw", "nndescent", "ivf")`
+  `c("exhaustive", "kmknn", "balltree", "annoy", "hnsw", "nndescent", "ivf", "pipnn")`
 
 - nn_params:
 
   Named list. Contains the nearest neighbour parameters, see
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - seed:
 

@@ -465,11 +465,10 @@ microbenchmark::microbenchmark(
 )
 #> Warning in microbenchmark::microbenchmark(phateR = {: less accurate nanosecond
 #> times to avoid potential integer overflows
-#>     SGD-MDS may not have converged: stress changed by 1.7% in final iterations. Consider increasing n_iter or adjusting learning_rate.
 #> Unit: seconds
 #>            expr      min       lq     mean   median       uq      max neval
-#>          phateR 6.560963 6.560963 6.560963 6.560963 6.560963 6.560963     1
-#>  manifold_phate 1.720490 1.720490 1.720490 1.720490 1.720490 1.720490     1
+#>          phateR 6.358405 6.358405 6.358405 6.358405 6.358405 6.358405     1
+#>  manifold_phate 1.638854 1.638854 1.638854 1.638854 1.638854 1.638854     1
 ```
 
 And on a larger data set with additionally the random landmark version
@@ -510,16 +509,16 @@ microbenchmark::microbenchmark(
   },
   times = 1L
 )
-#>     SGD-MDS may not have converged: stress changed by 1.3% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+#>     SGD-MDS may not have converged: stress changed by 1.8% in final iterations. Consider increasing n_iter or adjusting learning_rate.
 #> Unit: seconds
 #>                     expr       min        lq      mean    median        uq
-#>                   phateR 20.142628 20.142628 20.142628 20.142628 20.142628
-#>  manifold_phate_spectral  4.151307  4.151307  4.151307  4.151307  4.151307
-#>    manifold_phate_random  2.114718  2.114718  2.114718  2.114718  2.114718
+#>                   phateR 19.604529 19.604529 19.604529 19.604529 19.604529
+#>  manifold_phate_spectral  3.962917  3.962917  3.962917  3.962917  3.962917
+#>    manifold_phate_random  2.001041  2.001041  2.001041  2.001041  2.001041
 #>        max neval
-#>  20.142628     1
-#>   4.151307     1
-#>   2.114718     1
+#>  19.604529     1
+#>   3.962917     1
+#>   2.001041     1
 ```
 
 As with t-SNE and UMAP, the speed advantage of the Rust implementation

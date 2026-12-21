@@ -292,7 +292,6 @@ umap_hierarchical <- umap(
   seed = 42L,
   .verbose = TRUE
 )
-#> Using n_epochs = 500 (Adam optimiser or dataset <=10k samples)
 
 umap_hierarchical_df <- as.data.table(umap_hierarchical) %>%
   `colnames<-`(c("UMAP1", "UMAP2")) %>%
@@ -332,7 +331,7 @@ each point redraws its further pairs from points within `max_distance`
 in the current embedding. Repulsion then comes from points that are
 close in the layout but not in the data, which is exactly where PaCMAP
 leaves clusters touching. Same parameters as
-[`params_pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_pacmap.md)
+[`params_pacmap()`](https://bixverse.github.io/manifoldsR/reference/params_pacmap.md)
 plus `max_distance` (default `10`), and like PaCMAP it gives the same
 coordinates at a given seed whatever the thread count.
 
@@ -494,15 +493,15 @@ microbenchmark::microbenchmark(
 #> nanosecond times to avoid potential integer overflows
 #> Unit: milliseconds
 #>             expr      min       lq     mean   median       uq      max neval
-#>    manifold_umap 431.0772 436.8415 440.1295 442.6058 444.6556 446.7055     3
-#>  manifold_pacmap 173.9652 176.0795 179.3040 178.1939 181.9734 185.7530     3
+#>    manifold_umap 202.5921 204.6864 208.1495 206.7806 210.9281 215.0757     3
+#>  manifold_pacmap 191.4846 191.9154 194.6080 192.3463 196.1697 199.9932     3
 #>  cld
 #>   a 
 #>    b
 ```
 
-PaCMAP is generally slower than UMAP on the same data since it processes
-all pairs every epoch rather than sampling. The three-phase schedule
-with 450 epochs (vs UMAP’s 200 to 500) compounds this. For most datasets
-up to ~50k samples this is not a concern in practice, but on very large
-data the difference becomes noticeable.
+On 10k samples the two are in the same ballpark, with PaCMAP a touch
+ahead. PaCMAP processes a fixed set of pairs per point every epoch
+(neighbours, mid-near and further pairs) instead of sampling edges and
+negatives, and runs 450 epochs over three phases. UMAP runs 500 epochs
+at this size and 200 above 10k samples.

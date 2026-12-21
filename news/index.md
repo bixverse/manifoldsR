@@ -1,5 +1,34 @@
 # Changelog
 
+## manifoldsR 0.8.0
+
+### Breaking changes
+
+Expect different coordinates than 0.7.0 at the same seed for every
+method that builds a kNN graph or uses the spectral initialisation, and
+different clusters from
+[`kmeans_cluster()`](https://bixverse.github.io/manifoldsR/reference/kmeans_cluster.md)
+with up to 200 centroids.
+
+- manifolds-rs 0.13.0, evoc-rs 0.10.0, ann-search-rs 0.15.0 and
+  bixverse-r 0.15.0.
+- UMAP and densMAP with `n_epochs = NULL` run 500 epochs up to 10,000
+  samples and 200 above for every optimiser. Adam used to stay at 500.
+
+### Features
+
+- `"pipnn"` kNN backend for every method, a lower-memory alternative to
+  NN-Descent.
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md)
+  gains `pipnn_r` and `pipnn_ef_search`.
+- [`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md):
+  `optimiser = "ibumap"` and `"ibumap_moments"`, ibUMAP’s FFT field
+  repulsion in place of negative sampling. 2D UMAP only.
+
+### Other
+
+- Repository and website moved to the bixverse GitHub organisation.
+
 ## manifoldsR 0.7.0
 
 ### Breaking changes
@@ -15,45 +44,45 @@ spectral landmarks.
 - IVF and kMkNN train their centroids with e-means, and NN-Descent
   builds its graph differently. `params_nn(k_means = "lloyd")` gets the
   old centroids back.
-- [`kmeans_cluster()`](https://gregorlueg.github.io/manifoldsR/reference/kmeans_cluster.md)
+- [`kmeans_cluster()`](https://bixverse.github.io/manifoldsR/reference/kmeans_cluster.md)
   defaults to `method = "emeans"`. `"full"` is deprecated in favour of
   `"lloyd"`.
-- [`tsne()`](https://gregorlueg.github.io/manifoldsR/reference/tsne.md),
-  [`densne()`](https://gregorlueg.github.io/manifoldsR/reference/densne.md)
+- [`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md),
+  [`densne()`](https://bixverse.github.io/manifoldsR/reference/densne.md)
   and
-  [`dreams()`](https://gregorlueg.github.io/manifoldsR/reference/dreams.md)
+  [`dreams()`](https://bixverse.github.io/manifoldsR/reference/dreams.md)
   default to `perplexity = 30`, was `20`.
-  [`params_densne()`](https://gregorlueg.github.io/manifoldsR/reference/params_densne.md)
+  [`params_densne()`](https://bixverse.github.io/manifoldsR/reference/params_densne.md)
   `lambda` defaults to `0.1`, was `0.5`. Both now match the Python
   package.
-- [`rs_k_means()`](https://gregorlueg.github.io/manifoldsR/reference/rs_k_means.md)
+- [`rs_k_means()`](https://bixverse.github.io/manifoldsR/reference/rs_k_means.md)
   takes an `algorithm` argument.
 
 ### Features
 
-- [`ncvis()`](https://gregorlueg.github.io/manifoldsR/reference/ncvis.md):
+- [`ncvis()`](https://bixverse.github.io/manifoldsR/reference/ncvis.md):
   NCVis with the NCVis+ defaults. Hogwild! SGD, so only reproducible on
   one thread.
-- [`params_ncvis()`](https://gregorlueg.github.io/manifoldsR/reference/params_ncvis.md):
+- [`params_ncvis()`](https://bixverse.github.io/manifoldsR/reference/params_ncvis.md):
   `init = "ncvis"`, the original NCVis start (uniform noise smoothed
   over the kNN graph).
-- [`localmap()`](https://gregorlueg.github.io/manifoldsR/reference/localmap.md):
+- [`localmap()`](https://bixverse.github.io/manifoldsR/reference/localmap.md):
   LocalMAP, PaCMAP with local repulsion in the last phase.
-- [`params_umap()`](https://gregorlueg.github.io/manifoldsR/reference/params_umap.md):
+- [`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md):
   `optimiser = "adam_v06"` and `init = "recursive"`, the umap-learn 0.6
   Adam and initialisation. `"adam_v06"` is UMAP only.
-- [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md):
+- [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md):
   `nnd_n_trees` and `k_means`.
-- [`params_phate()`](https://gregorlueg.github.io/manifoldsR/reference/params_phate.md)
+- [`params_phate()`](https://bixverse.github.io/manifoldsR/reference/params_phate.md)
   and
-  [`params_diffusion_maps()`](https://gregorlueg.github.io/manifoldsR/reference/params_diffusion_maps.md):
+  [`params_diffusion_maps()`](https://bixverse.github.io/manifoldsR/reference/params_diffusion_maps.md):
   `landmark_k_means`.
-- [`params_kmeans()`](https://gregorlueg.github.io/manifoldsR/reference/params_kmeans.md):
+- [`params_kmeans()`](https://bixverse.github.io/manifoldsR/reference/params_kmeans.md):
   `e_means_epochs`.
 
 ### Bug fixes
 
-- [`rs_k_means()`](https://gregorlueg.github.io/manifoldsR/reference/rs_k_means.md)
+- [`rs_k_means()`](https://bixverse.github.io/manifoldsR/reference/rs_k_means.md)
   fell back to 100 iterations instead of the documented 1000 when
   `max_iters` was missing from the list.
 
@@ -65,60 +94,60 @@ Expect different coordinates than 0.5.0 at the same seed for most
 methods.
 
 - Everything runs in `f32`. `use_high_precision` is gone,
-  [`evoc()`](https://gregorlueg.github.io/manifoldsR/reference/evoc.md)
+  [`evoc()`](https://bixverse.github.io/manifoldsR/reference/evoc.md)
   included. The backends do the numerically touchy bits in `f64`
   themselves.
 - New `knn_method` defaults: `"ivf"` for
-  [`tsne()`](https://gregorlueg.github.io/manifoldsR/reference/tsne.md),
-  [`densne()`](https://gregorlueg.github.io/manifoldsR/reference/densne.md),
-  [`dreams()`](https://gregorlueg.github.io/manifoldsR/reference/dreams.md),
-  [`pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/pacmap.md)
+  [`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md),
+  [`densne()`](https://bixverse.github.io/manifoldsR/reference/densne.md),
+  [`dreams()`](https://bixverse.github.io/manifoldsR/reference/dreams.md),
+  [`pacmap()`](https://bixverse.github.io/manifoldsR/reference/pacmap.md)
   and
-  [`phate()`](https://gregorlueg.github.io/manifoldsR/reference/phate.md),
+  [`phate()`](https://bixverse.github.io/manifoldsR/reference/phate.md),
   `"nndescent"` for the rest.
-  [`generate_knn_graph()`](https://gregorlueg.github.io/manifoldsR/reference/generate_knn_graph.md)
+  [`generate_knn_graph()`](https://bixverse.github.io/manifoldsR/reference/generate_knn_graph.md)
   stays on `"kmknn"`.
-- [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md)
+- [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md)
   drops `diversify_prob`, `ef_budget` and `extract_knn`.
   `ef_construction` defaults to `200L`.
-- [`pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/pacmap.md)
+- [`pacmap()`](https://bixverse.github.io/manifoldsR/reference/pacmap.md)
   and
-  [`phate()`](https://gregorlueg.github.io/manifoldsR/reference/phate.md)
+  [`phate()`](https://bixverse.github.io/manifoldsR/reference/phate.md)
   now follow their reference implementations.
-  [`params_pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/params_pacmap.md)
+  [`params_pacmap()`](https://bixverse.github.io/manifoldsR/reference/params_pacmap.md)
   drops `mn_candidate_start` and `mn_candidate_end`,
-  [`params_phate()`](https://gregorlueg.github.io/manifoldsR/reference/params_phate.md)
+  [`params_phate()`](https://bixverse.github.io/manifoldsR/reference/params_phate.md)
   gains `thresh` and `mds_iter`.
 - Precomputed graphs:
-  [`pacmap()`](https://gregorlueg.github.io/manifoldsR/reference/pacmap.md)
+  [`pacmap()`](https://bixverse.github.io/manifoldsR/reference/pacmap.md)
   wants them `n_near + 50` wide,
-  [`phate()`](https://gregorlueg.github.io/manifoldsR/reference/phate.md)
+  [`phate()`](https://bixverse.github.io/manifoldsR/reference/phate.md)
   `6 * k + 5`.
-  [`umap()`](https://gregorlueg.github.io/manifoldsR/reference/umap.md),
-  [`densmap()`](https://gregorlueg.github.io/manifoldsR/reference/densmap.md)
+  [`umap()`](https://bixverse.github.io/manifoldsR/reference/umap.md),
+  [`densmap()`](https://bixverse.github.io/manifoldsR/reference/densmap.md)
   and
-  [`forceatlas2()`](https://gregorlueg.github.io/manifoldsR/reference/forceatlas2.md)
+  [`forceatlas2()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2.md)
   cut wider graphs to `k` with a warning.
-- [`params_umap()`](https://gregorlueg.github.io/manifoldsR/reference/params_umap.md)
+- [`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md)
   `randomised` defaults to `FALSE`. With `n_epochs = NULL`, only the SGD
   optimisers drop to 200 epochs above 10k samples.
-- [`diffusion_maps()`](https://gregorlueg.github.io/manifoldsR/reference/diffusion_maps.md)
+- [`diffusion_maps()`](https://bixverse.github.io/manifoldsR/reference/diffusion_maps.md)
   with spectral landmarks takes 100 singular vectors by default, was 10.
   `t_max` must be at least `3`.
-- [`params_diffusion_maps()`](https://gregorlueg.github.io/manifoldsR/reference/params_diffusion_maps.md)
+- [`params_diffusion_maps()`](https://bixverse.github.io/manifoldsR/reference/params_diffusion_maps.md)
   `n_landmarks` defaults to `NULL`, the full operator. Was `2048L`. The
   full operator is faster on small to medium data sets.
-- [`rs_approx_nearest_neighbours()`](https://gregorlueg.github.io/manifoldsR/reference/rs_approx_nearest_neighbours.md)
+- [`rs_approx_nearest_neighbours()`](https://bixverse.github.io/manifoldsR/reference/rs_approx_nearest_neighbours.md)
   renames `ann_params` to `nn_params`.
 
 ### Features
 
 - `optimiser = "sgd_parallel"` in
-  [`params_umap()`](https://gregorlueg.github.io/manifoldsR/reference/params_umap.md):
+  [`params_umap()`](https://bixverse.github.io/manifoldsR/reference/params_umap.md):
   lock-free Hogwild! SGD for
-  [`umap()`](https://gregorlueg.github.io/manifoldsR/reference/umap.md)
+  [`umap()`](https://bixverse.github.io/manifoldsR/reference/umap.md)
   and
-  [`densmap()`](https://gregorlueg.github.io/manifoldsR/reference/densmap.md).
+  [`densmap()`](https://bixverse.github.io/manifoldsR/reference/densmap.md).
   Not reproducible with more than one thread.
 
 ### Performance
@@ -133,7 +162,7 @@ methods.
   points.
 - PaCMAP no longer compresses the layout.
 - Spectral landmark selection works at scale.
-- [`diffusion_maps()`](https://gregorlueg.github.io/manifoldsR/reference/diffusion_maps.md)
+- [`diffusion_maps()`](https://bixverse.github.io/manifoldsR/reference/diffusion_maps.md)
   errors on points that lose all their edges instead of returning `Inf`
   coordinates.
 
@@ -151,19 +180,19 @@ First CRAN release.
 ### Breaking changes
 
 - Typos fixed in exported names:
-  [`params_swiss_role()`](https://gregorlueg.github.io/manifoldsR/reference/manifoldsR-deprecated.md),
-  [`params_swiss_role_biased()`](https://gregorlueg.github.io/manifoldsR/reference/manifoldsR-deprecated.md),
-  [`rs_data_swiss_role()`](https://gregorlueg.github.io/manifoldsR/reference/manifoldsR-deprecated.md),
-  [`rs_data_biased_swiss_role()`](https://gregorlueg.github.io/manifoldsR/reference/manifoldsR-deprecated.md)
+  [`params_swiss_role()`](https://bixverse.github.io/manifoldsR/reference/manifoldsR-deprecated.md),
+  [`params_swiss_role_biased()`](https://bixverse.github.io/manifoldsR/reference/manifoldsR-deprecated.md),
+  [`rs_data_swiss_role()`](https://bixverse.github.io/manifoldsR/reference/manifoldsR-deprecated.md),
+  [`rs_data_biased_swiss_role()`](https://bixverse.github.io/manifoldsR/reference/manifoldsR-deprecated.md)
   and
-  [`rs_intertia()`](https://gregorlueg.github.io/manifoldsR/reference/manifoldsR-deprecated.md)
+  [`rs_intertia()`](https://bixverse.github.io/manifoldsR/reference/manifoldsR-deprecated.md)
   are now
-  [`params_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll.md),
-  [`params_swiss_roll_biased()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll_biased.md),
-  [`rs_data_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/rs_data_swiss_roll.md),
-  [`rs_data_biased_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/rs_data_biased_swiss_roll.md)
+  [`params_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll.md),
+  [`params_swiss_roll_biased()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll_biased.md),
+  [`rs_data_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/rs_data_swiss_roll.md),
+  [`rs_data_biased_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/rs_data_biased_swiss_roll.md)
   and
-  [`rs_inertia()`](https://gregorlueg.github.io/manifoldsR/reference/rs_inertia.md).
+  [`rs_inertia()`](https://bixverse.github.io/manifoldsR/reference/rs_inertia.md).
   The old names still work but throw a deprecation warning and will go
   in a future release.
 
@@ -193,18 +222,18 @@ First CRAN release.
 - DREAMS from [Kury, Kobak & Damrich](https://arxiv.org/abs/2508.13747):
   t-SNE with a pull towards a global reference embedding, so cluster
   positions keep their meaning. Use
-  [`dreams()`](https://gregorlueg.github.io/manifoldsR/reference/dreams.md)
+  [`dreams()`](https://bixverse.github.io/manifoldsR/reference/dreams.md)
   with
-  [`params_dreams()`](https://gregorlueg.github.io/manifoldsR/reference/params_dreams.md)
+  [`params_dreams()`](https://bixverse.github.io/manifoldsR/reference/params_dreams.md)
   (`lambda`, default `0.15`). PCA is the default reference; pass your
   own (e.g. a PHATE result) via `reference`. New vignette comparing it
   against PCA and t-SNE.
 - The FFT t-SNE variants (`approx_type = "fft"` and `"fft_3k"`) now work
   on Windows too. `manifolds-rs` 0.7.0 swapped FFTW for a pure Rust FFT,
   so the Unix-only restriction in
-  [`tsne()`](https://gregorlueg.github.io/manifoldsR/reference/tsne.md)
+  [`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md)
   and
-  [`densne()`](https://gregorlueg.github.io/manifoldsR/reference/densne.md)
+  [`densne()`](https://bixverse.github.io/manifoldsR/reference/densne.md)
   is gone.
 - Backend bumps: `manifolds-rs` 0.7.0, `bixverse-rs` 0.7.0,
   `ann-search-rs` 0.11.0, `evoc-rs` 0.5.0 and `faer` 0.24.
@@ -223,11 +252,11 @@ First CRAN release.
 - Quick-and-dirty Barnes-Hut t-SNE from `manifolds-rs` 0.6.0, after
   [qdtsne](https://github.com/libscran/qdtsne). Use
   `approx_type = "bh_qd"` in
-  [`tsne()`](https://gregorlueg.github.io/manifoldsR/reference/tsne.md)
+  [`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md)
   and
-  [`densne()`](https://gregorlueg.github.io/manifoldsR/reference/densne.md).
+  [`densne()`](https://bixverse.github.io/manifoldsR/reference/densne.md).
   The tree depth is capped via the new `max_depth` parameter in
-  [`params_tsne()`](https://gregorlueg.github.io/manifoldsR/reference/params_tsne.md)
+  [`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md)
   (default `7L`). Available on all platforms.
 - `evoc-rs` bumped to 0.4.2 and `ann-search-rs` to 0.9.3.
 

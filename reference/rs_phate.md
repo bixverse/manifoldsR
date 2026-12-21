@@ -28,9 +28,9 @@ rs_phate(embd, n_dim, k, phate_params, seed, verbose)
 - phate_params:
 
   Named list. Contains all key parameters for PHATE, see
-  [`params_phate()`](https://gregorlueg.github.io/manifoldsR/reference/params_phate.md)
+  [`params_phate()`](https://bixverse.github.io/manifoldsR/reference/params_phate.md)
   and
-  [`params_nn()`](https://gregorlueg.github.io/manifoldsR/reference/params_nn.md).
+  [`params_nn()`](https://bixverse.github.io/manifoldsR/reference/params_nn.md).
 
 - seed:
 

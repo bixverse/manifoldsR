@@ -1,7 +1,7 @@
 # Check swiss roll params
 
 Checkmate extension for the output of
-[`params_swiss_roll()`](https://gregorlueg.github.io/manifoldsR/reference/params_swiss_roll.md).
+[`params_swiss_roll()`](https://bixverse.github.io/manifoldsR/reference/params_swiss_roll.md).
 
 ## Usage
 

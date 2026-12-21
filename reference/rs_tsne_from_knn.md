@@ -5,7 +5,7 @@ a very fast Rust-based implementation. You have three optimiser options:
 `"bh"` which tends to be faster on smaller datasets, and `"fft"` or its
 three-kernel variant `"fft_3k"` for large data sets. This version uses a
 pre-computed kNN graph, please see
-[`new_nearest_neighbour()`](https://gregorlueg.github.io/manifoldsR/reference/new_nearest_neighbour.md).
+[`new_nearest_neighbour()`](https://bixverse.github.io/manifoldsR/reference/new_nearest_neighbour.md).
 
 ## Usage
 

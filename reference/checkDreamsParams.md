@@ -1,7 +1,7 @@
 # Check DREAMS params
 
 Checkmate extension for the output of
-[`params_dreams()`](https://gregorlueg.github.io/manifoldsR/reference/params_dreams.md).
+[`params_dreams()`](https://bixverse.github.io/manifoldsR/reference/params_dreams.md).
 
 ## Usage
 

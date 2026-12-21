@@ -18,7 +18,7 @@
 <link href="knn_searches_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Nearest neighbour searches">
-<meta property="og:image" content="https://gregorlueg.github.io/manifoldsR/logo.png">
+<meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
     <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
   </ul>
 </li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/GregorLueg/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/bixverse/manifoldsR" aria-label="GitHub"><span class="fa fab fa-github"></span></a></li>
       </ul>
 </div>
 
@@ -80,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Nearest neighbour searches</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-30</p>
+      <p class="date">2026-12-21</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/knn_searches.qmd" class="external-link"><code>vignettes/articles/knn_searches.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/knn_searches.qmd" class="external-link"><code>vignettes/articles/knn_searches.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -96,7 +96,7 @@
 <p>kNN graphs are the core of different manifold learning methods. This vignette gives you an intro in the provided methods, plus the advantages and disadvantages of the different methods. The wrappers can be also used to avoid recomputing the kNN graph if you wish to test different parameters.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gregorlueg.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bixverse.github.io/manifoldsR/">manifoldsR</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
@@ -132,7 +132,7 @@
 <span><span class="co">#&gt;   n_samples:    1000 </span></span>
 <span><span class="co">#&gt;   k_neighbours: 10</span></span></code></pre></div>
 </div>
-<p>There is a set of getters for these classes, see below. An important note is that the indices are <em>0-based (from Rust)</em>, so if you wish to use them in R, you need to be aware of this!</p>
+<p>There is a set of getters for these classes, see below. The indices are 1-based, so you can use them in R directly.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># flat representation of the indices</span></span>
@@ -171,7 +171,7 @@
 </div>
 </section><section class="level2"><h3 id="approximate-searches">Approximate searches<a class="anchor" aria-label="anchor" href="#approximate-searches"></a>
 </h3>
-<p>This package is designed to deal with large datasets and leverages under the hood the <a href="https://github.com/GregorLueg/ann-search-rs" class="external-link"><code>ann-search-rs</code> crate</a> which provides various approximate nearest neighbour searches. The 4 methods exposed in this package are (+ the exhaustive version above):</p>
+<p>This package is designed to deal with large datasets and leverages under the hood the <a href="https://github.com/bixverse/ann-search-rs" class="external-link"><code>ann-search-rs</code> crate</a> which provides various approximate nearest neighbour searches. The six methods exposed in this package are (+ the exact versions above):</p>
 <table class="table caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 22%">
@@ -211,6 +211,12 @@
 <td>Medium data sets, small to large dimensionality</td>
 </tr>
 <tr class="odd">
+<td>PiPNN</td>
+<td>Lower-memory alternative to NNDescent: a pruned graph built from overlapping partitions, then beam-searched for the kNN. <code>pipnn_ef_search</code> trades recall for speed. Euclidean and cosine only.</td>
+<td>Graph-based</td>
+<td>Large data sets where memory is tight</td>
+</tr>
+<tr class="even">
 <td>IVF</td>
 <td>A fast cluster-based index powering libraries like FAISS.</td>
 <td>Cluster-based</td>
@@ -293,19 +299,28 @@
 <span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">}</span>,</span>
+<span>  pipnn <span class="op">=</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/generate_knn_graph.html">generate_knn_graph</a></span><span class="op">(</span></span>
+<span>      data <span class="op">=</span> <span class="va">cluster_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>      k <span class="op">=</span> <span class="va">k</span>,</span>
+<span>      knn_method <span class="op">=</span> <span class="st">"pipnn"</span>,</span>
+<span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span> <span class="co"># single comparison for speed</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning in microbenchmark::microbenchmark(exhaustive = {: less accurate</span></span>
 <span><span class="co">#&gt; nanosecond times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;  exhaustive  1.471900  1.471900  1.471900  1.471900  1.471900  1.471900     1</span></span>
-<span><span class="co">#&gt;       kmknn 13.231643 13.231643 13.231643 13.231643 13.231643 13.231643     1</span></span>
-<span><span class="co">#&gt;       annoy  7.560851  7.560851  7.560851  7.560851  7.560851  7.560851     1</span></span>
-<span><span class="co">#&gt;        hnsw  8.500366  8.500366  8.500366  8.500366  8.500366  8.500366     1</span></span>
-<span><span class="co">#&gt;    balltree  1.759269  1.759269  1.759269  1.759269  1.759269  1.759269     1</span></span>
-<span><span class="co">#&gt;   nndescent  5.163089  5.163089  5.163089  5.163089  5.163089  5.163089     1</span></span>
-<span><span class="co">#&gt;         ivf 12.535463 12.535463 12.535463 12.535463 12.535463 12.535463     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive  1.995593  1.995593  1.995593  1.995593  1.995593  1.995593     1</span></span>
+<span><span class="co">#&gt;       kmknn 12.922216 12.922216 12.922216 12.922216 12.922216 12.922216     1</span></span>
+<span><span class="co">#&gt;       annoy  8.905651  8.905651  8.905651  8.905651  8.905651  8.905651     1</span></span>
+<span><span class="co">#&gt;        hnsw  9.595558  9.595558  9.595558  9.595558  9.595558  9.595558     1</span></span>
+<span><span class="co">#&gt;    balltree  1.944138  1.944138  1.944138  1.944138  1.944138  1.944138     1</span></span>
+<span><span class="co">#&gt;   nndescent  5.493631  5.493631  5.493631  5.493631  5.493631  5.493631     1</span></span>
+<span><span class="co">#&gt;         ivf 14.799319 14.799319 14.799319 14.799319 14.799319 14.799319     1</span></span>
+<span><span class="co">#&gt;       pipnn  6.875987  6.875987  6.875987  6.875987  6.875987  6.875987     1</span></span></code></pre></div>
 </div>
 <p>On small datasets, the exhaustive search beats everything. We need to build the indices in the other methods, a cost that only makes sense when we have sufficient samples to do this. Otherwise, modern CPUs with SIMD can do the necessary <code>O(N^2)</code> in no time on smaller datasets. What about 50k cells?</p>
 <div class="cell">
@@ -373,19 +388,28 @@
 <span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">}</span>,</span>
+<span>  pipnn <span class="op">=</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/generate_knn_graph.html">generate_knn_graph</a></span><span class="op">(</span></span>
+<span>      data <span class="op">=</span> <span class="va">benchmark_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>      k <span class="op">=</span> <span class="va">k</span>,</span>
+<span>      knn_method <span class="op">=</span> <span class="st">"pipnn"</span>,</span>
+<span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span> <span class="co"># single comparison for speed</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;  exhaustive 528.6729 528.6729 528.6729 528.6729 528.6729 528.6729     1</span></span>
-<span><span class="co">#&gt;       kmknn 140.6889 140.6889 140.6889 140.6889 140.6889 140.6889     1</span></span>
-<span><span class="co">#&gt;       annoy 723.0372 723.0372 723.0372 723.0372 723.0372 723.0372     1</span></span>
-<span><span class="co">#&gt;        hnsw 793.4261 793.4261 793.4261 793.4261 793.4261 793.4261     1</span></span>
-<span><span class="co">#&gt;    balltree 199.9731 199.9731 199.9731 199.9731 199.9731 199.9731     1</span></span>
-<span><span class="co">#&gt;   nndescent 111.8500 111.8500 111.8500 111.8500 111.8500 111.8500     1</span></span>
-<span><span class="co">#&gt;         ivf 173.2884 173.2884 173.2884 173.2884 173.2884 173.2884     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive 591.6803 591.6803 591.6803 591.6803 591.6803 591.6803     1</span></span>
+<span><span class="co">#&gt;       kmknn 168.0328 168.0328 168.0328 168.0328 168.0328 168.0328     1</span></span>
+<span><span class="co">#&gt;       annoy 821.5434 821.5434 821.5434 821.5434 821.5434 821.5434     1</span></span>
+<span><span class="co">#&gt;        hnsw 924.1032 924.1032 924.1032 924.1032 924.1032 924.1032     1</span></span>
+<span><span class="co">#&gt;    balltree 242.4990 242.4990 242.4990 242.4990 242.4990 242.4990     1</span></span>
+<span><span class="co">#&gt;   nndescent 149.8677 149.8677 149.8677 149.8677 149.8677 149.8677     1</span></span>
+<span><span class="co">#&gt;         ivf 156.7157 156.7157 156.7157 156.7157 156.7157 156.7157     1</span></span>
+<span><span class="co">#&gt;       pipnn 298.2103 298.2103 298.2103 298.2103 298.2103 298.2103     1</span></span></code></pre></div>
 </div>
-<p>We start observing the first pattern, that the approximate nearest neighbour searches are faster than the exhaustive search. The delta becomes more pronounced with more samples:</p>
+<p>We start observing the first pattern: NN-Descent, IVF, PiPNN and the ball tree beat the exhaustive search, while Annoy and HNSW still pay for their index build at this size. The delta becomes more pronounced with more samples:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">benchmark_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/manifold_synthetic_data.html">manifold_synthetic_data</a></span><span class="op">(</span></span>
@@ -452,17 +476,26 @@
 <span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">}</span>,</span>
+<span>  pipnn <span class="op">=</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/generate_knn_graph.html">generate_knn_graph</a></span><span class="op">(</span></span>
+<span>      data <span class="op">=</span> <span class="va">benchmark_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>      k <span class="op">=</span> <span class="va">k</span>,</span>
+<span>      knn_method <span class="op">=</span> <span class="st">"pipnn"</span>,</span>
+<span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span> <span class="co"># single comparison for speed</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;  exhaustive 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179     1</span></span>
-<span><span class="co">#&gt;       kmknn  359.9743  359.9743  359.9743  359.9743  359.9743  359.9743     1</span></span>
-<span><span class="co">#&gt;       annoy 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793     1</span></span>
-<span><span class="co">#&gt;        hnsw 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684     1</span></span>
-<span><span class="co">#&gt;    balltree  682.7617  682.7617  682.7617  682.7617  682.7617  682.7617     1</span></span>
-<span><span class="co">#&gt;   nndescent  243.1813  243.1813  243.1813  243.1813  243.1813  243.1813     1</span></span>
-<span><span class="co">#&gt;         ivf  340.3645  340.3645  340.3645  340.3645  340.3645  340.3645     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive 2270.8562 2270.8562 2270.8562 2270.8562 2270.8562 2270.8562     1</span></span>
+<span><span class="co">#&gt;       kmknn  349.4255  349.4255  349.4255  349.4255  349.4255  349.4255     1</span></span>
+<span><span class="co">#&gt;       annoy 1954.4846 1954.4846 1954.4846 1954.4846 1954.4846 1954.4846     1</span></span>
+<span><span class="co">#&gt;        hnsw 2143.2262 2143.2262 2143.2262 2143.2262 2143.2262 2143.2262     1</span></span>
+<span><span class="co">#&gt;    balltree  729.7090  729.7090  729.7090  729.7090  729.7090  729.7090     1</span></span>
+<span><span class="co">#&gt;   nndescent  276.4967  276.4967  276.4967  276.4967  276.4967  276.4967     1</span></span>
+<span><span class="co">#&gt;         ivf  303.4908  303.4908  303.4908  303.4908  303.4908  303.4908     1</span></span>
+<span><span class="co">#&gt;       pipnn  561.2334  561.2334  561.2334  561.2334  561.2334  561.2334     1</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h4 id="precision">Precision<a class="anchor" aria-label="anchor" href="#precision"></a>
 </h4>
@@ -492,7 +525,9 @@
 <span><span class="va">true_idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_idx_mat.html">get_idx_mat</a></span><span class="op">(</span><span class="va">exhaustive</span><span class="op">)</span></span>
 <span><span class="va">true_dist</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_dist_mat.html">get_dist_mat</a></span><span class="op">(</span><span class="va">exhaustive</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">indices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hnsw"</span>, <span class="st">"annoy"</span>, <span class="st">"nndescent"</span>, <span class="st">"balltree"</span>, <span class="st">"ivf"</span>, <span class="st">"kmknn"</span><span class="op">)</span></span>
+<span><span class="va">indices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"hnsw"</span>, <span class="st">"annoy"</span>, <span class="st">"nndescent"</span>, <span class="st">"pipnn"</span>, <span class="st">"balltree"</span>, <span class="st">"ivf"</span>, <span class="st">"kmknn"</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">precision</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">indices</span>, \<span class="op">(</span><span class="va">idx</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">knn_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate_knn_graph.html">generate_knn_graph</a></span><span class="op">(</span></span>
@@ -530,7 +565,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">hnsw</td>
-<td style="text-align: right;">0.9999</td>
+<td style="text-align: right;">0.9998</td>
 <td style="text-align: right;">1.0000</td>
 </tr>
 <tr class="even">
@@ -544,16 +579,21 @@
 <td style="text-align: right;">1.0011</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">pipnn</td>
+<td style="text-align: right;">0.9993</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">balltree</td>
 <td style="text-align: right;">0.9942</td>
 <td style="text-align: right;">1.0002</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">ivf</td>
-<td style="text-align: right;">0.9965</td>
-<td style="text-align: right;">1.0001</td>
-</tr>
 <tr class="even">
+<td style="text-align: left;">ivf</td>
+<td style="text-align: right;">0.9997</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">kmknn</td>
 <td style="text-align: right;">1.0000</td>
 <td style="text-align: right;">1.0000</td>
@@ -562,7 +602,7 @@
 </table>
 </div>
 </div>
-<p>NNDescent has the lowest recall here, but the distance ratio tells the real story: the neighbours it misses are basically as close as the true ones. The synthetic data has very tight clusters, so plenty of points sit at near identical distances and swapping one for another costs nothing. For manifold learning that is exactly the kind of miss you don’t care about. If you wish to understand more how these methods work, how they compare, etc., please check this <a href="https://github.com/GregorLueg/ann-search-rs" class="external-link">out</a>.</p>
+<p>NNDescent has the lowest recall here, but the distance ratio tells the real story: the neighbours it misses are basically as close as the true ones. The synthetic data has very tight clusters, so plenty of points sit at near identical distances and swapping one for another costs nothing. For manifold learning that is exactly the kind of miss you don’t care about. If you wish to understand more how these methods work, how they compare, etc., please check this <a href="https://github.com/bixverse/ann-search-rs" class="external-link">out</a>.</p>
 </section></section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

@@ -1,7 +1,7 @@
 # Parameters for clustered data generation
 
 For use with
-[`manifold_synthetic_data()`](https://gregorlueg.github.io/manifoldsR/reference/manifold_synthetic_data.md).
+[`manifold_synthetic_data()`](https://bixverse.github.io/manifoldsR/reference/manifold_synthetic_data.md).
 
 ## Usage
 

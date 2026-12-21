@@ -4,7 +4,7 @@
 manifolds-rs. DREAMS is tSNE with an added pull towards a global
 reference embedding (PCA unless one is supplied). This version uses a
 pre-computed kNN graph, please see
-[`new_nearest_neighbour()`](https://gregorlueg.github.io/manifoldsR/reference/new_nearest_neighbour.md).
+[`new_nearest_neighbour()`](https://bixverse.github.io/manifoldsR/reference/new_nearest_neighbour.md).
 
 ## Usage
 
