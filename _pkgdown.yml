@@ -1,4 +1,4 @@
-url: https://gregorlueg.github.io/manifoldsR/
+url: https://bixverse.github.io/manifoldsR/
 
 template:
   bootstrap: 5
@@ -23,7 +23,7 @@ navbar:
   components:
     github:
       icon: fab fa-github
-      href: https://github.com/GregorLueg/manifoldsR
+      href: https://github.com/bixverse/manifoldsR
       aria-label: GitHub
 
 articles:

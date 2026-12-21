@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   tag:
-    uses: GregorLueg/personal-actions/.github/workflows/r-auto-tag.yml@v1
+    uses: bixverse/actions/.github/workflows/r-auto-tag.yml@v1
     secrets: inherit
 
   # A tag pushed with GITHUB_TOKEN starts no workflows, a dispatch does.

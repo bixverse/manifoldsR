@@ -13,9 +13,9 @@ R interface to the Rust crates 'manifolds-rs', 'ann-search-rs' and 'evoc-rs'. Bu
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://gregorlueg.github.io/manifoldsR/}
-  \item \url{https://github.com/GregorLueg/manifoldsR}
-  \item Report bugs at \url{https://github.com/GregorLueg/manifoldsR/issues}
+  \item \url{https://bixverse.github.io/manifoldsR/}
+  \item \url{https://github.com/bixverse/manifoldsR}
+  \item Report bugs at \url{https://github.com/bixverse/manifoldsR/issues}
 }
 
 }

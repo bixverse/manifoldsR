@@ -68,7 +68,7 @@ Config/Needs/website:
     Rtsne,
     umap,
     uwot
-URL: https://gregorlueg.github.io/manifoldsR/, https://github.com/GregorLueg/manifoldsR
-BugReports: https://github.com/GregorLueg/manifoldsR/issues
+URL: https://bixverse.github.io/manifoldsR/, https://github.com/bixverse/manifoldsR
+BugReports: https://github.com/bixverse/manifoldsR/issues
 VignetteBuilder: quarto
 Config/roxygen2/version: 8.1.1

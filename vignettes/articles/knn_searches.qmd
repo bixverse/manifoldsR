@@ -114,7 +114,7 @@ all(get_idx_flat(kmknn) == get_idx_flat(exhaustive))
 ## Approximate searches
 
 This package is designed to deal with large datasets and leverages under the
-hood the [`ann-search-rs` crate](https://github.com/GregorLueg/ann-search-rs)
+hood the [`ann-search-rs` crate](https://github.com/bixverse/ann-search-rs)
 which provides various approximate nearest neighbour searches. The 4 methods
 exposed in this package are (+ the exhaustive version above):
 
@@ -430,4 +430,4 @@ synthetic data has very tight clusters, so plenty of points sit at near
 identical distances and swapping one for another costs nothing. For manifold
 learning that is exactly the kind of miss you don't care about. If you wish to
 understand more how these methods work, how they compare, etc., please check
-this [out](https://github.com/GregorLueg/ann-search-rs).
+this [out](https://github.com/bixverse/ann-search-rs).

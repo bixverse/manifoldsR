@@ -15,9 +15,9 @@ author:
 ---
 
 manifoldsR gives R the embedding and clustering methods of the Rust crates
-[manifolds-rs](https://github.com/GregorLueg/manifolds-rs),
-[ann-search-rs](https://github.com/GregorLueg/ann-search-rs) and
-[evoc-rs](https://github.com/GregorLueg/evoc-rs). UMAP, t-SNE, PHATE, PaCMAP
+[manifolds-rs](https://github.com/bixverse/manifolds-rs),
+[ann-search-rs](https://github.com/bixverse/ann-search-rs) and
+[evoc-rs](https://github.com/bixverse/evoc-rs). UMAP, t-SNE, PHATE, PaCMAP
 and friends all share one interface: a numeric matrix in, an embedding out.
 
 ```{r}
@@ -80,6 +80,6 @@ table(best_membership(clusters)$labels, dat$membership)
 
 ## Where next
 
-The [articles](https://gregorlueg.github.io/manifoldsR/articles/) on the
+The [articles](https://bixverse.github.io/manifoldsR/articles/) on the
 package website go through each method in depth, with comparisons against
 `uwot`, `Rtsne`, `phateR` and friends.
