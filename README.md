@@ -22,7 +22,7 @@ reduction techniques:
 
 - **UMAP** (Uniform Manifold Approximation and Projection with various 
   optimisers which makes this fast, including the umap-learn 0.6 Adam and
-  recursive initialisation.)
+  recursive initialisation, and ibUMAP's FFT field repulsion.)
 - **t-SNE** (t-Distributed Stochastic Neighbor Embedding - Barnes-Hut, 
   quick-and-dirty Barnes-Hut and FFT-accelerated Interpolation-based versions)
 - **PHATE** (Potential of Heat-diffusion for Affinity-based Trajectory 

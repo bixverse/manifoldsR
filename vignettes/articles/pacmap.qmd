@@ -472,8 +472,8 @@ microbenchmark::microbenchmark(
 )
 ```
 
-PaCMAP is generally slower than UMAP on the same data since it processes all
-pairs every epoch rather than sampling. The three-phase schedule with 450
-epochs (vs UMAP's 200 to 500) compounds this. For most datasets up to ~50k
-samples this is not a concern in practice, but on very large data the
-difference becomes noticeable.
+On 10k samples the two are in the same ballpark, with PaCMAP a touch ahead.
+PaCMAP processes a fixed set of pairs per point every epoch (neighbours,
+mid-near and further pairs) instead of sampling edges and negatives, and runs
+450 epochs over three phases. UMAP runs 500 epochs at this size and 200 above
+10k samples.

@@ -329,8 +329,8 @@ one of the two SGD optimisers:
   where the speed comes from. The price: with more than one thread it is
   **not reproducible** run to run, even with the same seed.
 
-Like `umap-learn`, both drop to 200 epochs above 10k samples unless you set
-`n_epochs` yourself.
+Like `umap-learn` and `uwot`, every optimiser runs 500 epochs up to 10k
+samples and 200 above, unless you set `n_epochs` yourself.
 
 ```{r}
 #| label: umap - sgd
@@ -481,9 +481,58 @@ ggplot(
   ggtitle("UMAP on trajectory data: default vs umap-learn 0.6")
 ```
 
-Same tree, same branch order, same blobs where the branches are dense. The
-umap-learn 0.6 behaviour doesn't fix UMAP's habit of clumping a continuum;
-pick it when you want results that line up with current umap-learn.
+The 0.6 pair tears the continuum apart: the long thin branch breaks off and
+the tree falls into separate pieces. umap-learn 0.6 itself does the same on
+this data, so this is the reference behaviour, not a quirk of the port. The
+default keeps the tree in one piece. Pick the 0.6 pair when you want results
+that line up with current umap-learn, not for trajectories.
+
+## ibUMAP: repulsion from a field
+
+[ibUMAP](https://arxiv.org/abs/2610.01445) (Chen et al., 2026) swaps UMAP's
+negative sampling for a dense, degree-weighted repulsive field. Every point
+pushes on every other, and the field is convolved on an FFT grid, much like the
+FFT variants of t-SNE. No sampled negatives means no random number generator,
+so the result is deterministic. Two forms of the field:
+
+- `optimiser = "ibumap"`: one unit charge grid convolved with the kernel's
+  derivatives, the layout of the three-kernel t-SNE path. Fewer transforms and
+  closer to the exact field at the same grid size.
+- `optimiser = "ibumap_moments"`: the paper's own form, three charges against
+  one kernel.
+
+Both are 2D only and UMAP only, `densmap()` rejects them.
+
+```{r}
+#| label: umap - ibumap clusters
+umap_clusters_ib <- umap(
+  data = cluster_data$data,
+  knn = precomputed_knn,
+  k = 15L,
+  umap_params = params_umap(optimiser = "ibumap"),
+  .verbose = TRUE
+)
+
+umap_ib_df <- rbind(
+  as.data.table(umap_clusters_from_knn)[, optimiser := "adam_parallel"],
+  as.data.table(umap_clusters_ib)[, optimiser := "ibumap"]
+) %>%
+  `colnames<-`(c("UMAP1", "UMAP2", "optimiser")) %>%
+  .[, cluster := as.factor(rep(cluster_data$membership, 2L))]
+
+ggplot(
+  data = umap_ib_df,
+  mapping = aes(x = UMAP1, y = UMAP2)
+) +
+  geom_point(
+    mapping = aes(colour = cluster),
+    alpha = 0.5,
+    size = 0.75
+  ) +
+  facet_wrap(~optimiser, scales = "free") +
+  theme_bw() +
+  ggtitle("UMAP: negative sampling vs ibUMAP field")
+```
 
 ## Benchmarks
 

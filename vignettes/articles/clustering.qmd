@@ -282,10 +282,10 @@ gridExtra::grid.arrange(p_full, p_emeans, p_mini, ncol = 3)
 
 Lloyd's and e-means both spread the points across all 25 centroids and split
 true clusters to do it. e-means revives starved centroids by design, so it
-won't leave any idle either. Mini-batch k-means, due to its incremental
-learning rate, lets the extra centroids starve: they attract very few points
-and the result mirrors the true structure much more closely. If you
-over-specify `k` on purpose, mini-batch is still the one to reach for.
+won't leave any idle either. Mini-batch k-means uses all 25 as well,
+but its incremental learning rate splits fewer of the true clusters, and it
+scores the highest ARI of the three. If you over-specify `k` on purpose,
+mini-batch is still the one to reach for.
 
 ```{r}
 #| label: kmeans - over-specified metrics
@@ -332,8 +332,9 @@ cat(
 
 ### Elbow plot with inertia
 
-Inertia (within-cluster sum of squares) decreases monotonically as `k`
-increases. The "elbow", the point where adding more clusters stops yielding 
+Inertia (within-cluster sum of squares) broadly decreases as `k` increases.
+Each `k` is a separate Lloyd's run that can settle in a different local
+optimum, so the curve is not strictly monotone. The "elbow", the point where adding more clusters stops yielding 
 meaningful improvement, suggests a reasonable `k`.
 
 ```{r}
@@ -384,8 +385,9 @@ ggplot(elbow_results, aes(x = k, y = ari)) +
   ggtitle("ARI vs k")
 ```
 
-ARI peaks at the true number of clusters and degrades as k-means is forced to
-split well-separated groups.
+ARI peaks right next to the true number of clusters (the grid steps by 2, so
+`k = 14` and `k = 16` bracket 15) and degrades as k-means is forced to split
+well-separated groups.
 
 ## EVoC clustering
 
