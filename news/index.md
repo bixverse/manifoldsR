@@ -2,6 +2,8 @@
 
 ## manifoldsR 0.8.0
 
+CRAN release: 2026-12-21
+
 ### Breaking changes
 
 Expect different coordinates than 0.7.0 at the same seed for every
