@@ -37,11 +37,14 @@ The tarball is 8.8 MB, almost all of it the vendored crates
 
 ## R CMD check results
 
-TODO: rerun once the repository has moved. The local run (macOS arm64,
-`--as-cran --no-manual`) gave 0 errors, 1 warning (no `checkbashisms` on that
-machine) and 1 note: the new bixverse URLs, which 404 until the move.
-
-- TODO: GitHub Actions and win-builder after the move to the bixverse org.
+- Local: macOS arm64, R 4.6.1, `--as-cran --no-manual`. 0 errors, 1 warning
+  (no `checkbashisms` on that machine), 1 note: the new bixverse URLs, which
+  404'd before the repository moved. They resolve now.
+- win-builder: R-devel (2026-12-18 r91115 ucrt). 0 errors, 0 warnings, 1
+  note: possibly misspelled words in DESCRIPTION. Artemenkov, Panov and Bessa
+  are author names; NCVis and LocalMAP are method names.
+- GitHub Actions (R release): Ubuntu, macOS arm64, macOS x86_64 and
+  Windows, all OK.
 
 The installed size is 20.9 MB, of which `libs` is 20.0 MB: the statically
 linked Rust library.
