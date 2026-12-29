@@ -1,3 +1,25 @@
+# manifoldsR 0.9.0
+
+## Breaking changes
+
+Expect different coordinates than 0.8.0 at the same seed for `tsne()`,
+`densne()` and `dreams()`, and rounding-level differences for `pacmap()`,
+`localmap()` and `forceatlas2()`.
+
+- manifolds-rs 0.14.0 and ann-search-rs 0.15.1.
+
+## Features
+
+- `anchor_umap()` and `anchor_tsne()`, UMAP and t-SNE with an extra term that
+  keeps the order of large distances, after AnchorMap. 2D only. Knobs in
+  `params_anchor_umap()` and `params_anchor_tsne()`.
+- `tsne()`, `densne()` and `dreams()`: `approx_type = "fft_spline"`, an FFT
+  repulsion closer to the exact forces than `"fft"` and `"fft_3k"`.
+
+## Other
+
+- The density vignette also covers global distances.
+
 # manifoldsR 0.8.0
 
 ## Breaking changes

@@ -1,6 +1,6 @@
 Package: manifoldsR
 Title: Fast Low-Dimensional Embeddings and Clustering via 'Rust'
-Version: 0.8.0
+Version: 0.9.0
 Authors@R:
     c(
         person(
