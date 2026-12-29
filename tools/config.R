@@ -117,6 +117,69 @@ cfg <- if (is_debug) "debug" else "release"
 # read in the Makevars.in file checking
 is_windows <- .Platform[["OS.type"]] == "windows"
 
+# used to replace @LLD_FLAGS@ and @LLD_RUSTFLAGS@. Rust 1.101 moved the
+# `-pc-windows-gnu` targets to native thread-local storage, which GNU ld before
+# 2.44 links into binaries that crash on first use. Rtools45 ships 2.43.1, so
+# both the DLL and the `document` binary go through the LLD that comes with Rust
+# there. It switches itself off once Rtools has a newer ld.
+.lld_flags <- ""
+.lld_rustflags <- ""
+
+if (
+  is_windows &&
+    !grepl("gnullvm", Sys.getenv("CARGO_BUILD_TARGET"), fixed = TRUE) &&
+    utils::compareVersion(current_rust_version, "1.101") >= 0 &&
+    nzchar(Sys.which("gcc"))
+) {
+  ld <- system2("gcc", "-Wl,--version", stdout = TRUE, stderr = FALSE)[1]
+
+  if (
+    grepl("^GNU ld", ld) &&
+      utils::compareVersion(extract_semver(ld), "2.44") < 0
+  ) {
+    rustc_info <- system2("rustc", "-vV", stdout = TRUE)
+    rustc_host <- sub("^host: ", "", grep("^host: ", rustc_info, value = TRUE))
+
+    if (grepl("-pc-windows-gnu$", rustc_host)) {
+      # build scripts are linked by the same ld and RUSTFLAGS never reaches them
+      stop(
+        "Rust ",
+        current_rust_version,
+        " with a `-pc-windows-gnu` host needs GNU ld >= 2.44, Rtools has ",
+        extract_semver(ld),
+        ". Use the default `-pc-windows-msvc` toolchain or Rust 1.100.1."
+      )
+    }
+
+    sysroot <- system2("rustc", "--print sysroot", stdout = TRUE)[1]
+    lld_dir <- file.path(sysroot, "lib/rustlib", rustc_host, "bin/gcc-ld")
+    if (!file.exists(file.path(lld_dir, "ld.lld.exe"))) {
+      stop(
+        "Rust ",
+        current_rust_version,
+        " needs GNU ld >= 2.44, Rtools has ",
+        extract_semver(ld),
+        ", and Rust's own LLD was not found. Install Rust with rustup."
+      )
+    }
+
+    # RUSTFLAGS is split on whitespace, so a path with a space in it has to go
+    # in as the 8.3 short name.
+    lld_dir <- normalizePath(lld_dir, winslash = "/", mustWork = FALSE)
+    if (grepl(" ", lld_dir, fixed = TRUE)) {
+      lld_dir <- normalizePath(
+        utils::shortPathName(lld_dir),
+        winslash = "/",
+        mustWork = FALSE
+      )
+    }
+    lld_args <- c("-fuse-ld=lld", paste0("-B", lld_dir))
+    .lld_flags <- paste0(paste(lld_args, collapse = " "), " ")
+    .lld_rustflags <- paste0(" -Clink-arg=", lld_args, collapse = "")
+    message("GNU ld is older than 2.44. Linking with Rust's LLD.")
+  }
+}
+
 # if windows we replace in the Makevars.win.in
 mv_fp <- ifelse(
   is_windows,
@@ -148,7 +211,9 @@ new_txt <- gsub("@CRAN_FLAGS@", .cran_flags, mv_txt) |>
   gsub("@TARGET@", .target, x = _) |>
   gsub("@PANIC_EXPORTS@", .panic_exports, x = _) |>
   gsub("@CARGO_HOME@", .cargo_home, x = _) |>
-  gsub("@DEV_EXPORTS@", .dev_exports, x = _)
+  gsub("@DEV_EXPORTS@", .dev_exports, x = _) |>
+  gsub("@LLD_FLAGS@", .lld_flags, x = _, fixed = TRUE) |>
+  gsub("@LLD_RUSTFLAGS@", .lld_rustflags, x = _, fixed = TRUE)
 
 message("Writing `", mv_ofp, "`.")
 con <- file(mv_ofp, open = "wb")
