@@ -101,12 +101,12 @@ where
         .unwrap_or(100) as usize;
     let delta = nn_params
         .get("delta")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(0.001).unwrap());
     let bt_budget = nn_params
         .get("bt_budget")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(0.1).unwrap());
     let n_list = nn_params
@@ -174,15 +174,15 @@ where
 
     let lambda = dens_params
         .get("lambda")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
     let frac = dens_params
         .get("frac")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
     let var_shift = dens_params
         .get("var_shift")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     Ok(DensParams::new(lambda, frac, var_shift))

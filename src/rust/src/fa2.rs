@@ -14,7 +14,7 @@ use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
 use crate::umap::get_params_umap_graph;
-use crate::utils::get_params_nn_manifolds;
+use crate::utils::{get_params_nn_manifolds, robj_to_f64};
 
 /// Repulsion approximation passed to manifolds-rs. Barnes-Hut is the only
 /// variant the crate offers, so it is not exposed to R.
@@ -44,7 +44,7 @@ where
     let get_real = |name: &str, default: T| -> T {
         optim_params
             .get(name)
-            .and_then(|v| v.as_real())
+            .and_then(robj_to_f64)
             .map(|v| T::from_f64(v).unwrap())
             .unwrap_or(default)
     };

@@ -4,6 +4,8 @@
 use extendr_api::*;
 use std::collections::HashMap;
 
+use crate::utils::robj_to_f64;
+
 ////////////
 // Params //
 ////////////
@@ -61,7 +63,7 @@ impl InternalKmeansParams {
             .unwrap_or(1000) as usize;
         let e_means_epochs = params
             .get("e_means_epochs")
-            .and_then(|v| v.as_real().or_else(|| v.as_integer().map(|i| i as f64)))
+            .and_then(robj_to_f64)
             .unwrap_or(5.0);
         let batch_size = params
             .get("batch_size")
@@ -69,12 +71,9 @@ impl InternalKmeansParams {
             .unwrap_or(4096) as usize;
         let drift_threshold = params
             .get("drift_threshold")
-            .and_then(|v| v.as_real())
+            .and_then(robj_to_f64)
             .unwrap_or(1e-4);
-        let lr_alpha = params
-            .get("lr_alpha")
-            .and_then(|v| v.as_real())
-            .unwrap_or(1.0);
+        let lr_alpha = params.get("lr_alpha").and_then(robj_to_f64).unwrap_or(1.0);
         let use_hamerly = params.get("use_hamerly").and_then(|v| v.as_bool());
         let use_gemm = params.get("use_gemm").and_then(|v| v.as_bool());
 

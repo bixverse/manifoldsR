@@ -112,7 +112,7 @@ plain_global <- tsne(
   perplexity = 20,
   approx_type = "fft_spline",
   # the higher default learning rate of anchor_tsne()
-  tsne_params = params_tsne(lr = as.numeric(n_samples_global)),
+  tsne_params = params_tsne(lr = n_samples_global),
   seed = 42L,
   .verbose = FALSE
 )

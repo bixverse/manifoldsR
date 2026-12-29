@@ -14,7 +14,7 @@ use manifolds_rs::*;
 use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
-use crate::utils::get_params_nn_manifolds;
+use crate::utils::{get_params_nn_manifolds, robj_to_f64};
 
 ////////////
 // Params //
@@ -82,13 +82,13 @@ where
 
         let bandwidth_scale = dm_params
             .get("bandwidth_scale")
-            .and_then(|v| v.as_real())
+            .and_then(robj_to_f64)
             .map(|v| T::from_f64(v).unwrap())
             .unwrap_or(T::from_f64(1.0).unwrap());
 
         let thresh = dm_params
             .get("thresh")
-            .and_then(|v| v.as_real())
+            .and_then(robj_to_f64)
             .map(|v| T::from_f64(v).unwrap())
             .unwrap_or(T::from_f64(1e-4).unwrap());
 
@@ -101,7 +101,7 @@ where
 
         let alpha_norm = dm_params
             .get("alpha_norm")
-            .and_then(|v| v.as_real())
+            .and_then(robj_to_f64)
             .map(|v| T::from_f64(v).unwrap())
             .unwrap_or(T::from_f64(1.0).unwrap());
 

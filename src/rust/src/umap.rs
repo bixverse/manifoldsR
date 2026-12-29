@@ -13,7 +13,7 @@ use manifolds_rs::*;
 use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
-use crate::utils::{get_params_dens, get_params_lmc, get_params_nn_manifolds};
+use crate::utils::{get_params_dens, get_params_lmc, get_params_nn_manifolds, robj_to_f64};
 
 ////////////
 // Params //
@@ -126,19 +126,19 @@ where
 
     let mix_weight: T = graph_params
         .get("mix_weight")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(1.0).unwrap());
 
     let local_connectivity: T = graph_params
         .get("local_connectivity")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(1.0).unwrap());
 
     let bandwidth = graph_params
         .get("bandwidth")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(1e-5).unwrap());
 
@@ -178,7 +178,7 @@ where
 
     let lr = optim_params
         .get("lr")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let n_epochs = optim_params
@@ -193,7 +193,7 @@ where
 
     let gamma = optim_params
         .get("gamma")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from(v).unwrap());
 
     Ok(UmapOptimParams::from_min_dist_spread(

@@ -16,6 +16,12 @@ Expect different coordinates than 0.8.0 at the same seed for `tsne()`,
 - `tsne()`, `densne()` and `dreams()`: `approx_type = "fft_spline"`, an FFT
   repulsion closer to the exact forces than `"fft"` and `"fft_3k"`.
 
+## Bug fixes
+
+- Numeric parameters passed as an integer, e.g. `params_tsne(lr = 600L)` or
+  `params_densmap(lambda = 0L)`, no longer fall back to the default. Results
+  differ for calls that did so.
+
 ## Other
 
 - The density vignette also covers global distances.

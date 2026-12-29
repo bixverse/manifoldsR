@@ -12,6 +12,8 @@ use faer::MatRef;
 use manifolds_rs::PreComputedKnn;
 use std::collections::HashMap;
 
+use crate::utils::robj_to_f64;
+
 ///////////
 // Types //
 ///////////
@@ -82,14 +84,14 @@ where
     // nn descent
     let delta = nn_params
         .get("delta")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(0.001).unwrap());
 
     // balltree
     let bt_budget = nn_params
         .get("bt_budget")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(0.1).unwrap());
 
@@ -203,7 +205,7 @@ where
 
     let noise_level = map
         .get("noise_level")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(0.5).unwrap());
 
@@ -219,7 +221,7 @@ where
 
     let neighbour_scale = map
         .get("neighbour_scale")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(1.0).unwrap());
 
@@ -245,7 +247,7 @@ where
 
     let min_similarity_threshold = map
         .get("min_similarity_threshold")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .unwrap_or(0.2);
 
     let max_layers = map

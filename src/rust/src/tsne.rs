@@ -14,7 +14,7 @@ use manifolds_rs::*;
 use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
-use crate::utils::{get_params_dens, get_params_lmc, get_params_nn_manifolds};
+use crate::utils::{get_params_dens, get_params_lmc, get_params_nn_manifolds, robj_to_f64};
 
 ////////////
 // Params //
@@ -105,12 +105,12 @@ where
 
     let lr = optim_params
         .get("lr")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let late_exag_factor = optim_params
         .get("late_exag_factor")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let n_epochs = optim_params
@@ -125,13 +125,13 @@ where
 
     let early_exag_factor = optim_params
         .get("early_exag_factor")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(12.0).unwrap());
 
     let theta = optim_params
         .get("theta")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(0.5).unwrap());
 
