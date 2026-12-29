@@ -333,10 +333,10 @@ ggplot(
 capped at `max_depth` (see `params_tsne()`, default `7L`), and the repulsion is
 computed once per leaf from its centre of mass instead of once per point. Each
 point then only adds its interactions with the rest of its own leaf. You lose a
-bit of precision in the repulsive forces, but you get a decent speed-up. On 20k
-points (pre-computed kNN) it ran in about a third of the plain BH time on my
-machine. Unlike the FFT versions, it works on all platforms. Smaller
-`max_depth` is faster and coarser; qdtsne recommends values between 7 and 10.
+bit of precision in the repulsive forces, but you get a decent speed-up on
+larger data. On a few thousand points there is not much in it, see the
+[benchmarks](#benchmarks). Smaller `max_depth` is faster and coarser; qdtsne
+recommends values between 7 and 10.
 
 ```{r}
 #| label: tsne - bh qd

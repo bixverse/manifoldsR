@@ -45,6 +45,20 @@ NULL
 #' params_dreams(lambda = 0.3)
 NULL
 
+#' @name params_anchor_umap
+#' @rdname params_anchor_umap
+#' @examples
+#' params_anchor_umap()
+#' params_anchor_umap(weight = 0.5)
+NULL
+
+#' @name params_anchor_tsne
+#' @rdname params_anchor_tsne
+#' @examples
+#' params_anchor_tsne()
+#' params_anchor_tsne(weight = 0.02)
+NULL
+
 #' @name params_phate
 #' @rdname params_phate
 #' @examples

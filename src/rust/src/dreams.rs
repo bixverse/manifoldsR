@@ -19,6 +19,7 @@ use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
 use crate::tsne::build_tsne_params;
+use crate::utils::robj_to_f64;
 
 ////////////
 // Params //
@@ -39,11 +40,9 @@ where
 {
     let dreams_params: HashMap<&str, Robj> = r_list.try_into()?;
 
-    // the R checker accepts integers (`lambda = 1L`), which `as_real()` alone
-    // would silently drop to the default
     let lambda = dreams_params
         .get("lambda")
-        .and_then(|v| v.as_real().or_else(|| v.as_integer().map(f64::from)))
+        .and_then(robj_to_f64)
         .unwrap_or(DREAMS_LAMBDA);
 
     Ok(T::from_f64(lambda).unwrap())
@@ -88,8 +87,8 @@ where
 /// * `n_dim` - Number of dimensions to reduce to (needs to be two)
 /// * `approx_type` - String. One of `"bh"` for the Barnes Hut approximation,
 ///   `"bh_qd"` for the quick-and-dirty Barnes Hut (depth-capped tree),
-///   `"fft"` for the Fast Fourier Transformation-accelerated one or `"fft_3k"`
-///   for the three-kernel FFT variant.
+///   `"fft"` for the Fast Fourier Transformation-accelerated one, `"fft_3k"`
+///   for the three-kernel FFT variant or `"fft_spline"` for the spline one.
 /// * `perplexity` - Perplexity parameter (typical: 5-50)
 /// * `dreams_params` - Named R list with all t-SNE parameters plus `lambda`
 /// * `seed` - Random seed for reproducibility

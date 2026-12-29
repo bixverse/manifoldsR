@@ -33,6 +33,11 @@ reduction techniques:
 - **Density-preserving versions of UMAP and tSNE**
 - **DREAMS** (t-SNE regularised towards a global reference embedding, PCA by
   default, so cluster positions keep their meaning)
+- **Anchor UMAP** and **anchor t-SNE** (UMAP and t-SNE with the global term of
+  [AnchorMap](https://github.com/jacobgil/anchormap), which keeps the order of
+  large distances without needing a reference. See `anchor_umap()`,
+  `anchor_tsne()` and the
+  [vignette](https://bixverse.github.io/manifoldsR/articles/density_preserving.html))
 - **ForceAtlas2 (2FA)** (Gephi's force-directed graph layout on the kNN graph)
 - **NCVis** (noise-contrastive estimation on the unweighted kNN graph, with the
   NCVis+ defaults)
@@ -126,6 +131,9 @@ features are likely to include:
   [Narayan, et al.](https://www.nature.com/articles/s41587-020-00801-7). **Included now.**
 - [x] DREAMS from [Kury, Kobak & Damrich](https://arxiv.org/abs/2508.13747),
   t-SNE with a pull towards a global reference. **Included now.**
+- [x] Anchor UMAP and anchor t-SNE, after
+  [AnchorMap](https://github.com/jacobgil/anchormap), for global distances
+  without a reference. **Included now.**
 
 ## License
 

@@ -13,7 +13,7 @@ use manifolds_rs::*;
 use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
-use crate::utils::get_params_nn_manifolds;
+use crate::utils::{get_params_nn_manifolds, robj_to_f64};
 
 ////////////
 // Params //
@@ -137,12 +137,12 @@ where
     );
     let decay = p
         .get("decay")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .or(Some(T::from_f64(40.0).unwrap()));
     let bandwidth_scale = p
         .get("bandwidth_scale")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
     let t_max = p
         .get("t_max")
@@ -155,12 +155,12 @@ where
         .map(|v| v as usize);
     let gamma = p
         .get("gamma")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .or(Some(T::from_f64(1.0).unwrap()));
     let thresh = p
         .get("thresh")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap())
         .unwrap_or(T::from_f64(1e-4).unwrap());
     let n_landmarks = p

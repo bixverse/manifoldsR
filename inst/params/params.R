@@ -411,6 +411,111 @@ spec_dreams <- param_spec(
   )
 )
 
+# anchor -----------------------------------------------------------------------
+
+spec_anchor_umap <- param_spec(
+  name = "anchor_umap",
+  title = "Wrapper function to generate anchor UMAP parameters",
+  description = paste(
+    "The global knobs on top of the usual UMAP parameters. Anchor UMAP",
+    "adds `weight * (1 - Corr(A, B))` to the UMAP loss, over all pairs of a",
+    "point and a small set of random landmarks. `A` is the square root of the",
+    "distance in the embedding, `B` the rank of the distance in the data."
+  ),
+  checker = "Anchor",
+  label = "anchor params",
+  references = "Gildenblat & Pahnke, AnchorMap, 2026",
+  fields = list(
+    weight = p_dbl(
+      0.2,
+      range = "[0,)",
+      doc = paste(
+        "Weight of the global term. `0` disables it. Not on the scale of the",
+        "one in [params_anchor_tsne()]."
+      )
+    ),
+    end = p_dbl(
+      0.3,
+      range = "[0,1]",
+      doc = paste(
+        "Fraction of the total epochs after which the term is off. The",
+        "clusters only separate again if it stops early."
+      )
+    ),
+    fade = p_dbl(
+      0.1,
+      range = "[0,1]",
+      doc = paste(
+        "Fraction of the total epochs, up to `end`, over which the weight",
+        "falls to zero."
+      )
+    ),
+    n_landmarks = p_int(
+      64L,
+      range = "[1,)",
+      doc = paste(
+        "Number of landmarks. Fewer are cheaper, but the noise of the draw",
+        "costs local structure."
+      )
+    ),
+    refresh = p_int(
+      4L,
+      range = "[1,)",
+      doc = "Number of epochs a set of landmarks is kept."
+    )
+  )
+)
+
+spec_anchor_tsne <- param_spec(
+  name = "anchor_tsne",
+  title = "Wrapper function to generate anchor t-SNE parameters",
+  description = paste(
+    "The global knobs on top of the usual t-SNE parameters. Anchor t-SNE",
+    "adds `weight * (1 - Corr(A, B))` to the t-SNE loss, over all pairs of a",
+    "point and a small set of random landmarks. `A` is the square root of the",
+    "distance in the embedding, `B` the rank of the distance in the data."
+  ),
+  checker = "Anchor",
+  label = "anchor params",
+  references = "Gildenblat & Pahnke, AnchorMap, 2026",
+  fields = list(
+    weight = p_dbl(
+      0.01,
+      range = "[0,)",
+      doc = paste(
+        "Weight of the global term. `0` disables it. Larger values buy global",
+        "structure with local structure."
+      )
+    ),
+    end = p_dbl(
+      1.0,
+      range = "[0,1]",
+      doc = "Fraction of the total epochs after which the term is off."
+    ),
+    fade = p_dbl(
+      0.2,
+      range = "[0,1]",
+      doc = paste(
+        "Fraction of the total epochs, up to `end`, over which the weight",
+        "falls to zero."
+      )
+    ),
+    n_landmarks = p_int(
+      64L,
+      range = "[1,)",
+      doc = paste(
+        "Number of landmarks. Fewer are cheaper, but the noise of the draw",
+        "costs local structure."
+      )
+    ),
+    refresh = p_int(
+      4L,
+      range = "[1,)",
+      doc = "Number of epochs a set of landmarks is kept."
+    )
+  )
+)
+
 # phate ------------------------------------------------------------------------
 
 spec_phate <- param_spec(

@@ -19,9 +19,9 @@ checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
 
 [[package]]
 name = "ann-search-core"
-version = "0.15.0"
+version = "0.15.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30d06335bf1c3250b52841f8f354e8191ee4889a35241507b587856e57891902"
+checksum = "e91771c3b9c458b19bf074b70967c42d5a49d9bff73e847916bedfa6aeff0c8e"
 dependencies = [
  "ann-search-simd",
  "document-features",
@@ -40,9 +40,9 @@ dependencies = [
 
 [[package]]
 name = "ann-search-cpu"
-version = "0.15.0"
+version = "0.15.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1deac71fc2bee7c6a85a672a6b3d2f017fcbbce043643833ad072696918d396"
+checksum = "617a47707d45604b21a934cde731ad978eb8ba403ccf1ce1dcbd91fe149302f9"
 dependencies = [
  "ann-search-core",
  "document-features",
@@ -57,9 +57,9 @@ dependencies = [
 
 [[package]]
 name = "ann-search-rs"
-version = "0.15.0"
+version = "0.15.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc0380183db2fd2d284e43496926525ad80c7c990b5927c875bc78dbf0afee88"
+checksum = "b5dbb9b647e8b78e0ba8163cc2f175c0b9c47e25b60e44f7683f97e9e6ca3949"
 dependencies = [
  "ann-search-core",
  "ann-search-cpu",
@@ -68,9 +68,9 @@ dependencies = [
 
 [[package]]
 name = "ann-search-simd"
-version = "0.15.0"
+version = "0.15.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ad8d454ad2cb83a65490f49108d3f71cd1f4a32bb279b6e0184230fb5e6f537"
+checksum = "6c264922982de2aaf4145c13598231a9eb144b2efb995d0bb9eb38c9df8e8789"
 dependencies = [
  "document-features",
  "num-traits",
@@ -1040,9 +1040,9 @@ dependencies = [
 
 [[package]]
 name = "manifolds-rs"
-version = "0.13.0"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56bf19a3e60a1f08ad1ef952fe4640d506b170af4734f650e21ad83d83f91241"
+checksum = "8e02bc5667555ed450c93cf3feb339d7e276c6802f2a3034e30bd8e49785f489"
 dependencies = [
  "ann-search-rs",
  "approx 0.5.1",
@@ -1061,7 +1061,7 @@ dependencies = [
 
 [[package]]
 name = "manifoldsr"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "ann-search-rs",
  "bixverse-r",

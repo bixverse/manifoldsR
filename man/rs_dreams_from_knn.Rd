@@ -31,8 +31,7 @@ two, others are not supported.}
 
 \item{perplexity}{Numeric. The tSNE perplexity parameter.}
 
-\item{approx_type}{String. One of \code{c("bh", "bh_qd", "fft", "fft_3k")}. Which
-of the approximations to use.}
+\item{approx_type}{String. One of \code{c("bh", "bh_qd", "fft", "fft_3k", "fft_spline")}. Which of the approximations to use.}
 
 \item{dreams_params}{Named list. List that contains all of the key
 parameters for the DREAMS generation, i.e. the tSNE ones plus \code{lambda}.}

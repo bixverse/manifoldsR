@@ -5,7 +5,7 @@ TARGET = $(if $(CARGO_BUILD_TARGET),$(CARGO_BUILD_TARGET),$(subst 64,x86_64,$(su
 TARGET_DIR = ./rust/target
 LIBDIR = $(TARGET_DIR)/$(TARGET)/@LIBDIR@
 STATLIB = $(LIBDIR)/libmanifoldsR.a
-PKG_LIBS = -L$(LIBDIR) -lmanifoldsR -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
+PKG_LIBS = @LLD_FLAGS@-L$(LIBDIR) -lmanifoldsR -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
 
 all: $(SHLIB) rust_clean
 
@@ -18,7 +18,7 @@ VENDOR_DIR = vendor
 
 $(STATLIB):
 	mkdir -p $(TARGET_DIR)/libgcc_mock
-	touch $(TARGET_DIR)/libgcc_mock/libgcc_eh.a
+	printf "!<arch>\n" > $(TARGET_DIR)/libgcc_mock/libgcc_eh.a
 
   # If a vendor directory exists, it is used for offline compilation. Otherwise if
   # vendor.tar.xz exists, it is unzipped and used for offline compilation.
@@ -36,7 +36,7 @@ $(STATLIB):
 	# Build the project using Cargo with additional flags
 	export CARGO_HOME=@CARGO_HOME@ && \
 	export LIBRARY_PATH="$(LIBRARY_PATH);$(CURDIR)/$(TARGET_DIR)/libgcc_mock" && \
-	@DEV_EXPORTS@RUSTFLAGS="$(RUSTFLAGS) --print=native-static-libs" cargo build @CRAN_FLAGS@ --target=$(TARGET) --lib @PROFILE@ --manifest-path=rust/Cargo.toml --target-dir=$(TARGET_DIR)
+	@DEV_EXPORTS@RUSTFLAGS="$(RUSTFLAGS) --print=native-static-libs@LLD_RUSTFLAGS@" cargo build @CRAN_FLAGS@ --target=$(TARGET) --lib @PROFILE@ --manifest-path=rust/Cargo.toml --target-dir=$(TARGET_DIR)
 
 	# Generate wrappers. The profile, RUSTFLAGS and the dev overrides all have to
 	# match the build above, see Makevars.in.
@@ -45,7 +45,7 @@ $(STATLIB):
 	if [ -n "$$ROXYGEN_PKG" ]; then \
 		export CARGO_HOME=@CARGO_HOME@ && \
 		export PATH="$(PATH):$(HOME)/.cargo/bin" && \
-		@DEV_EXPORTS@RUSTFLAGS="$(RUSTFLAGS) --print=native-static-libs" cargo run @CRAN_FLAGS@ @PROFILE@ --bin document --target $(TARGET) --manifest-path=./rust/Cargo.toml --target-dir $(TARGET_DIR); \
+		@DEV_EXPORTS@RUSTFLAGS="$(RUSTFLAGS) --print=native-static-libs@LLD_RUSTFLAGS@" cargo run @CRAN_FLAGS@ @PROFILE@ --bin document --target $(TARGET) --manifest-path=./rust/Cargo.toml --target-dir $(TARGET_DIR); \
 	fi
 
 	# Always clean up CARGOTMP

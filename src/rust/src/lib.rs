@@ -58,6 +58,10 @@ extendr_module! {
     fn rs_densne_from_knn;
     fn rs_dreams;
     fn rs_dreams_from_knn;
+    fn rs_anchor_umap;
+    fn rs_anchor_umap_from_knn;
+    fn rs_anchor_tsne;
+    fn rs_anchor_tsne_from_knn;
     fn rs_phate;
     fn rs_phate_from_knn;
     fn rs_pacmap;
@@ -234,8 +238,7 @@ fn rs_forceatlas2(
 ) -> extendr_api::Result<RMatrix<f64>> {
     let embd = r_matrix_to_faer_fp32(&embd);
 
-    let res = fa2_manifold(embd.as_ref(), None, k, fa2_params, seed, verbose)
-        .to_extendr()?;
+    let res = fa2_manifold(embd.as_ref(), None, k, fa2_params, seed, verbose).to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -274,8 +277,7 @@ fn rs_forceatlas2_from_knn(
 
     let knn = nearest_neighbours_to_rust(knn_data);
 
-    let res =
-        fa2_manifold(embd.as_ref(), knn, k, fa2_params, seed, verbose).to_extendr()?;
+    let res = fa2_manifold(embd.as_ref(), knn, k, fa2_params, seed, verbose).to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -318,10 +320,8 @@ fn rs_forceatlas2_from_graph(
     let init = init.into_option();
     let init = init.as_ref().map(|m| m.data());
 
-    let res = fa2_graph_manifold::<f32>(
-        from, to, weight, n, init, fa2_params, seed, verbose,
-    )
-    .to_extendr()?;
+    let res = fa2_graph_manifold::<f32>(from, to, weight, n, init, fa2_params, seed, verbose)
+        .to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -335,17 +335,16 @@ fn rs_forceatlas2_from_graph(
 /// @description
 /// `r lifecycle::badge("experimental")`
 /// Leverages the tSNE implementation in manifolds-rs - a very fast Rust-based
-/// implementation. You have three optimiser options: `"bh"` which tends to be
-/// faster on smaller datasets, and `"fft"` or its three-kernel variant
-/// `"fft_3k"` for large data sets.
+/// implementation. `"bh"` and `"bh_qd"` tend to be faster on smaller datasets,
+/// the FFT variants `"fft"`, `"fft_3k"` and `"fft_spline"` on large ones.
 ///
 /// @param embd Numerical matrix. The data to use to generate the embeddings.
 /// Should be of dimensions samples x features.
 /// @param n_dim Integer. Number of tSNE dimensions to return. Needs to be two,
 /// others are not supported.
 /// @param perplexity Numeric. The tSNE perplexity parameter.
-/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-/// approximations to use.
+/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+/// "fft_spline")`. Which of the approximations to use.
 /// @param tsne_params Named list. List that contains all of the key parameters
 /// for the tSNE generation.
 /// @param seed Integer. Seed for reproducibility.
@@ -388,10 +387,10 @@ fn rs_tsne(
 /// @description
 /// `r lifecycle::badge("experimental")`
 /// Leverages the tSNE implementation in manifolds-rs - a very fast Rust-based
-/// implementation. You have three optimiser options: `"bh"` which tends to be
-/// faster on smaller datasets, and `"fft"` or its three-kernel variant
-/// `"fft_3k"` for large data sets. This version uses a pre-computed kNN graph,
-/// please see [new_nearest_neighbour()].
+/// implementation. `"bh"` and `"bh_qd"` tend to be faster on smaller datasets,
+/// the FFT variants `"fft"`, `"fft_3k"` and `"fft_spline"` on large ones.
+/// This version uses a pre-computed kNN graph, please see
+/// [new_nearest_neighbour()].
 ///
 /// @param embd Numerical matrix. The data to use to generate the embeddings.
 /// Should be of dimensions samples x features.
@@ -399,8 +398,8 @@ fn rs_tsne(
 /// @param n_dim Integer. Number of tSNE dimensions to return. Needs to be two,
 /// others are not supported.
 /// @param perplexity Numeric. The tSNE perplexity parameter.
-/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-/// approximations to use.
+/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+/// "fft_spline")`. Which of the approximations to use.
 /// @param tsne_params Named list. List that contains all of the key parameters
 /// for the tSNE generation.
 /// @param seed Integer. Seed for reproducibility.
@@ -581,8 +580,8 @@ fn rs_densmap_from_knn(
 /// @param n_dim Integer. Number of den-SNE dimensions to return. Needs to be
 /// two, others are not supported.
 /// @param perplexity Numeric. The tSNE perplexity parameter.
-/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-/// approximations to use.
+/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+/// "fft_spline")`. Which of the approximations to use.
 /// @param densne_params Named list. List that contains all of the key
 /// parameters for the den-SNE generation, i.e. the tSNE ones plus `lambda`,
 /// `frac` and `var_shift`.
@@ -638,8 +637,8 @@ fn rs_densne(
 /// @param n_dim Integer. Number of den-SNE dimensions to return. Needs to be
 /// two, others are not supported.
 /// @param perplexity Numeric. The tSNE perplexity parameter.
-/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-/// approximations to use.
+/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+/// "fft_spline")`. Which of the approximations to use.
 /// @param densne_params Named list. List that contains all of the key
 /// parameters for the den-SNE generation, i.e. the tSNE ones plus `lambda`,
 /// `frac` and `var_shift`.
@@ -705,8 +704,8 @@ fn rs_densne_from_knn(
 /// @param n_dim Integer. Number of DREAMS dimensions to return. Needs to be
 /// two, others are not supported.
 /// @param perplexity Numeric. The tSNE perplexity parameter.
-/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which
-/// of the approximations to use.
+/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+/// "fft_spline")`. Which of the approximations to use.
 /// @param dreams_params Named list. List that contains all of the key
 /// parameters for the DREAMS generation, i.e. the tSNE ones plus `lambda`.
 /// @param seed Integer. Seed for reproducibility.
@@ -769,8 +768,8 @@ fn rs_dreams(
 /// @param n_dim Integer. Number of DREAMS dimensions to return. Needs to be
 /// two, others are not supported.
 /// @param perplexity Numeric. The tSNE perplexity parameter.
-/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which
-/// of the approximations to use.
+/// @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+/// "fft_spline")`. Which of the approximations to use.
 /// @param dreams_params Named list. List that contains all of the key
 /// parameters for the DREAMS generation, i.e. the tSNE ones plus `lambda`.
 /// @param seed Integer. Seed for reproducibility.
@@ -818,6 +817,244 @@ fn rs_dreams_from_knn(
     Ok(faer_to_r_matrix(res.as_ref()))
 }
 
+/////////////////
+// anchor UMAP //
+/////////////////
+
+/// Anchor UMAP implementation
+///
+/// @description
+/// `r lifecycle::badge("experimental")`
+/// Wraps the anchor UMAP implementation in manifolds-rs. Anchor UMAP is UMAP
+/// with an added term that keeps the order of large distances.
+///
+/// @param embd Numerical matrix. The data to use to generate the embeddings.
+/// Should be of dimensions samples x features.
+/// @param n_dim Integer. Number of anchor UMAP dimensions to return. Needs to
+/// be two, others are not supported.
+/// @param min_dist Numeric. Minimum distance to use.
+/// @param spread Numeric. Spread parameter to use.
+/// @param k Integer. Number of nearest neighbours to consider
+/// @param anchor_params Named list. List that contains all of the key
+/// parameters for the anchor UMAP generation, i.e. the UMAP ones plus the ones
+/// of [params_anchor_umap()].
+/// @param seed Integer. Seed for reproducibility.
+/// @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+/// for detailed verbosity.
+///
+/// @return The anchor UMAP embeddings.
+///
+/// @references Gildenblat & Pahnke, AnchorMap, 2026
+///
+/// @export
+#[extendr]
+#[allow(clippy::too_many_arguments)]
+fn rs_anchor_umap(
+    embd: RMatrix<f64>,
+    n_dim: usize,
+    min_dist: f64,
+    spread: f64,
+    k: usize,
+    anchor_params: List,
+    seed: usize,
+    verbose: usize,
+) -> extendr_api::Result<RMatrix<f64>> {
+    let embd = r_matrix_to_faer_fp32(&embd);
+
+    let res = anchor_umap_manifold(
+        embd.as_ref(),
+        None,
+        n_dim,
+        k,
+        min_dist,
+        spread,
+        anchor_params,
+        seed,
+        verbose,
+    )
+    .to_extendr()?;
+
+    Ok(faer_to_r_matrix(res.as_ref()))
+}
+
+/// Anchor UMAP implementation
+///
+/// @description
+/// `r lifecycle::badge("experimental")`
+/// Wraps the anchor UMAP implementation in manifolds-rs. Anchor UMAP is UMAP
+/// with an added term that keeps the order of large distances. This version
+/// uses a pre-computed kNN graph, please see [new_nearest_neighbour()].
+///
+/// @param embd Numerical matrix. The data to use to generate the embeddings.
+/// Should be of dimensions samples x features.
+/// @param knn_data `NearestNeighbours` class from R.
+/// @param n_dim Integer. Number of anchor UMAP dimensions to return. Needs to
+/// be two, others are not supported.
+/// @param min_dist Numeric. Minimum distance to use.
+/// @param spread Numeric. Spread parameter to use.
+/// @param k Integer. Number of nearest neighbours to consider
+/// @param anchor_params Named list. List that contains all of the key
+/// parameters for the anchor UMAP generation, i.e. the UMAP ones plus the ones
+/// of [params_anchor_umap()].
+/// @param seed Integer. Seed for reproducibility.
+/// @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+/// for detailed verbosity.
+///
+/// @return The anchor UMAP embeddings.
+///
+/// @references Gildenblat & Pahnke, AnchorMap, 2026
+///
+/// @export
+#[extendr]
+#[allow(clippy::too_many_arguments)]
+fn rs_anchor_umap_from_knn(
+    embd: RMatrix<f64>,
+    knn_data: List,
+    n_dim: usize,
+    min_dist: f64,
+    spread: f64,
+    k: usize,
+    anchor_params: List,
+    seed: usize,
+    verbose: usize,
+) -> extendr_api::Result<RMatrix<f64>> {
+    let embd = r_matrix_to_faer_fp32(&embd);
+
+    let knn = nearest_neighbours_to_rust(knn_data);
+
+    let res = anchor_umap_manifold(
+        embd.as_ref(),
+        knn,
+        n_dim,
+        k,
+        min_dist,
+        spread,
+        anchor_params,
+        seed,
+        verbose,
+    )
+    .to_extendr()?;
+
+    Ok(faer_to_r_matrix(res.as_ref()))
+}
+
+//////////////////
+// anchor t-SNE //
+//////////////////
+
+/// Anchor t-SNE implementation
+///
+/// @description
+/// `r lifecycle::badge("experimental")`
+/// Wraps the anchor t-SNE implementation in manifolds-rs. Anchor t-SNE is t-SNE
+/// with an added term that keeps the order of large distances.
+///
+/// @param embd Numerical matrix. The data to use to generate the embeddings.
+/// Should be of dimensions samples x features.
+/// @param n_dim Integer. Number of anchor t-SNE dimensions to return. Needs to
+/// be two, others are not supported.
+/// @param perplexity Numeric. The tSNE perplexity parameter.
+/// @param approx_type String. One of `c("fft_spline", "fft", "fft_3k")`. Which
+/// of the approximations to use. Barnes-Hut is not supported.
+/// @param anchor_params Named list. List that contains all of the key
+/// parameters for the anchor t-SNE generation, i.e. the tSNE ones plus the ones
+/// of [params_anchor_tsne()].
+/// @param seed Integer. Seed for reproducibility.
+/// @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+/// for detailed verbosity.
+///
+/// @return The anchor t-SNE embeddings.
+///
+/// @references Gildenblat & Pahnke, AnchorMap, 2026
+///
+/// @export
+#[extendr]
+#[allow(clippy::too_many_arguments)]
+fn rs_anchor_tsne(
+    embd: RMatrix<f64>,
+    n_dim: usize,
+    perplexity: f64,
+    approx_type: String,
+    anchor_params: List,
+    seed: usize,
+    verbose: usize,
+) -> extendr_api::Result<RMatrix<f64>> {
+    let embd = r_matrix_to_faer_fp32(&embd);
+
+    let res = anchor_tsne_manifold(
+        embd.as_ref(),
+        None,
+        n_dim,
+        &approx_type,
+        perplexity as f32,
+        anchor_params,
+        seed,
+        verbose,
+    )
+    .to_extendr()?;
+
+    Ok(faer_to_r_matrix(res.as_ref()))
+}
+
+/// Anchor t-SNE implementation
+///
+/// @description
+/// `r lifecycle::badge("experimental")`
+/// Wraps the anchor t-SNE implementation in manifolds-rs. Anchor t-SNE is t-SNE
+/// with an added term that keeps the order of large distances. This version
+/// uses a pre-computed kNN graph, please see [new_nearest_neighbour()].
+///
+/// @param embd Numerical matrix. The data to use to generate the embeddings.
+/// Should be of dimensions samples x features.
+/// @param knn_data `NearestNeighbours` class from R.
+/// @param n_dim Integer. Number of anchor t-SNE dimensions to return. Needs to
+/// be two, others are not supported.
+/// @param perplexity Numeric. The tSNE perplexity parameter.
+/// @param approx_type String. One of `c("fft_spline", "fft", "fft_3k")`. Which
+/// of the approximations to use. Barnes-Hut is not supported.
+/// @param anchor_params Named list. List that contains all of the key
+/// parameters for the anchor t-SNE generation, i.e. the tSNE ones plus the ones
+/// of [params_anchor_tsne()].
+/// @param seed Integer. Seed for reproducibility.
+/// @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+/// for detailed verbosity.
+///
+/// @return The anchor t-SNE embeddings.
+///
+/// @references Gildenblat & Pahnke, AnchorMap, 2026
+///
+/// @export
+#[extendr]
+#[allow(clippy::too_many_arguments)]
+fn rs_anchor_tsne_from_knn(
+    embd: RMatrix<f64>,
+    knn_data: List,
+    n_dim: usize,
+    perplexity: f64,
+    approx_type: String,
+    anchor_params: List,
+    seed: usize,
+    verbose: usize,
+) -> extendr_api::Result<RMatrix<f64>> {
+    let embd = r_matrix_to_faer_fp32(&embd);
+
+    let knn = nearest_neighbours_to_rust(knn_data);
+
+    let res = anchor_tsne_manifold(
+        embd.as_ref(),
+        knn,
+        n_dim,
+        &approx_type,
+        perplexity as f32,
+        anchor_params,
+        seed,
+        verbose,
+    )
+    .to_extendr()?;
+
+    Ok(faer_to_r_matrix(res.as_ref()))
+}
+
 ///////////
 // PHATE //
 ///////////
@@ -854,8 +1091,8 @@ fn rs_phate(
     verbose: usize,
 ) -> extendr_api::Result<RMatrix<f64>> {
     let embd = r_matrix_to_faer_fp32(&embd);
-    let res = phate_simple(embd.as_ref(), None, n_dim, k, phate_params, seed, verbose)
-        .to_extendr()?;
+    let res =
+        phate_simple(embd.as_ref(), None, n_dim, k, phate_params, seed, verbose).to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -898,8 +1135,8 @@ fn rs_phate_from_knn(
 ) -> extendr_api::Result<RMatrix<f64>> {
     let embd = r_matrix_to_faer_fp32(&embd);
     let knn = nearest_neighbours_to_rust(knn_data);
-    let res = phate_simple(embd.as_ref(), knn, n_dim, k, phate_params, seed, verbose)
-        .to_extendr()?;
+    let res =
+        phate_simple(embd.as_ref(), knn, n_dim, k, phate_params, seed, verbose).to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -937,8 +1174,8 @@ fn rs_pacmap(
     verbose: usize,
 ) -> Result<RMatrix<f64>, extendr_api::Error> {
     let embd = r_matrix_to_faer_fp32(&embd);
-    let res = pacmap_manifold(embd.as_ref(), None, n_dim, pacmap_params, seed, verbose)
-        .to_extendr()?;
+    let res =
+        pacmap_manifold(embd.as_ref(), None, n_dim, pacmap_params, seed, verbose).to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -977,8 +1214,8 @@ fn rs_pacmap_from_knn(
 ) -> Result<RMatrix<f64>, extendr_api::Error> {
     let embd = r_matrix_to_faer_fp32(&embd);
     let knn = nearest_neighbours_to_rust(knn_data);
-    let res = pacmap_manifold(embd.as_ref(), knn, n_dim, pacmap_params, seed, verbose)
-        .to_extendr()?;
+    let res =
+        pacmap_manifold(embd.as_ref(), knn, n_dim, pacmap_params, seed, verbose).to_extendr()?;
 
     Ok(faer_to_r_matrix(res.as_ref()))
 }
@@ -1208,9 +1445,8 @@ fn rs_diffusion_maps(
     verbose: usize,
 ) -> extendr_api::Result<RMatrix<f64>> {
     let embd = r_matrix_to_faer_fp32(&embd);
-    let res =
-        diffusion_maps_manifold(embd.as_ref(), None, n_dim, k, dm_params, seed, verbose)
-            .to_extendr()?;
+    let res = diffusion_maps_manifold(embd.as_ref(), None, n_dim, k, dm_params, seed, verbose)
+        .to_extendr()?;
     Ok(faer_to_r_matrix(res.as_ref()))
 }
 
@@ -1249,9 +1485,8 @@ fn rs_diffusion_maps_from_knn(
 ) -> extendr_api::Result<RMatrix<f64>> {
     let embd = r_matrix_to_faer_fp32(&embd);
     let knn = nearest_neighbours_to_rust(knn_data);
-    let res =
-        diffusion_maps_manifold(embd.as_ref(), knn, n_dim, k, dm_params, seed, verbose)
-            .to_extendr()?;
+    let res = diffusion_maps_manifold(embd.as_ref(), knn, n_dim, k, dm_params, seed, verbose)
+        .to_extendr()?;
     Ok(faer_to_r_matrix(res.as_ref()))
 }
 

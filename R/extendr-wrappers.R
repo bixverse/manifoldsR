@@ -128,17 +128,16 @@ rs_forceatlas2_from_graph <- function(from, to, weight, n, init, fa2_params, see
 #' @description
 #' `r lifecycle::badge("experimental")`
 #' Leverages the tSNE implementation in manifolds-rs - a very fast Rust-based
-#' implementation. You have three optimiser options: `"bh"` which tends to be
-#' faster on smaller datasets, and `"fft"` or its three-kernel variant
-#' `"fft_3k"` for large data sets.
+#' implementation. `"bh"` and `"bh_qd"` tend to be faster on smaller datasets,
+#' the FFT variants `"fft"`, `"fft_3k"` and `"fft_spline"` on large ones.
 #'
 #' @param embd Numerical matrix. The data to use to generate the embeddings.
 #' Should be of dimensions samples x features.
 #' @param n_dim Integer. Number of tSNE dimensions to return. Needs to be two,
 #' others are not supported.
 #' @param perplexity Numeric. The tSNE perplexity parameter.
-#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-#' approximations to use.
+#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+#' "fft_spline")`. Which of the approximations to use.
 #' @param tsne_params Named list. List that contains all of the key parameters
 #' for the tSNE generation.
 #' @param seed Integer. Seed for reproducibility.
@@ -155,10 +154,10 @@ rs_tsne <- function(embd, n_dim, perplexity, approx_type, tsne_params, seed, ver
 #' @description
 #' `r lifecycle::badge("experimental")`
 #' Leverages the tSNE implementation in manifolds-rs - a very fast Rust-based
-#' implementation. You have three optimiser options: `"bh"` which tends to be
-#' faster on smaller datasets, and `"fft"` or its three-kernel variant
-#' `"fft_3k"` for large data sets. This version uses a pre-computed kNN graph,
-#' please see [new_nearest_neighbour()].
+#' implementation. `"bh"` and `"bh_qd"` tend to be faster on smaller datasets,
+#' the FFT variants `"fft"`, `"fft_3k"` and `"fft_spline"` on large ones.
+#' This version uses a pre-computed kNN graph, please see
+#' [new_nearest_neighbour()].
 #'
 #' @param embd Numerical matrix. The data to use to generate the embeddings.
 #' Should be of dimensions samples x features.
@@ -166,8 +165,8 @@ rs_tsne <- function(embd, n_dim, perplexity, approx_type, tsne_params, seed, ver
 #' @param n_dim Integer. Number of tSNE dimensions to return. Needs to be two,
 #' others are not supported.
 #' @param perplexity Numeric. The tSNE perplexity parameter.
-#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-#' approximations to use.
+#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+#' "fft_spline")`. Which of the approximations to use.
 #' @param tsne_params Named list. List that contains all of the key parameters
 #' for the tSNE generation.
 #' @param seed Integer. Seed for reproducibility.
@@ -252,8 +251,8 @@ rs_densmap_from_knn <- function(embd, knn_data, n_dim, min_dist, spread, k, dens
 #' @param n_dim Integer. Number of den-SNE dimensions to return. Needs to be
 #' two, others are not supported.
 #' @param perplexity Numeric. The tSNE perplexity parameter.
-#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-#' approximations to use.
+#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+#' "fft_spline")`. Which of the approximations to use.
 #' @param densne_params Named list. List that contains all of the key
 #' parameters for the den-SNE generation, i.e. the tSNE ones plus `lambda`,
 #' `frac` and `var_shift`.
@@ -283,8 +282,8 @@ rs_densne <- function(embd, n_dim, perplexity, approx_type, densne_params, seed,
 #' @param n_dim Integer. Number of den-SNE dimensions to return. Needs to be
 #' two, others are not supported.
 #' @param perplexity Numeric. The tSNE perplexity parameter.
-#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-#' approximations to use.
+#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+#' "fft_spline")`. Which of the approximations to use.
 #' @param densne_params Named list. List that contains all of the key
 #' parameters for the den-SNE generation, i.e. the tSNE ones plus `lambda`,
 #' `frac` and `var_shift`.
@@ -317,8 +316,8 @@ rs_densne_from_knn <- function(embd, knn_data, n_dim, perplexity, approx_type, d
 #' @param n_dim Integer. Number of DREAMS dimensions to return. Needs to be
 #' two, others are not supported.
 #' @param perplexity Numeric. The tSNE perplexity parameter.
-#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which
-#' of the approximations to use.
+#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+#' "fft_spline")`. Which of the approximations to use.
 #' @param dreams_params Named list. List that contains all of the key
 #' parameters for the DREAMS generation, i.e. the tSNE ones plus `lambda`.
 #' @param seed Integer. Seed for reproducibility.
@@ -351,8 +350,8 @@ rs_dreams <- function(embd, reference, n_dim, perplexity, approx_type, dreams_pa
 #' @param n_dim Integer. Number of DREAMS dimensions to return. Needs to be
 #' two, others are not supported.
 #' @param perplexity Numeric. The tSNE perplexity parameter.
-#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which
-#' of the approximations to use.
+#' @param approx_type String. One of `c("bh", "bh_qd", "fft", "fft_3k",
+#' "fft_spline")`. Which of the approximations to use.
 #' @param dreams_params Named list. List that contains all of the key
 #' parameters for the DREAMS generation, i.e. the tSNE ones plus `lambda`.
 #' @param seed Integer. Seed for reproducibility.
@@ -366,6 +365,122 @@ rs_dreams <- function(embd, reference, n_dim, perplexity, approx_type, dreams_pa
 #'
 #' @export
 rs_dreams_from_knn <- function(embd, knn_data, reference, n_dim, perplexity, approx_type, dreams_params, seed, verbose) .Call(wrap__rs_dreams_from_knn, embd, knn_data, reference, n_dim, perplexity, approx_type, dreams_params, seed, verbose)
+
+#' Anchor UMAP implementation
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Wraps the anchor UMAP implementation in manifolds-rs. Anchor UMAP is UMAP
+#' with an added term that keeps the order of large distances.
+#'
+#' @param embd Numerical matrix. The data to use to generate the embeddings.
+#' Should be of dimensions samples x features.
+#' @param n_dim Integer. Number of anchor UMAP dimensions to return. Needs to
+#' be two, others are not supported.
+#' @param min_dist Numeric. Minimum distance to use.
+#' @param spread Numeric. Spread parameter to use.
+#' @param k Integer. Number of nearest neighbours to consider
+#' @param anchor_params Named list. List that contains all of the key
+#' parameters for the anchor UMAP generation, i.e. the UMAP ones plus the ones
+#' of [params_anchor_umap()].
+#' @param seed Integer. Seed for reproducibility.
+#' @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+#' for detailed verbosity.
+#'
+#' @return The anchor UMAP embeddings.
+#'
+#' @references Gildenblat & Pahnke, AnchorMap, 2026
+#'
+#' @export
+rs_anchor_umap <- function(embd, n_dim, min_dist, spread, k, anchor_params, seed, verbose) .Call(wrap__rs_anchor_umap, embd, n_dim, min_dist, spread, k, anchor_params, seed, verbose)
+
+#' Anchor UMAP implementation
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Wraps the anchor UMAP implementation in manifolds-rs. Anchor UMAP is UMAP
+#' with an added term that keeps the order of large distances. This version
+#' uses a pre-computed kNN graph, please see [new_nearest_neighbour()].
+#'
+#' @param embd Numerical matrix. The data to use to generate the embeddings.
+#' Should be of dimensions samples x features.
+#' @param knn_data `NearestNeighbours` class from R.
+#' @param n_dim Integer. Number of anchor UMAP dimensions to return. Needs to
+#' be two, others are not supported.
+#' @param min_dist Numeric. Minimum distance to use.
+#' @param spread Numeric. Spread parameter to use.
+#' @param k Integer. Number of nearest neighbours to consider
+#' @param anchor_params Named list. List that contains all of the key
+#' parameters for the anchor UMAP generation, i.e. the UMAP ones plus the ones
+#' of [params_anchor_umap()].
+#' @param seed Integer. Seed for reproducibility.
+#' @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+#' for detailed verbosity.
+#'
+#' @return The anchor UMAP embeddings.
+#'
+#' @references Gildenblat & Pahnke, AnchorMap, 2026
+#'
+#' @export
+rs_anchor_umap_from_knn <- function(embd, knn_data, n_dim, min_dist, spread, k, anchor_params, seed, verbose) .Call(wrap__rs_anchor_umap_from_knn, embd, knn_data, n_dim, min_dist, spread, k, anchor_params, seed, verbose)
+
+#' Anchor t-SNE implementation
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Wraps the anchor t-SNE implementation in manifolds-rs. Anchor t-SNE is t-SNE
+#' with an added term that keeps the order of large distances.
+#'
+#' @param embd Numerical matrix. The data to use to generate the embeddings.
+#' Should be of dimensions samples x features.
+#' @param n_dim Integer. Number of anchor t-SNE dimensions to return. Needs to
+#' be two, others are not supported.
+#' @param perplexity Numeric. The tSNE perplexity parameter.
+#' @param approx_type String. One of `c("fft_spline", "fft", "fft_3k")`. Which
+#' of the approximations to use. Barnes-Hut is not supported.
+#' @param anchor_params Named list. List that contains all of the key
+#' parameters for the anchor t-SNE generation, i.e. the tSNE ones plus the ones
+#' of [params_anchor_tsne()].
+#' @param seed Integer. Seed for reproducibility.
+#' @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+#' for detailed verbosity.
+#'
+#' @return The anchor t-SNE embeddings.
+#'
+#' @references Gildenblat & Pahnke, AnchorMap, 2026
+#'
+#' @export
+rs_anchor_tsne <- function(embd, n_dim, perplexity, approx_type, anchor_params, seed, verbose) .Call(wrap__rs_anchor_tsne, embd, n_dim, perplexity, approx_type, anchor_params, seed, verbose)
+
+#' Anchor t-SNE implementation
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#' Wraps the anchor t-SNE implementation in manifolds-rs. Anchor t-SNE is t-SNE
+#' with an added term that keeps the order of large distances. This version
+#' uses a pre-computed kNN graph, please see [new_nearest_neighbour()].
+#'
+#' @param embd Numerical matrix. The data to use to generate the embeddings.
+#' Should be of dimensions samples x features.
+#' @param knn_data `NearestNeighbours` class from R.
+#' @param n_dim Integer. Number of anchor t-SNE dimensions to return. Needs to
+#' be two, others are not supported.
+#' @param perplexity Numeric. The tSNE perplexity parameter.
+#' @param approx_type String. One of `c("fft_spline", "fft", "fft_3k")`. Which
+#' of the approximations to use. Barnes-Hut is not supported.
+#' @param anchor_params Named list. List that contains all of the key
+#' parameters for the anchor t-SNE generation, i.e. the tSNE ones plus the ones
+#' of [params_anchor_tsne()].
+#' @param seed Integer. Seed for reproducibility.
+#' @param verbose Integer. If `0L` -> silent or `1L` for normal verbosity; `2L`
+#' for detailed verbosity.
+#'
+#' @return The anchor t-SNE embeddings.
+#'
+#' @references Gildenblat & Pahnke, AnchorMap, 2026
+#'
+#' @export
+rs_anchor_tsne_from_knn <- function(embd, knn_data, n_dim, perplexity, approx_type, anchor_params, seed, verbose) .Call(wrap__rs_anchor_tsne_from_knn, embd, knn_data, n_dim, perplexity, approx_type, anchor_params, seed, verbose)
 
 #' Run PHATE dimensionality reduction
 #'

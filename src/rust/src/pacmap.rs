@@ -119,7 +119,7 @@ where
 
     let lr = params
         .get("lr")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let n_epochs = params
@@ -129,17 +129,17 @@ where
 
     let beta1 = params
         .get("beta1")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let beta2 = params
         .get("beta2")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let eps = params
         .get("eps")
-        .and_then(|v| v.as_real())
+        .and_then(robj_to_f64)
         .map(|v| T::from_f64(v).unwrap());
 
     let phase1_end = params

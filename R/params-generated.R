@@ -3,6 +3,124 @@
 
 # parameter wrappers -----------------------------------------------------------
 
+#' Wrapper function to generate anchor t-SNE parameters
+#'
+#' @description The global knobs on top of the usual t-SNE parameters. Anchor
+#' t-SNE adds `weight * (1 - Corr(A, B))` to the t-SNE loss, over all pairs of a
+#' point and a small set of random landmarks. `A` is the square root of the
+#' distance in the embedding, `B` the rank of the distance in the data.
+#'
+#' @param weight Numeric. Weight of the global term. `0` disables it. Larger
+#' values buy global structure with local structure. Defaults to `0.01`.
+#' @param end Numeric. Fraction of the total epochs after which the term is off.
+#' Defaults to `1.0`.
+#' @param fade Numeric. Fraction of the total epochs, up to `end`, over which
+#' the weight falls to zero. Defaults to `0.2`.
+#' @param n_landmarks Integer. Number of landmarks. Fewer are cheaper, but the
+#' noise of the draw costs local structure. Defaults to `64L`.
+#' @param refresh Integer. Number of epochs a set of landmarks is kept. Defaults
+#' to `4L`.
+#'
+#' @returns A named list with the following elements:
+#' \itemize{
+#'  \item weight - Numeric. Weight of the global term. `0` disables it. Larger
+#'  values buy global structure with local structure. Defaults to `0.01`.
+#'  \item end - Numeric. Fraction of the total epochs after which the term is
+#'  off. Defaults to `1.0`.
+#'  \item fade - Numeric. Fraction of the total epochs, up to `end`, over which
+#'  the weight falls to zero. Defaults to `0.2`.
+#'  \item n_landmarks - Integer. Number of landmarks. Fewer are cheaper, but the
+#'  noise of the draw costs local structure. Defaults to `64L`.
+#'  \item refresh - Integer. Number of epochs a set of landmarks is kept.
+#'  Defaults to `4L`.
+#' }
+#'
+#' @references Gildenblat & Pahnke, AnchorMap, 2026
+#'
+#' @export
+params_anchor_tsne <- function(
+  weight = 0.01,
+  end = 1.0,
+  fade = 0.2,
+  n_landmarks = 64L,
+  refresh = 4L
+) {
+  # Checks
+  checkmate::qassert(weight, "N1[0,)")
+  checkmate::qassert(end, "N1[0,1]")
+  checkmate::qassert(fade, "N1[0,1]")
+  checkmate::qassert(n_landmarks, "I1[1,)")
+  checkmate::qassert(refresh, "I1[1,)")
+
+  # Return
+  list(
+    weight = weight,
+    end = end,
+    fade = fade,
+    n_landmarks = n_landmarks,
+    refresh = refresh
+  )
+}
+
+#' Wrapper function to generate anchor UMAP parameters
+#'
+#' @description The global knobs on top of the usual UMAP parameters. Anchor
+#' UMAP adds `weight * (1 - Corr(A, B))` to the UMAP loss, over all pairs of a
+#' point and a small set of random landmarks. `A` is the square root of the
+#' distance in the embedding, `B` the rank of the distance in the data.
+#'
+#' @param weight Numeric. Weight of the global term. `0` disables it. Not on the
+#' scale of the one in [params_anchor_tsne()]. Defaults to `0.2`.
+#' @param end Numeric. Fraction of the total epochs after which the term is off.
+#' The clusters only separate again if it stops early. Defaults to `0.3`.
+#' @param fade Numeric. Fraction of the total epochs, up to `end`, over which
+#' the weight falls to zero. Defaults to `0.1`.
+#' @param n_landmarks Integer. Number of landmarks. Fewer are cheaper, but the
+#' noise of the draw costs local structure. Defaults to `64L`.
+#' @param refresh Integer. Number of epochs a set of landmarks is kept. Defaults
+#' to `4L`.
+#'
+#' @returns A named list with the following elements:
+#' \itemize{
+#'  \item weight - Numeric. Weight of the global term. `0` disables it. Not on
+#'  the scale of the one in [params_anchor_tsne()]. Defaults to `0.2`.
+#'  \item end - Numeric. Fraction of the total epochs after which the term is
+#'  off. The clusters only separate again if it stops early. Defaults to `0.3`.
+#'  \item fade - Numeric. Fraction of the total epochs, up to `end`, over which
+#'  the weight falls to zero. Defaults to `0.1`.
+#'  \item n_landmarks - Integer. Number of landmarks. Fewer are cheaper, but the
+#'  noise of the draw costs local structure. Defaults to `64L`.
+#'  \item refresh - Integer. Number of epochs a set of landmarks is kept.
+#'  Defaults to `4L`.
+#' }
+#'
+#' @references Gildenblat & Pahnke, AnchorMap, 2026
+#'
+#' @export
+params_anchor_umap <- function(
+  weight = 0.2,
+  end = 0.3,
+  fade = 0.1,
+  n_landmarks = 64L,
+  refresh = 4L
+) {
+  # Checks
+  checkmate::qassert(weight, "N1[0,)")
+  checkmate::qassert(end, "N1[0,1]")
+  checkmate::qassert(fade, "N1[0,1]")
+  checkmate::qassert(n_landmarks, "I1[1,)")
+  checkmate::qassert(refresh, "I1[1,)")
+
+  # Return
+  list(
+    weight = weight,
+    end = end,
+    fade = fade,
+    n_landmarks = n_landmarks,
+    refresh = refresh
+  )
+}
+
 #' Parameters for clustered data generation
 #'
 #' @description For use with [manifold_synthetic_data()].

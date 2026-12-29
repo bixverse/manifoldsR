@@ -26,8 +26,7 @@ others are not supported.}
 
 \item{perplexity}{Numeric. The tSNE perplexity parameter.}
 
-\item{approx_type}{String. One of \code{c("bh", "bh_qd", "fft", "fft_3k")}. Which of the
-approximations to use.}
+\item{approx_type}{String. One of \code{c("bh", "bh_qd", "fft", "fft_3k", "fft_spline")}. Which of the approximations to use.}
 
 \item{tsne_params}{Named list. List that contains all of the key parameters
 for the tSNE generation.}
@@ -43,8 +42,8 @@ The tSNE embeddings.
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 Leverages the tSNE implementation in manifolds-rs - a very fast Rust-based
-implementation. You have three optimiser options: \code{"bh"} which tends to be
-faster on smaller datasets, and \code{"fft"} or its three-kernel variant
-\code{"fft_3k"} for large data sets. This version uses a pre-computed kNN graph,
-please see \code{\link[=new_nearest_neighbour]{new_nearest_neighbour()}}.
+implementation. \code{"bh"} and \code{"bh_qd"} tend to be faster on smaller datasets,
+the FFT variants \code{"fft"}, \code{"fft_3k"} and \code{"fft_spline"} on large ones.
+This version uses a pre-computed kNN graph, please see
+\code{\link[=new_nearest_neighbour]{new_nearest_neighbour()}}.
 }
