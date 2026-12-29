@@ -188,6 +188,50 @@ where
     Ok(DensParams::new(lambda, frac, var_shift))
 }
 
+///////////////////////
+// Anchor parameters //
+///////////////////////
+
+/// Helper function to read the distance-correlation knobs of the anchor methods
+///
+/// Shared by anchor UMAP and anchor t-SNE, whose defaults differ.
+///
+/// ### Params
+///
+/// * `r_list` - The list that has the distance-correlation parameters.
+/// * `defaults` - The defaults of the method, used for keys not in the list.
+///
+/// ### Returns
+///
+/// The `LmcParams`.
+pub fn get_params_lmc<T>(r_list: List, defaults: LmcParams<T>) -> Result<LmcParams<T>>
+where
+    T: ManifoldsFloat,
+{
+    let lmc_params: HashMap<&str, Robj> = r_list.try_into()?;
+
+    let float = |key: &str, default: T| {
+        lmc_params
+            .get(key)
+            .and_then(robj_to_f64)
+            .map_or(default, |v| T::from_f64(v).unwrap())
+    };
+    let int = |key: &str, default: usize| {
+        lmc_params
+            .get(key)
+            .and_then(|v| v.as_integer())
+            .map_or(default, |v| v as usize)
+    };
+
+    Ok(LmcParams {
+        weight: float("weight", defaults.weight),
+        end: float("end", defaults.end),
+        fade: float("fade", defaults.fade),
+        n_landmarks: int("n_landmarks", defaults.n_landmarks),
+        refresh: int("refresh", defaults.refresh),
+    })
+}
+
 /// Parse the nearest neighbours to a Rust function
 ///
 /// ### Params

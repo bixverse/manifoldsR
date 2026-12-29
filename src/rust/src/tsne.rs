@@ -14,7 +14,7 @@ use manifolds_rs::*;
 use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
-use crate::utils::{get_params_dens, get_params_nn_manifolds};
+use crate::utils::{get_params_dens, get_params_lmc, get_params_nn_manifolds};
 
 ////////////
 // Params //
@@ -210,8 +210,8 @@ where
 /// * `n_dim` - Number of dimensions to reduce to (typically 2)
 /// * `approx_type` - String. One of `"bh"` for the Barnes Hut approximation,
 ///   `"bh_qd"` for the quick-and-dirty Barnes Hut (depth-capped tree),
-///   `"fft"` for the Fast Fourier Transformation-accelerated one or `"fft_3k"`
-///   for the three-kernel FFT variant.
+///   `"fft"` for the Fast Fourier Transformation-accelerated one, `"fft_3k"`
+///   for the three-kernel FFT variant or `"fft_spline"` for the spline one.
 /// * `perplexity` - Perplexity parameter (typical: 5-50)
 /// * `tsne_params` - Named R list with all t-SNE parameters
 /// * `seed` - Random seed for reproducibility
@@ -274,8 +274,8 @@ where
 /// * `n_dim` - Number of dimensions to reduce to (needs to be two)
 /// * `approx_type` - String. One of `"bh"` for the Barnes Hut approximation,
 ///   `"bh_qd"` for the quick-and-dirty Barnes Hut (depth-capped tree),
-///   `"fft"` for the Fast Fourier Transformation-accelerated one or `"fft_3k"`
-///   for the three-kernel FFT variant.
+///   `"fft"` for the Fast Fourier Transformation-accelerated one, `"fft_3k"`
+///   for the three-kernel FFT variant or `"fft_spline"` for the spline one.
 /// * `perplexity` - Perplexity parameter (typical: 5-50)
 /// * `densne_params` - Named R list with all t-SNE and density parameters
 /// * `seed` - Random seed for reproducibility
@@ -315,6 +315,75 @@ where
         data,
         pre_computed_knn,
         &densne_params,
+        approx_type,
+        seed,
+        verbose,
+    )
+    .to_extendr()?;
+
+    let ncol = res.len();
+    let nrow = res[0].len();
+
+    Ok(Mat::from_fn(nrow, ncol, |i, j| res[j][i]))
+}
+
+//////////////////
+// anchor t-SNE //
+//////////////////
+
+/// Wrapper function into the anchor t-SNE implementation in `manifolds-rs`
+///
+/// Anchor t-SNE is t-SNE plus a landmark distance-correlation term, so the
+/// t-SNE configuration is assembled exactly as for `tsne_manifold` and the
+/// knobs of the term are read from the same flat list. Without an `lr` in the
+/// list, `manifolds-rs` uses a higher one than for plain t-SNE.
+///
+/// ### Params
+///
+/// * `data` - Input data matrix for anchor t-SNE
+/// * `pre_computed_knn` - Optional pre-computed kNN to be used.
+/// * `n_dim` - Number of dimensions to reduce to (needs to be two)
+/// * `approx_type` - String. One of `"fft_spline"`, `"fft"` or `"fft_3k"`.
+/// * `perplexity` - Perplexity parameter (typical: 5-50)
+/// * `anchor_params` - Named R list with all t-SNE and distance-correlation
+///   parameters
+/// * `seed` - Random seed for reproducibility
+/// * `verbose` - If `0` -> silent or `1` for normal verbosity, `2` for detailed
+///   verbosity.
+///
+/// ### Returns
+///
+/// Anchor t-SNE embeddings as matrix
+///
+/// ### References
+///
+/// Gildenblat & Pahnke, AnchorMap, 2026
+#[allow(clippy::too_many_arguments)]
+pub fn anchor_tsne_manifold<T>(
+    data: MatRef<T>,
+    pre_computed_knn: PreComputedKnn<T>,
+    n_dim: usize,
+    approx_type: &str,
+    perplexity: T,
+    anchor_params: List,
+    seed: usize,
+    verbose: usize,
+) -> Result<Mat<T>, extendr_api::Error>
+where
+    T: ManifoldsFloat + FftFloat,
+    HnswIndex<T>: HnswState<T>,
+    StandardNormal: Distribution<T>,
+    NNDescent<T>: ApplySortedUpdates<T> + NNDescentQuery<T>,
+{
+    let lmc_params = get_params_lmc(anchor_params.clone(), LmcParams::anchor_tsne_default())?;
+    let tsne_params = build_tsne_params(anchor_params, n_dim, perplexity)?;
+
+    let anchor_params = AnchorTsneParams::new(tsne_params, lmc_params);
+
+    let res = anchor_tsne(
+        data,
+        pre_computed_knn,
+        &anchor_params,
         approx_type,
         seed,
         verbose,

@@ -3,6 +3,57 @@
 
 # parameter checkers -----------------------------------------------------------
 
+#' Check anchor params
+#'
+#' @description Checkmate extension for the output of [params_anchor_tsne()] and
+#' [params_anchor_umap()].
+#'
+#' @param x The object to check.
+#'
+#' @returns `TRUE` if the check was successful, otherwise a
+#' checkmate-style error string.
+#'
+#' @keywords internal
+checkAnchorParams <- function(x) {
+  res <- check_list_shape(
+    x,
+    c("weight", "end", "fade", "n_landmarks", "refresh")
+  )
+  if (!isTRUE(res)) {
+    return(res)
+  }
+
+  res <- apply_qtest_rules(
+    x,
+    list(
+      weight = "N1[0,)",
+      end = "N1[0,1]",
+      fade = "N1[0,1]",
+      n_landmarks = "I1[1,)",
+      refresh = "I1[1,)"
+    ),
+    label = "anchor params"
+  )
+  if (!isTRUE(res)) {
+    return(res)
+  }
+
+  return(TRUE)
+}
+
+#' Assert anchor params
+#'
+#' @inheritParams checkAnchorParams
+#' @param .var.name Name of the checked object to print in assertions.
+#' @param add Collection to store assertion messages. See
+#' [checkmate::makeAssertCollection()].
+#'
+#' @returns Invisibly returns the checked object if the assertion is
+#' successful.
+#'
+#' @keywords internal
+assertAnchorParams <- checkmate::makeAssertionFunction(checkAnchorParams)
+
 #' Check cluster params
 #'
 #' @description Checkmate extension for the output of [params_clusters()].

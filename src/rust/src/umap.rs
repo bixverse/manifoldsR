@@ -13,7 +13,7 @@ use manifolds_rs::*;
 use rand_distr::{Distribution, StandardNormal};
 use std::collections::HashMap;
 
-use crate::utils::{get_params_dens, get_params_nn_manifolds};
+use crate::utils::{get_params_dens, get_params_lmc, get_params_nn_manifolds};
 
 ////////////
 // Params //
@@ -212,9 +212,9 @@ where
 
 /// Helper function to assemble the `UmapParams` from an R list
 ///
-/// Shared by [`umap_manifold`] and [`densmap_manifold`], which build the exact
-/// same UMAP configuration and only differ in whether the density term is
-/// switched on afterwards.
+/// Shared by [`umap_manifold`], [`densmap_manifold`] and
+/// [`anchor_umap_manifold`], which build the exact same UMAP configuration and
+/// only differ in the term that is added afterwards.
 ///
 /// ### Params
 ///
@@ -361,6 +361,68 @@ where
     let densmap_params = DensmapParams::new(umap_params, dens_params);
 
     let res = densmap(data, pre_computed_knn, &densmap_params, seed, verbose).to_extendr()?;
+
+    let ncol = res.len();
+    let nrow = res[0].len();
+
+    Ok(Mat::from_fn(nrow, ncol, |i, j| res[j][i]))
+}
+
+/////////////////
+// anchor UMAP //
+/////////////////
+
+/// Wrapper function into the anchor UMAP implementation in `manifolds-rs`
+///
+/// Anchor UMAP is UMAP plus a landmark distance-correlation term, so the UMAP
+/// configuration is assembled exactly as for [`umap_manifold`] and the knobs of
+/// the term are read from the same flat list.
+///
+/// ### Params
+///
+/// * `data` - The data to use for the generation of the anchor UMAP.
+/// * `pre_computed_knn` - Optional pre-computed kNN to be used.
+/// * `n_dim` - The number of dimension to use (needs to be two).
+/// * `k` - Number of neighbours to use
+/// * `min_dist` - Minimum distance parameter
+/// * `spread` - Spread parameter
+/// * `anchor_params` - Named R list that has all of the various UMAP and
+///   distance-correlation parameters.
+/// * `seed` - For reproducibility
+/// * `verbose` - If `0` -> silent or `1` for normal verbosity, `2` for detailed
+///   verbosity.
+///
+/// ### Returns
+///
+/// Returns the anchor UMAP embeddings as matrix.
+///
+/// ### References
+///
+/// Gildenblat & Pahnke, AnchorMap, 2026
+#[allow(clippy::too_many_arguments)]
+pub fn anchor_umap_manifold<T>(
+    data: MatRef<T>,
+    pre_computed_knn: PreComputedKnn<T>,
+    n_dim: usize,
+    k: usize,
+    min_dist: f64,
+    spread: f64,
+    anchor_params: List,
+    seed: usize,
+    verbose: usize,
+) -> Result<Mat<T>, extendr_api::Error>
+where
+    T: ManifoldsFloat,
+    HnswIndex<T>: HnswState<T>,
+    NNDescent<T>: ApplySortedUpdates<T> + NNDescentQuery<T>,
+    StandardNormal: Distribution<T>,
+{
+    let lmc_params = get_params_lmc(anchor_params.clone(), LmcParams::anchor_umap_default())?;
+    let umap_params = build_umap_params(anchor_params, n_dim, k, min_dist, spread)?;
+
+    let anchor_params = AnchorUmapParams::new(umap_params, lmc_params);
+
+    let res = anchor_umap(data, pre_computed_knn, &anchor_params, seed, verbose).to_extendr()?;
 
     let ncol = res.len();
     let nrow = res[0].len();

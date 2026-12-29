@@ -53,6 +53,8 @@ reference:
       - densmap
       - densne
       - dreams
+      - anchor_umap
+      - anchor_tsne
       - phate
       - pacmap
       - localmap
@@ -86,6 +88,8 @@ reference:
   - title: "Params"
     desc: "Wrapper functions around core parameters"
     contents:
+      - params_anchor_tsne
+      - params_anchor_umap
       - params_clusters
       - params_densmap
       - params_densne
@@ -108,6 +112,10 @@ reference:
   - title: "Rust wrappers"
     desc: "Everything rusty - only use this if you know what you are doing..."
     contents:
+      - rs_anchor_tsne
+      - rs_anchor_tsne_from_knn
+      - rs_anchor_umap
+      - rs_anchor_umap_from_knn
       - rs_approx_nearest_neighbours
       - rs_ari
       - rs_data_biased_swiss_roll

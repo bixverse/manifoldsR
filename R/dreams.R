@@ -71,9 +71,10 @@
 #' forces. One of `"bh"` for Barnes-Hut, `"bh_qd"` for the quick-and-dirty
 #' Barnes-Hut of qdtsne (tree depth capped at `max_depth` in [params_tsne()],
 #' repulsion computed once per leaf), `"fft"` for FFT-accelerated
-#' interpolation or `"fft_3k"` for the three-kernel variant of the latter (one
-#' forward and three inverse FFTs per epoch instead of four each). Defaults to
-#' `"bh"`.
+#' interpolation, `"fft_3k"` for the three-kernel variant of the latter (one
+#' forward and three inverse FFTs per epoch instead of four each) or
+#' `"fft_spline"` for a spline grid that is closer to the exact forces than the
+#' other two. Defaults to `"bh"`.
 #' @param knn_method Character. (Approximate) Nearest neighbour method to use.
 #' One of `"kmknn"`, `"hnsw"`, `"annoy"`, `"nndescent"`, `"balltree"`,
 #' `"ivf"`, `"pipnn"` or `"exhaustive"`. Defaults to `"ivf"`.
@@ -105,7 +106,7 @@ dreams <- function(
   reference = NULL,
   n_dim = 2L,
   perplexity = 30.0,
-  approx_type = c("bh", "bh_qd", "fft", "fft_3k"),
+  approx_type = c("bh", "bh_qd", "fft", "fft_3k", "fft_spline"),
   knn_method = c(
     "ivf",
     "kmknn",
@@ -154,7 +155,7 @@ dreams <- function(
   checkmate::qassert(perplexity, "N1[1,)")
   checkmate::assertChoice(
     approx_type,
-    c("bh", "bh_qd", "fft", "fft_3k")
+    c("bh", "bh_qd", "fft", "fft_3k", "fft_spline")
   )
   checkmate::assertChoice(
     knn_method,

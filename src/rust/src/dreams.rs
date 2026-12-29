@@ -88,8 +88,8 @@ where
 /// * `n_dim` - Number of dimensions to reduce to (needs to be two)
 /// * `approx_type` - String. One of `"bh"` for the Barnes Hut approximation,
 ///   `"bh_qd"` for the quick-and-dirty Barnes Hut (depth-capped tree),
-///   `"fft"` for the Fast Fourier Transformation-accelerated one or `"fft_3k"`
-///   for the three-kernel FFT variant.
+///   `"fft"` for the Fast Fourier Transformation-accelerated one, `"fft_3k"`
+///   for the three-kernel FFT variant or `"fft_spline"` for the spline one.
 /// * `perplexity` - Perplexity parameter (typical: 5-50)
 /// * `dreams_params` - Named R list with all t-SNE parameters plus `lambda`
 /// * `seed` - Random seed for reproducibility

@@ -9,7 +9,7 @@ densne(
   knn = NULL,
   n_dim = 2L,
   perplexity = 30,
-  approx_type = c("bh", "bh_qd", "fft", "fft_3k"),
+  approx_type = c("bh", "bh_qd", "fft", "fft_3k", "fft_spline"),
   knn_method = c("ivf", "kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive",
     "pipnn"),
   nn_params = params_nn(),
@@ -39,9 +39,10 @@ nearest neighbours used in manifold learning. Typical values are between
 forces. One of \code{"bh"} for Barnes-Hut, \code{"bh_qd"} for the quick-and-dirty
 Barnes-Hut of qdtsne (tree depth capped at \code{max_depth} in \code{\link[=params_tsne]{params_tsne()}},
 repulsion computed once per leaf), \code{"fft"} for FFT-accelerated
-interpolation or \code{"fft_3k"} for the three-kernel variant of the latter (one
-forward and three inverse FFTs per epoch instead of four each). Defaults to
-\code{"bh"}.}
+interpolation, \code{"fft_3k"} for the three-kernel variant of the latter (one
+forward and three inverse FFTs per epoch instead of four each) or
+\code{"fft_spline"} for a spline grid that is closer to the exact forces than the
+other two. Defaults to \code{"bh"}.}
 
 \item{knn_method}{Character. (Approximate) Nearest neighbour method to use.
 One of \code{"kmknn"}, \code{"hnsw"}, \code{"annoy"}, \code{"nndescent"}, \code{"balltree"},
