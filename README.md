@@ -33,6 +33,9 @@ reduction techniques:
 - **Density-preserving versions of UMAP and tSNE**
 - **DREAMS** (t-SNE regularised towards a global reference embedding, PCA by
   default, so cluster positions keep their meaning)
+- **Anchor UMAP** and **anchor t-SNE** (UMAP and t-SNE with the global term of
+  [AnchorMap](https://github.com/jacobgil/anchormap), which keeps the order of
+  large distances without needing a reference)
 - **ForceAtlas2 (2FA)** (Gephi's force-directed graph layout on the kNN graph)
 - **NCVis** (noise-contrastive estimation on the unweighted kNN graph, with the
   NCVis+ defaults)

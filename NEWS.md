@@ -25,6 +25,7 @@ Expect different coordinates than 0.8.0 at the same seed for `tsne()`,
 ## Other
 
 - The density vignette also covers global distances.
+- Website in the bixverse look.
 
 # manifoldsR 0.8.0
 
