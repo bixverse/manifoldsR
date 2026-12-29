@@ -30,8 +30,8 @@ rs_densne(embd, n_dim, perplexity, approx_type, densne_params, seed, verbose)
 
 - approx_type:
 
-  String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-  approximations to use.
+  String. One of `c("bh", "bh_qd", "fft", "fft_3k", "fft_spline")`.
+  Which of the approximations to use.
 
 - densne_params:
 

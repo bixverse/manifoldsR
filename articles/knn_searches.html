@@ -19,6 +19,7 @@
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Nearest neighbour searches">
 <meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/bixverse/.github@2/profile/assets/bixverse-icon-light.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +47,7 @@
 <li><a class="dropdown-item" href="../articles/knn_searches.html">Nearest neighbour searches</a></li>
     <li><a class="dropdown-item" href="../articles/umap.html">Using UMAP</a></li>
     <li><a class="dropdown-item" href="../articles/tsne.html">Using t-SNE</a></li>
-    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density-preserving embeddings</a></li>
+    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density- and distance-preserving embeddings</a></li>
     <li><a class="dropdown-item" href="../articles/dreams.html">DREAMS</a></li>
     <li><a class="dropdown-item" href="../articles/phate.html">Using PHATE</a></li>
     <li><a class="dropdown-item" href="../articles/pacmap.html">Using PaCMAP</a></li>
@@ -80,7 +81,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Nearest neighbour searches</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-12-22</p>
+      <p class="date">2026-12-29</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/knn_searches.qmd" class="external-link"><code>vignettes/articles/knn_searches.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -313,14 +314,14 @@
 <span><span class="co">#&gt; nanosecond times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;  exhaustive  1.995593  1.995593  1.995593  1.995593  1.995593  1.995593     1</span></span>
-<span><span class="co">#&gt;       kmknn 12.922216 12.922216 12.922216 12.922216 12.922216 12.922216     1</span></span>
-<span><span class="co">#&gt;       annoy  8.905651  8.905651  8.905651  8.905651  8.905651  8.905651     1</span></span>
-<span><span class="co">#&gt;        hnsw  9.595558  9.595558  9.595558  9.595558  9.595558  9.595558     1</span></span>
-<span><span class="co">#&gt;    balltree  1.944138  1.944138  1.944138  1.944138  1.944138  1.944138     1</span></span>
-<span><span class="co">#&gt;   nndescent  5.493631  5.493631  5.493631  5.493631  5.493631  5.493631     1</span></span>
-<span><span class="co">#&gt;         ivf 14.799319 14.799319 14.799319 14.799319 14.799319 14.799319     1</span></span>
-<span><span class="co">#&gt;       pipnn  6.875987  6.875987  6.875987  6.875987  6.875987  6.875987     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive  1.672923  1.672923  1.672923  1.672923  1.672923  1.672923     1</span></span>
+<span><span class="co">#&gt;       kmknn 15.076520 15.076520 15.076520 15.076520 15.076520 15.076520     1</span></span>
+<span><span class="co">#&gt;       annoy  7.552282  7.552282  7.552282  7.552282  7.552282  7.552282     1</span></span>
+<span><span class="co">#&gt;        hnsw  8.366255  8.366255  8.366255  8.366255  8.366255  8.366255     1</span></span>
+<span><span class="co">#&gt;    balltree  2.059307  2.059307  2.059307  2.059307  2.059307  2.059307     1</span></span>
+<span><span class="co">#&gt;   nndescent  5.366900  5.366900  5.366900  5.366900  5.366900  5.366900     1</span></span>
+<span><span class="co">#&gt;         ivf 15.330228 15.330228 15.330228 15.330228 15.330228 15.330228     1</span></span>
+<span><span class="co">#&gt;       pipnn  6.121136  6.121136  6.121136  6.121136  6.121136  6.121136     1</span></span></code></pre></div>
 </div>
 <p>On small datasets, the exhaustive search beats everything. We need to build the indices in the other methods, a cost that only makes sense when we have sufficient samples to do this. Otherwise, modern CPUs with SIMD can do the necessary <code>O(N^2)</code> in no time on smaller datasets. What about 50k cells?</p>
 <div class="cell">
@@ -400,14 +401,14 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;  exhaustive 591.6803 591.6803 591.6803 591.6803 591.6803 591.6803     1</span></span>
-<span><span class="co">#&gt;       kmknn 168.0328 168.0328 168.0328 168.0328 168.0328 168.0328     1</span></span>
-<span><span class="co">#&gt;       annoy 821.5434 821.5434 821.5434 821.5434 821.5434 821.5434     1</span></span>
-<span><span class="co">#&gt;        hnsw 924.1032 924.1032 924.1032 924.1032 924.1032 924.1032     1</span></span>
-<span><span class="co">#&gt;    balltree 242.4990 242.4990 242.4990 242.4990 242.4990 242.4990     1</span></span>
-<span><span class="co">#&gt;   nndescent 149.8677 149.8677 149.8677 149.8677 149.8677 149.8677     1</span></span>
-<span><span class="co">#&gt;         ivf 156.7157 156.7157 156.7157 156.7157 156.7157 156.7157     1</span></span>
-<span><span class="co">#&gt;       pipnn 298.2103 298.2103 298.2103 298.2103 298.2103 298.2103     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive 526.0548 526.0548 526.0548 526.0548 526.0548 526.0548     1</span></span>
+<span><span class="co">#&gt;       kmknn 126.9957 126.9957 126.9957 126.9957 126.9957 126.9957     1</span></span>
+<span><span class="co">#&gt;       annoy 661.2933 661.2933 661.2933 661.2933 661.2933 661.2933     1</span></span>
+<span><span class="co">#&gt;        hnsw 700.5492 700.5492 700.5492 700.5492 700.5492 700.5492     1</span></span>
+<span><span class="co">#&gt;    balltree 194.3972 194.3972 194.3972 194.3972 194.3972 194.3972     1</span></span>
+<span><span class="co">#&gt;   nndescent 113.2983 113.2983 113.2983 113.2983 113.2983 113.2983     1</span></span>
+<span><span class="co">#&gt;         ivf 147.0190 147.0190 147.0190 147.0190 147.0190 147.0190     1</span></span>
+<span><span class="co">#&gt;       pipnn 251.2133 251.2133 251.2133 251.2133 251.2133 251.2133     1</span></span></code></pre></div>
 </div>
 <p>We start observing the first pattern: NN-Descent, IVF, PiPNN and the ball tree beat the exhaustive search, while Annoy and HNSW still pay for their index build at this size. The delta becomes more pronounced with more samples:</p>
 <div class="cell">
@@ -488,14 +489,14 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;  exhaustive 2270.8562 2270.8562 2270.8562 2270.8562 2270.8562 2270.8562     1</span></span>
-<span><span class="co">#&gt;       kmknn  349.4255  349.4255  349.4255  349.4255  349.4255  349.4255     1</span></span>
-<span><span class="co">#&gt;       annoy 1954.4846 1954.4846 1954.4846 1954.4846 1954.4846 1954.4846     1</span></span>
-<span><span class="co">#&gt;        hnsw 2143.2262 2143.2262 2143.2262 2143.2262 2143.2262 2143.2262     1</span></span>
-<span><span class="co">#&gt;    balltree  729.7090  729.7090  729.7090  729.7090  729.7090  729.7090     1</span></span>
-<span><span class="co">#&gt;   nndescent  276.4967  276.4967  276.4967  276.4967  276.4967  276.4967     1</span></span>
-<span><span class="co">#&gt;         ivf  303.4908  303.4908  303.4908  303.4908  303.4908  303.4908     1</span></span>
-<span><span class="co">#&gt;       pipnn  561.2334  561.2334  561.2334  561.2334  561.2334  561.2334     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive 2006.2831 2006.2831 2006.2831 2006.2831 2006.2831 2006.2831     1</span></span>
+<span><span class="co">#&gt;       kmknn  318.2409  318.2409  318.2409  318.2409  318.2409  318.2409     1</span></span>
+<span><span class="co">#&gt;       annoy 1849.9150 1849.9150 1849.9150 1849.9150 1849.9150 1849.9150     1</span></span>
+<span><span class="co">#&gt;        hnsw 1927.8122 1927.8122 1927.8122 1927.8122 1927.8122 1927.8122     1</span></span>
+<span><span class="co">#&gt;    balltree  680.6700  680.6700  680.6700  680.6700  680.6700  680.6700     1</span></span>
+<span><span class="co">#&gt;   nndescent  255.1621  255.1621  255.1621  255.1621  255.1621  255.1621     1</span></span>
+<span><span class="co">#&gt;         ivf  271.3562  271.3562  271.3562  271.3562  271.3562  271.3562     1</span></span>
+<span><span class="co">#&gt;       pipnn  534.5808  534.5808  534.5808  534.5808  534.5808  534.5808     1</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h4 id="precision">Precision<a class="anchor" aria-label="anchor" href="#precision"></a>
 </h4>

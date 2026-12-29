@@ -18,6 +18,10 @@ The core functions to generate the 2D embeddings
   : Rust-based den-SNE
 - [`dreams()`](https://bixverse.github.io/manifoldsR/reference/dreams.md)
   : Rust-based DREAMS
+- [`anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/anchor_umap.md)
+  : Rust-based anchor UMAP
+- [`anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/anchor_tsne.md)
+  : Rust-based anchor t-SNE
 - [`phate()`](https://bixverse.github.io/manifoldsR/reference/phate.md)
   : Rust-based PHATE
 - [`pacmap()`](https://bixverse.github.io/manifoldsR/reference/pacmap.md)
@@ -81,6 +85,10 @@ Various methods to do clustering in manifoldsR
 
 Wrapper functions around core parameters
 
+- [`params_anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_anchor_tsne.md)
+  : Wrapper function to generate anchor t-SNE parameters
+- [`params_anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/params_anchor_umap.md)
+  : Wrapper function to generate anchor UMAP parameters
 - [`params_clusters()`](https://bixverse.github.io/manifoldsR/reference/params_clusters.md)
   : Parameters for clustered data generation
 - [`params_densmap()`](https://bixverse.github.io/manifoldsR/reference/params_densmap.md)
@@ -124,6 +132,14 @@ Wrapper functions around core parameters
 
 Everything rusty - only use this if you know what you are doing…
 
+- [`rs_anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/rs_anchor_tsne.md)
+  **\[experimental\]** : Anchor t-SNE implementation
+- [`rs_anchor_tsne_from_knn()`](https://bixverse.github.io/manifoldsR/reference/rs_anchor_tsne_from_knn.md)
+  **\[experimental\]** : Anchor t-SNE implementation
+- [`rs_anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/rs_anchor_umap.md)
+  **\[experimental\]** : Anchor UMAP implementation
+- [`rs_anchor_umap_from_knn()`](https://bixverse.github.io/manifoldsR/reference/rs_anchor_umap_from_knn.md)
+  **\[experimental\]** : Anchor UMAP implementation
 - [`rs_approx_nearest_neighbours()`](https://bixverse.github.io/manifoldsR/reference/rs_approx_nearest_neighbours.md)
   **\[experimental\]** : Wrapper around some nearest neighbour searches
   integrated into manifold-rs

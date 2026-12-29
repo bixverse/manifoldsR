@@ -19,6 +19,7 @@
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Using UMAP">
 <meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/bixverse/.github@2/profile/assets/bixverse-icon-light.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +47,7 @@
 <li><a class="dropdown-item" href="../articles/knn_searches.html">Nearest neighbour searches</a></li>
     <li><a class="dropdown-item" href="../articles/umap.html">Using UMAP</a></li>
     <li><a class="dropdown-item" href="../articles/tsne.html">Using t-SNE</a></li>
-    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density-preserving embeddings</a></li>
+    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density- and distance-preserving embeddings</a></li>
     <li><a class="dropdown-item" href="../articles/dreams.html">DREAMS</a></li>
     <li><a class="dropdown-item" href="../articles/phate.html">Using PHATE</a></li>
     <li><a class="dropdown-item" href="../articles/pacmap.html">Using PaCMAP</a></li>
@@ -80,7 +81,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using UMAP</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-12-22</p>
+      <p class="date">2026-12-29</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/umap.qmd" class="external-link"><code>vignettes/articles/umap.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -693,17 +694,17 @@
 <span><span class="co">#&gt; times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;             expr        min         lq       mean     median         uq</span></span>
-<span><span class="co">#&gt;             umap 11858.2264 11858.2264 11858.2264 11858.2264 11858.2264</span></span>
-<span><span class="co">#&gt;  umap_reticulate 13397.9756 13397.9756 13397.9756 13397.9756 13397.9756</span></span>
-<span><span class="co">#&gt;             uwot  4570.5542  4570.5542  4570.5542  4570.5542  4570.5542</span></span>
-<span><span class="co">#&gt;          uwot_v2  1129.6110  1129.6110  1129.6110  1129.6110  1129.6110</span></span>
-<span><span class="co">#&gt;    manifold_umap   106.7985   106.7985   106.7985   106.7985   106.7985</span></span>
+<span><span class="co">#&gt;             umap 11905.6114 11905.6114 11905.6114 11905.6114 11905.6114</span></span>
+<span><span class="co">#&gt;  umap_reticulate 13495.0357 13495.0357 13495.0357 13495.0357 13495.0357</span></span>
+<span><span class="co">#&gt;             uwot  4617.3197  4617.3197  4617.3197  4617.3197  4617.3197</span></span>
+<span><span class="co">#&gt;          uwot_v2  1111.0012  1111.0012  1111.0012  1111.0012  1111.0012</span></span>
+<span><span class="co">#&gt;    manifold_umap   106.1613   106.1613   106.1613   106.1613   106.1613</span></span>
 <span><span class="co">#&gt;         max neval</span></span>
-<span><span class="co">#&gt;  11858.2264     1</span></span>
-<span><span class="co">#&gt;  13397.9756     1</span></span>
-<span><span class="co">#&gt;   4570.5542     1</span></span>
-<span><span class="co">#&gt;   1129.6110     1</span></span>
-<span><span class="co">#&gt;    106.7985     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  11905.6114     1</span></span>
+<span><span class="co">#&gt;  13495.0357     1</span></span>
+<span><span class="co">#&gt;   4617.3197     1</span></span>
+<span><span class="co">#&gt;   1111.0012     1</span></span>
+<span><span class="co">#&gt;    106.1613     1</span></span></code></pre></div>
 </div>
 <p>The standard R version is slow (as expected). The Python version (with numba behind the scenes) via reticulate gives some speed-up, once the numba parts are JIT compiled. <code><a href="https://jlmelville.github.io/uwot/reference/umap2.html" class="external-link">uwot::umap2()</a></code> and <code>manifoldsR</code> are the fastest here. Let’s pit them against each other on a larger data set, Adam against Adam and SGD against SGD, with umap-learn 0.6 in the mix:</p>
 <ul>
@@ -788,21 +789,21 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;                    expr       min        lq      mean    median        uq</span></span>
-<span><span class="co">#&gt;                 uwot_v2 5999.8983 5999.8983 5999.8983 5999.8983 5999.8983</span></span>
-<span><span class="co">#&gt;  manifold_adam_parallel  632.5232  632.5232  632.5232  632.5232  632.5232</span></span>
-<span><span class="co">#&gt;         umap_learn_adam 3828.7185 3828.7185 3828.7185 3828.7185 3828.7185</span></span>
-<span><span class="co">#&gt;       manifold_adam_v06  721.2018  721.2018  721.2018  721.2018  721.2018</span></span>
-<span><span class="co">#&gt;                uwot_sgd 6387.8580 6387.8580 6387.8580 6387.8580 6387.8580</span></span>
-<span><span class="co">#&gt;          umap_learn_sgd 4760.2613 4760.2613 4760.2613 4760.2613 4760.2613</span></span>
-<span><span class="co">#&gt;   manifold_sgd_parallel 1726.5239 1726.5239 1726.5239 1726.5239 1726.5239</span></span>
+<span><span class="co">#&gt;                 uwot_v2 5914.6039 5914.6039 5914.6039 5914.6039 5914.6039</span></span>
+<span><span class="co">#&gt;  manifold_adam_parallel  546.5599  546.5599  546.5599  546.5599  546.5599</span></span>
+<span><span class="co">#&gt;         umap_learn_adam 3726.5483 3726.5483 3726.5483 3726.5483 3726.5483</span></span>
+<span><span class="co">#&gt;       manifold_adam_v06  687.4352  687.4352  687.4352  687.4352  687.4352</span></span>
+<span><span class="co">#&gt;                uwot_sgd 6210.7261 6210.7261 6210.7261 6210.7261 6210.7261</span></span>
+<span><span class="co">#&gt;          umap_learn_sgd 4523.1554 4523.1554 4523.1554 4523.1554 4523.1554</span></span>
+<span><span class="co">#&gt;   manifold_sgd_parallel 1512.2773 1512.2773 1512.2773 1512.2773 1512.2773</span></span>
 <span><span class="co">#&gt;        max neval</span></span>
-<span><span class="co">#&gt;  5999.8983     1</span></span>
-<span><span class="co">#&gt;   632.5232     1</span></span>
-<span><span class="co">#&gt;  3828.7185     1</span></span>
-<span><span class="co">#&gt;   721.2018     1</span></span>
-<span><span class="co">#&gt;  6387.8580     1</span></span>
-<span><span class="co">#&gt;  4760.2613     1</span></span>
-<span><span class="co">#&gt;  1726.5239     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  5914.6039     1</span></span>
+<span><span class="co">#&gt;   546.5599     1</span></span>
+<span><span class="co">#&gt;  3726.5483     1</span></span>
+<span><span class="co">#&gt;   687.4352     1</span></span>
+<span><span class="co">#&gt;  6210.7261     1</span></span>
+<span><span class="co">#&gt;  4523.1554     1</span></span>
+<span><span class="co">#&gt;  1512.2773     1</span></span></code></pre></div>
 </div>
 <p>Optimised memory layouts, aggressive in-lining, heavy parallelism and look-up tables (LUTs) make this version <strong>fast</strong>: likely(?) the fastest UMAP available in R. Memory stays minimal too, as the data lives in Rust from the moment it enters the kernel until the embedding is fitted. No round tripping through R, just compiled code throughout. The different nearest neighbour search algorithms give additional flexibility.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">

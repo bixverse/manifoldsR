@@ -8,7 +8,7 @@
   searches](https://bixverse.github.io/manifoldsR/articles/knn_searches.md):
 - [Using UMAP](https://bixverse.github.io/manifoldsR/articles/umap.md):
 - [Using t-SNE](https://bixverse.github.io/manifoldsR/articles/tsne.md):
-- [Density-preserving
+- [Density- and distance-preserving
   embeddings](https://bixverse.github.io/manifoldsR/articles/density_preserving.md):
 - [DREAMS](https://bixverse.github.io/manifoldsR/articles/dreams.md):
 - [Using

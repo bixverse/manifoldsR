@@ -438,9 +438,9 @@ microbenchmark::microbenchmark(
   times = 1L
 )
 #> Unit: milliseconds
-#>        expr      min       lq     mean   median       uq      max neval
-#>     destiny 9740.658 9740.658 9740.658 9740.658 9740.658 9740.658     1
-#>  manifoldsR  213.244  213.244  213.244  213.244  213.244  213.244     1
+#>        expr       min        lq      mean    median        uq       max neval
+#>     destiny 9775.2946 9775.2946 9775.2946 9775.2946 9775.2946 9775.2946     1
+#>  manifoldsR  184.0528  184.0528  184.0528  184.0528  184.0528  184.0528     1
 ```
 
 As elsewhere in `manifoldsR`, the whole pipeline (kNN, kernel, choosing
@@ -487,9 +487,9 @@ microbenchmark::microbenchmark(
 )
 #> Unit: milliseconds
 #>                expr       min        lq      mean    median        uq       max
-#>       full_operator  463.6057  463.6057  463.6057  463.6057  463.6057  463.6057
-#>  landmarks_spectral 1384.5670 1384.5670 1384.5670 1384.5670 1384.5670 1384.5670
-#>    landmarks_random  772.2238  772.2238  772.2238  772.2238  772.2238  772.2238
+#>       full_operator  438.5996  438.5996  438.5996  438.5996  438.5996  438.5996
+#>  landmarks_spectral 1296.1756 1296.1756 1296.1756 1296.1756 1296.1756 1296.1756
+#>    landmarks_random  729.0633  729.0633  729.0633  729.0633  729.0633  729.0633
 #>  neval
 #>      1
 #>      1

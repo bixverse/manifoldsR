@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Density-preserving embeddings • manifoldsR</title>
+<title>Density- and distance-preserving embeddings • manifoldsR</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -17,8 +17,9 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="density_preserving_files/libs/quarto-html/popper.min.js"></script><script src="density_preserving_files/libs/quarto-html/tippy.umd.min.js"></script><link href="density_preserving_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="density_preserving_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Density-preserving embeddings">
+<meta property="og:title" content="Density- and distance-preserving embeddings">
 <meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/bixverse/.github@2/profile/assets/bixverse-icon-light.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +47,7 @@
 <li><a class="dropdown-item" href="../articles/knn_searches.html">Nearest neighbour searches</a></li>
     <li><a class="dropdown-item" href="../articles/umap.html">Using UMAP</a></li>
     <li><a class="dropdown-item" href="../articles/tsne.html">Using t-SNE</a></li>
-    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density-preserving embeddings</a></li>
+    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density- and distance-preserving embeddings</a></li>
     <li><a class="dropdown-item" href="../articles/dreams.html">DREAMS</a></li>
     <li><a class="dropdown-item" href="../articles/phate.html">Using PHATE</a></li>
     <li><a class="dropdown-item" href="../articles/pacmap.html">Using PaCMAP</a></li>
@@ -77,10 +78,10 @@
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Density-preserving embeddings</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Density- and distance-preserving embeddings</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-12-22</p>
+      <p class="date">2026-12-29</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/density_preserving.qmd" class="external-link"><code>vignettes/articles/density_preserving.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -91,9 +92,10 @@
 
 
 
-    <section class="section level2"><h2 id="densmap-and-den-sne-in-manifoldsr">densMAP and den-SNE in manifoldsR<a class="anchor" aria-label="anchor" href="#densmap-and-den-sne-in-manifoldsr"></a>
+    <section class="section level2"><h2 id="preserving-density-and-global-distances-in-manifoldsr">Preserving density and global distances in manifoldsR<a class="anchor" aria-label="anchor" href="#preserving-density-and-global-distances-in-manifoldsr"></a>
 </h2>
-<p>Both the UMAP and the t-SNE vignette carry the same warning: cluster sizes in the embedding mean nothing. A blob that looks twice as wide as its neighbour might be ten times tighter in the input space. That is not a bug, it falls out of the loss. Neither method has any term that cares how spread out a neighbourhood was to begin with.</p>
+<p>Both the UMAP and the t-SNE vignette carry the same two warnings. Cluster sizes in the embedding mean nothing, and neither do the distances between clusters. There is a fix for each: densMAP and den-SNE for the sizes, anchor UMAP and anchor t-SNE for the distances. Sizes first, <a href="#global-distances">distances</a> further down.</p>
+<p>A blob that looks twice as wide as its neighbour might be ten times tighter in the input space. That is not a bug, it falls out of the loss. Neither method has any term that cares how spread out a neighbourhood was to begin with.</p>
 <p>densMAP and den-SNE fix that, and <code>manifoldsR</code> wraps the fast Rust implementations of both. Original work by <a href="https://www.nature.com/articles/s41587-020-00801-7" class="external-link">Narayan, Berger &amp; Cho</a>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
@@ -107,7 +109,7 @@
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;     %notin%</span></span></code></pre></div>
 </div>
-<section class="level2"><h3 id="intro">Intro<a class="anchor" aria-label="anchor" href="#intro"></a>
+<section class="level2"><h3 id="the-density-term">The density term<a class="anchor" aria-label="anchor" href="#the-density-term"></a>
 </h3>
 <p>The trick is a single extra term in the loss:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>λ</mi><mo>⋅</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>R</mi><mi>o</mi></msub><mo>,</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>R</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\lambda \cdot \mathrm{Corr}(\log R_o, \log R_e)</annotation></semantics></math></p>
@@ -115,7 +117,7 @@
 <p>Three knobs, set via <code><a href="../reference/params_densmap.html">params_densmap()</a></code> and <code><a href="../reference/params_densne.html">params_densne()</a></code>:</p>
 <ul>
 <li>
-<code>lambda</code>. Weight of the density term. <code>0</code> gets you plain UMAP or t-SNE back, bit for bit. Defaults are <code>2.0</code> for densMAP and <code>0.5</code> for den-SNE, higher than the reference implementations which defaults to <code>0.1</code>.</li>
+<code>lambda</code>. Weight of the density term. <code>0</code> gets you plain UMAP or t-SNE back, bit for bit. Defaults are <code>2.0</code> for densMAP and <code>0.1</code> for den-SNE, same as the reference implementations.</li>
 <li>
 <code>frac</code>. Fraction of the epochs, at the end of the run, over which the term is active. Defaults to <code>0.3</code>. Switching it on from epoch zero fights the initialisation.</li>
 <li>
@@ -309,10 +311,10 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:   t-SNE 0.082</span></span>
-<span><span class="co">#&gt; 2: den-SNE 0.596</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:   t-SNE 0.080</span></span>
+<span><span class="co">#&gt; 2: den-SNE 0.605</span></span></code></pre></div>
 </div>
-<p>t-SNE starts from a marginally better place than UMAP, since the exaggeration schedule leaves a little size variation intact, but it is still close to nothing. den-SNE pulls well clear of it, though it does not reach densMAP. That gap is real and expected: the default <code>lambda</code> is four times smaller, and the t-SNE repulsion fights the density term harder.</p>
+<p>t-SNE starts from a marginally better place than UMAP, since the exaggeration schedule leaves a little size variation intact, but it is still close to nothing. den-SNE pulls well clear of it, though it does not reach densMAP. That gap is real and expected: the default <code>lambda</code> is twenty times smaller, and the t-SNE repulsion fights the density term harder.</p>
 <p><strong>Note:</strong> den-SNE inherits every t-SNE constraint. Two dimensions only, and if you hand it a pre-computed kNN graph the <code>k</code> has to exceed the perplexity. It also takes the same <code>approx_type</code> options, including the quick-and-dirty Barnes-Hut (<code>"bh_qd"</code>) if you want it faster.</p>
 </section><section class="level2"><h3 id="varying-density-along-a-manifold">Varying density along a manifold<a class="anchor" aria-label="anchor" href="#varying-density-along-a-manifold"></a>
 </h3>
@@ -392,7 +394,7 @@
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
 <span><span class="co">#&gt; 1:    UMAP 0.298</span></span>
-<span><span class="co">#&gt; 2: densMAP 0.797</span></span></code></pre></div>
+<span><span class="co">#&gt; 2: densMAP 0.794</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="using-pre-computed-knn-graphs">Using pre-computed kNN graphs<a class="anchor" aria-label="anchor" href="#using-pre-computed-knn-graphs"></a>
 </h3>
@@ -432,7 +434,7 @@
 </div>
 </section><section class="level2"><h3 id="tuning-lambda">Tuning lambda<a class="anchor" aria-label="anchor" href="#tuning-lambda"></a>
 </h3>
-<p>The usual framing is that <code>lambda</code> trades cluster separation against density fidelity. Sweep it and check whether that actually holds here. We wil will be using a smaller data set to do the sweep.</p>
+<p>The usual framing is that <code>lambda</code> trades cluster separation against density fidelity. Sweep it and check whether that actually holds here. We will be using a smaller data set to do the sweep.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cluster_data_small</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/manifold_synthetic_data.html">manifold_synthetic_data</a></span><span class="op">(</span></span>
@@ -530,10 +532,235 @@
 </div>
 <p>Not quite what the framing promises. Almost all the fidelity arrives by <code>lambda = 0.5</code> and barely moves after that. Separation <em>improves</em> over plain UMAP the moment the density term switches on, peaks around <code>0.5</code>, then erodes slowly. So on this data the trade-off only starts biting well past the default, and even at <code>lambda = 10</code> separation sits above the <code>lambda = 0</code> baseline.</p>
 <p>Take that as a reason to sweep on your own data rather than as a general result. Well-separated synthetic blobs are the friendly case, and <code>2.0</code> is a sane starting point precisely because it sits on the flat part of both curves.</p>
-</section><section class="level2"><h3 id="where-to-go-next">Where to go next<a class="anchor" aria-label="anchor" href="#where-to-go-next"></a>
+</section></section><section class="section level2"><h2 id="global-distances">Global distances<a class="anchor" aria-label="anchor" href="#global-distances"></a>
+</h2>
+<p>Now the other warning. Plain UMAP and t-SNE only look at neighbours, so they are free to drop clusters anywhere. Two blobs next to each other might be miles apart in the input space.</p>
+<p>Anchor UMAP and anchor t-SNE add a term for that. The idea comes from <a href="https://github.com/jacobgil/anchormap" class="external-link">AnchorMap</a> (Gildenblat &amp; Pahnke, 2026):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w \cdot (1 - \mathrm{Corr}(A, B))</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is the square root of the distance in the embedding, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> the rank of the distance in the data. All pairs would be far too expensive, so every point is compared with a small set of random landmarks that gets redrawn every few epochs. Clusters that are close in the data end up close in the embedding.</p>
+<p>The knobs live in <code><a href="../reference/params_anchor_umap.html">params_anchor_umap()</a></code> and <code><a href="../reference/params_anchor_tsne.html">params_anchor_tsne()</a></code>:</p>
+<ul>
+<li>
+<code>weight</code>. Weight of the term, <code>0</code> switches it off. Defaults to <code>0.2</code> for UMAP and <code>0.01</code> for t-SNE. The two are not on the same scale.</li>
+<li>
+<code>end</code> and <code>fade</code>. When the term stops and how long it takes to get there, as fractions of the epochs. UMAP stops at <code>0.3</code>, so the clusters can separate again. t-SNE keeps going and fades out over the last <code>0.2</code>.</li>
+<li>
+<code>n_landmarks</code> and <code>refresh</code>. How many landmarks, and for how many epochs a set is kept. Defaults are <code>64</code> and <code>4</code>.</li>
+</ul>
+<p>Already read the DREAMS vignette? Same problem, different answer. DREAMS pulls towards a reference layout, PCA by default. The anchor methods need no reference, they work on the distances themselves.</p>
+<section class="level2"><h3 id="measuring-the-global-layout">Measuring the global layout<a class="anchor" aria-label="anchor" href="#measuring-the-global-layout"></a>
 </h3>
+<p>Two numbers per embedding again. Global: the Spearman correlation between the cluster centroid distances in the input and in the embedding. Local: the fraction of each point’s 15 nearest neighbours that survive.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">global_preservation</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">embd</span>, <span class="va">membership</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">centroid_dist</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rowsum.html" class="external-link">rowsum</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">membership</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">membership</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu">centroid_dist</span><span class="op">(</span><span class="va">data</span><span class="op">)</span>, <span class="fu">centroid_dist</span><span class="op">(</span><span class="va">embd</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"spearman"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">knn_preservation</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">embd</span>, <span class="va">k</span> <span class="op">=</span> <span class="fl">15L</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">idx</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/generate_knn_graph.html">generate_knn_graph</a></span><span class="op">(</span></span>
+<span>      data <span class="op">=</span> <span class="va">x</span>,</span>
+<span>      k <span class="op">=</span> <span class="va">k</span>,</span>
+<span>      knn_method <span class="op">=</span> <span class="st">"kmknn"</span>,</span>
+<span>      .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>    <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>      <span class="fu"><a href="../reference/get_idx_mat.html">get_idx_mat</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="va">idx_data</span> <span class="op">&lt;-</span> <span class="fu">idx</span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
+<span>  <span class="va">idx_embd</span> <span class="op">&lt;-</span> <span class="fu">idx</span><span class="op">(</span><span class="va">embd</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">idx_data</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    \<span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">idx_data</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span>, <span class="va">idx_embd</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">k</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">score_embeddings</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">embeddings</span>, <span class="va">data</span>, <span class="va">membership</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">embeddings</span>, \<span class="op">(</span><span class="va">embd</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span></span>
+<span>      global <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu">global_preservation</span><span class="op">(</span><span class="va">data</span>, <span class="va">embd</span>, <span class="va">membership</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>,</span>
+<span>      local <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu">knn_preservation</span><span class="op">(</span><span class="va">data</span>, <span class="va">embd</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/rbindlist.html" class="external-link">rbindlist</a></span><span class="op">(</span>idcol <span class="op">=</span> <span class="st">"method"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
+<p>The hierarchical generator gives us 16 subclusters in 4 supergroups. Subclusters of one supergroup sit close together, the supergroups are far apart.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hierarchical_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/manifold_synthetic_data.html">manifold_synthetic_data</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"hierarchical"</span>,</span>
+<span>  n_samples <span class="op">=</span> <span class="fl">5000L</span>,</span>
+<span>  dim <span class="op">=</span> <span class="fl">50L</span>,</span>
+<span>  parameters <span class="op">=</span> <span class="fu"><a href="../reference/params_hierarchical.html">params_hierarchical</a></span><span class="op">(</span>n_supergroups <span class="op">=</span> <span class="fl">4L</span>, n_subclusts <span class="op">=</span> <span class="fl">4L</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">subgroup</span> <span class="op">&lt;-</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">membership</span><span class="op">$</span><span class="va">subgroup</span></span>
+<span><span class="va">supergroup</span> <span class="op">&lt;-</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">membership</span><span class="op">$</span><span class="va">supergroup</span></span></code></pre></div>
+</div>
+</section><section class="level2"><h3 id="anchor-umap-and-anchor-t-sne-vs-the-plain-versions">Anchor UMAP and anchor t-SNE vs the plain versions<a class="anchor" aria-label="anchor" href="#anchor-umap-and-anchor-t-sne-vs-the-plain-versions"></a>
+</h3>
+<p><code><a href="../reference/anchor_umap.html">anchor_umap()</a></code> runs on the ibUMAP optimiser by default, <code><a href="../reference/anchor_tsne.html">anchor_tsne()</a></code> on the spline FFT. We give the plain versions the same ones, so the extra term is what differs. For t-SNE there is also the learning rate: <code><a href="../reference/anchor_tsne.html">anchor_tsne()</a></code> picks a higher one if you leave it at <code>NULL</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">embeddings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  UMAP <span class="op">=</span> <span class="fu"><a href="../reference/umap.html">umap</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    umap_params <span class="op">=</span> <span class="fu"><a href="../reference/params_umap.html">params_umap</a></span><span class="op">(</span>optimiser <span class="op">=</span> <span class="st">"ibumap"</span><span class="op">)</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>    .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  `anchor UMAP` <span class="op">=</span> <span class="fu"><a href="../reference/anchor_umap.html">anchor_umap</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>    .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  `t-SNE` <span class="op">=</span> <span class="fu"><a href="../reference/tsne.html">tsne</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    approx_type <span class="op">=</span> <span class="st">"fft_spline"</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>    .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  `anchor t-SNE` <span class="op">=</span> <span class="fu"><a href="../reference/anchor_tsne.html">anchor_tsne</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>    .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">anchor_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">embeddings</span>, \<span class="op">(</span><span class="va">embd</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span></span>
+<span>    dim1 <span class="op">=</span> <span class="va">embd</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>,</span>
+<span>    dim2 <span class="op">=</span> <span class="va">embd</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>,</span>
+<span>    supergroup <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">as.factor</a></span><span class="op">(</span><span class="va">supergroup</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/rbindlist.html" class="external-link">rbindlist</a></span><span class="op">(</span>idcol <span class="op">=</span> <span class="st">"method"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="va">.</span><span class="op">[</span>, <span class="va">method</span> <span class="op">:=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">method</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">embeddings</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">anchor_df</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">dim1</span>, y <span class="op">=</span> <span class="va">dim2</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="va">supergroup</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">0.5</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">method</span>, scales <span class="op">=</span> <span class="st">"free"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">xlab</a></span><span class="op">(</span><span class="st">"Dim 1"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ylab</a></span><span class="op">(</span><span class="st">"Dim 2"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Hierarchical data, coloured by supergroup"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div>
+<figure><p><img src="density_preserving_files/figure-html/anchor%20embeddings%20plot-1.png" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">score_embeddings</span><span class="op">(</span><span class="va">embeddings</span>, <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>, <span class="va">subgroup</span><span class="op">)</span></span>
+<span><span class="co">#&gt;          method global local</span></span>
+<span><span class="co">#&gt;          &lt;char&gt;  &lt;num&gt; &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:         UMAP  0.596 0.108</span></span>
+<span><span class="co">#&gt; 2:  anchor UMAP  0.964 0.103</span></span>
+<span><span class="co">#&gt; 3:        t-SNE  0.529 0.235</span></span>
+<span><span class="co">#&gt; 4: anchor t-SNE  0.934 0.227</span></span></code></pre></div>
+</div>
+<p>The global score goes from 0.6 to 0.96 for UMAP and from 0.53 to 0.93 for t-SNE. The price is about a hundredth in the local score for either. Worth it.</p>
+</section><section class="level2"><h3 id="tuning-the-weight">Tuning the weight<a class="anchor" aria-label="anchor" href="#tuning-the-weight"></a>
+</h3>
+<p>More weight, more global structure, and at some point you pay for it locally. Both sweeps reuse one kNN graph. <code><a href="../reference/anchor_umap.html">anchor_umap()</a></code> cuts it to its own <code>k</code> and warns on stderr, same as <code><a href="../reference/umap.html">umap()</a></code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">knn_hierarchical</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate_knn_graph.html">generate_knn_graph</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>  k <span class="op">=</span> <span class="fl">90L</span>,</span>
+<span>  knn_method <span class="op">=</span> <span class="st">"kmknn"</span>,</span>
+<span>  .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sweep_tsne</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="fl">1</span><span class="op">)</span>, \<span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/anchor_tsne.html">anchor_tsne</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    knn <span class="op">=</span> <span class="va">knn_hierarchical</span>,</span>
+<span>    anchor_params <span class="op">=</span> <span class="fu"><a href="../reference/params_anchor_tsne.html">params_anchor_tsne</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="va">w</span><span class="op">)</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>    .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu">`names&lt;-`</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"anchor t-SNE, weight = %s"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sweep_umap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.02</span>, <span class="fl">0.2</span>, <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span>, \<span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/anchor_umap.html">anchor_umap</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    knn <span class="op">=</span> <span class="va">knn_hierarchical</span>,</span>
+<span>    anchor_params <span class="op">=</span> <span class="fu"><a href="../reference/params_anchor_umap.html">params_anchor_umap</a></span><span class="op">(</span>weight <span class="op">=</span> <span class="va">w</span><span class="op">)</span>,</span>
+<span>    seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>    .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu">`names&lt;-`</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"anchor UMAP, weight = %s"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.02</span>, <span class="fl">0.2</span>, <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">score_embeddings</span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">sweep_tsne</span>, <span class="va">sweep_umap</span><span class="op">)</span>,</span>
+<span>  <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>  <span class="va">subgroup</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;                           method global local</span></span>
+<span><span class="co">#&gt;                           &lt;char&gt;  &lt;num&gt; &lt;num&gt;</span></span>
+<span><span class="co">#&gt;  1:     anchor t-SNE, weight = 0  0.479 0.235</span></span>
+<span><span class="co">#&gt;  2: anchor t-SNE, weight = 0.001  0.628 0.235</span></span>
+<span><span class="co">#&gt;  3:  anchor t-SNE, weight = 0.01  0.934 0.227</span></span>
+<span><span class="co">#&gt;  4:   anchor t-SNE, weight = 0.1  0.980 0.208</span></span>
+<span><span class="co">#&gt;  5:     anchor t-SNE, weight = 1  0.985 0.158</span></span>
+<span><span class="co">#&gt;  6:      anchor UMAP, weight = 0  0.595 0.109</span></span>
+<span><span class="co">#&gt;  7:   anchor UMAP, weight = 0.02  0.815 0.107</span></span>
+<span><span class="co">#&gt;  8:    anchor UMAP, weight = 0.2  0.964 0.105</span></span>
+<span><span class="co">#&gt;  9:      anchor UMAP, weight = 1  0.984 0.081</span></span>
+<span><span class="co">#&gt; 10:      anchor UMAP, weight = 5  0.985 0.087</span></span></code></pre></div>
+</div>
+<p>The defaults sit about where you want them. Ten times more weight on anchor t-SNE buys another 0.05 of global score, a hundred times more costs a third of the neighbours. Anchor UMAP starts to lose neighbours at <code>1</code>. That is one synthetic data set, so sweep on your own data.</p>
+</section><section class="level2"><h3 id="what-the-anchor-methods-do-not-do">What the anchor methods do not do<a class="anchor" aria-label="anchor" href="#what-the-anchor-methods-do-not-do"></a>
+</h3>
+<p><strong>Batch effects.</strong> The term measures distances in whatever you hand in. A batch effect in there ends up in the arrangement, so correct for it first.</p>
+<p><strong>Density.</strong> Global distances and local density are two different things. Same hierarchical data, scored on the local radii from the first half:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hierarchical_radii</span> <span class="op">&lt;-</span> <span class="fu">local_radii</span><span class="op">(</span><span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">densmap_hierarchical</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/densmap.html">densmap</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>  seed <span class="op">=</span> <span class="fl">42L</span>,</span>
+<span>  .verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">embeddings</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>densMAP <span class="op">=</span> <span class="va">densmap_hierarchical</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">embd</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span></span>
+<span>      density <span class="op">=</span> <span class="fu">dens_cor</span><span class="op">(</span><span class="va">embd</span>, radii <span class="op">=</span> <span class="va">hierarchical_radii</span><span class="op">)</span>,</span>
+<span>      global <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span></span>
+<span>        <span class="fu">global_preservation</span><span class="op">(</span><span class="va">hierarchical_data</span><span class="op">$</span><span class="va">data</span>, <span class="va">embd</span>, <span class="va">subgroup</span><span class="op">)</span>,</span>
+<span>        <span class="fl">3</span></span>
+<span>      <span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/rbindlist.html" class="external-link">rbindlist</a></span><span class="op">(</span>idcol <span class="op">=</span> <span class="st">"method"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;          method density global</span></span>
+<span><span class="co">#&gt;          &lt;char&gt;   &lt;num&gt;  &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:         UMAP   0.056  0.596</span></span>
+<span><span class="co">#&gt; 2:  anchor UMAP   0.054  0.964</span></span>
+<span><span class="co">#&gt; 3:        t-SNE   0.600  0.529</span></span>
+<span><span class="co">#&gt; 4: anchor t-SNE   0.614  0.934</span></span>
+<span><span class="co">#&gt; 5:      densMAP   0.935  0.617</span></span></code></pre></div>
+</div>
+<p>The global term leaves the density score where the plain method had it: next to nothing for UMAP, 0.6 for t-SNE on this data. densMAP is the other way round, great on density and no better than plain UMAP on the global layout. Pick the one that matches your question.</p>
+<p>Both are two-dimensional only. <code><a href="../reference/anchor_tsne.html">anchor_tsne()</a></code> takes the three FFT approximations, <code><a href="../reference/anchor_umap.html">anchor_umap()</a></code> the <code>"ibumap"</code>, <code>"ibumap_moments"</code> and <code>"adam_parallel"</code> optimisers.</p>
+</section></section><section class="section level2"><h2 id="where-to-go-next">Where to go next<a class="anchor" aria-label="anchor" href="#where-to-go-next"></a>
+</h2>
 <p>The obvious extension is exposing the local radii themselves rather than recomputing a proxy in R, so you could colour by what the optimiser actually saw.</p>
-</section></section><script id="quarto-html-after-body" type="application/javascript">
+</section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);

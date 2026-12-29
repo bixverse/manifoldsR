@@ -348,11 +348,10 @@ depth is capped at `max_depth` (see
 default `7L`), and the repulsion is computed once per leaf from its
 centre of mass instead of once per point. Each point then only adds its
 interactions with the rest of its own leaf. You lose a bit of precision
-in the repulsive forces, but you get a decent speed-up. On 20k points
-(pre-computed kNN) it ran in about a third of the plain BH time on my
-machine. Unlike the FFT versions, it works on all platforms. Smaller
-`max_depth` is faster and coarser; qdtsne recommends values between 7
-and 10.
+in the repulsive forces, but you get a decent speed-up on larger data.
+On a few thousand points there is not much in it, see the
+[benchmarks](#benchmarks). Smaller `max_depth` is faster and coarser;
+qdtsne recommends values between 7 and 10.
 
 ``` r
 
@@ -514,11 +513,11 @@ microbenchmark::microbenchmark(
 )
 #> Warning in microbenchmark::microbenchmark(Rtsne = {: less accurate nanosecond
 #> times to avoid potential integer overflows
-#> Unit: milliseconds
+#> Unit: seconds
 #>            expr      min       lq     mean   median       uq      max neval
-#>           Rtsne 7059.033 7059.033 7059.033 7059.033 7059.033 7059.033     1
-#>     manifold_bh 1649.526 1649.526 1649.526 1649.526 1649.526 1649.526     1
-#>  manifold_bh_qd  995.933  995.933  995.933  995.933  995.933  995.933     1
+#>           Rtsne 7.414350 7.414350 7.414350 7.414350 7.414350 7.414350     1
+#>     manifold_bh 1.056080 1.056080 1.056080 1.056080 1.056080 1.056080     1
+#>  manifold_bh_qd 1.036557 1.036557 1.036557 1.036557 1.036557 1.036557     1
 ```
 
 The impact here is massive already. Let’s see what happens with both BH
@@ -572,16 +571,11 @@ microbenchmark::microbenchmark(
   times = 1L
 )
 #> Unit: seconds
-#>             expr       min        lq      mean    median        uq       max
-#>      manifold_bh 24.408149 24.408149 24.408149 24.408149 24.408149 24.408149
-#>   manifold_bh_qd  4.988873  4.988873  4.988873  4.988873  4.988873  4.988873
-#>     manifold_fft  6.597907  6.597907  6.597907  6.597907  6.597907  6.597907
-#>  manifold_fft_3k  5.386958  5.386958  5.386958  5.386958  5.386958  5.386958
-#>  neval
-#>      1
-#>      1
-#>      1
-#>      1
+#>             expr      min       lq     mean   median       uq      max neval
+#>      manifold_bh 9.214815 9.214815 9.214815 9.214815 9.214815 9.214815     1
+#>   manifold_bh_qd 4.793546 4.793546 4.793546 4.793546 4.793546 4.793546     1
+#>     manifold_fft 6.723202 6.723202 6.723202 6.723202 6.723202 6.723202     1
+#>  manifold_fft_3k 5.142692 5.142692 5.142692 5.142692 5.142692 5.142692     1
 ```
 
 The speed advantage of the Rust implementation comes from a combination

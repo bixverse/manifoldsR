@@ -1,9 +1,9 @@
 # tSNE implementation
 
 **\[experimental\]** Leverages the tSNE implementation in manifolds-rs -
-a very fast Rust-based implementation. You have three optimiser options:
-`"bh"` which tends to be faster on smaller datasets, and `"fft"` or its
-three-kernel variant `"fft_3k"` for large data sets.
+a very fast Rust-based implementation. `"bh"` and `"bh_qd"` tend to be
+faster on smaller datasets, the FFT variants `"fft"`, `"fft_3k"` and
+`"fft_spline"` on large ones.
 
 ## Usage
 
@@ -29,8 +29,8 @@ rs_tsne(embd, n_dim, perplexity, approx_type, tsne_params, seed, verbose)
 
 - approx_type:
 
-  String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-  approximations to use.
+  String. One of `c("bh", "bh_qd", "fft", "fft_3k", "fft_spline")`.
+  Which of the approximations to use.
 
 - tsne_params:
 

@@ -12,7 +12,7 @@ tsne(
   knn = NULL,
   n_dim = 2L,
   perplexity = 30,
-  approx_type = c("bh", "bh_qd", "fft", "fft_3k"),
+  approx_type = c("bh", "bh_qd", "fft", "fft_3k", "fft_spline"),
   knn_method = c("ivf", "kmknn", "balltree", "hnsw", "annoy", "nndescent", "exhaustive",
     "pipnn"),
   nn_params = params_nn(),
@@ -54,9 +54,10 @@ tsne(
   qdtsne (tree depth capped at `max_depth` in
   [`params_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_tsne.md),
   repulsion computed once per leaf), `"fft"` for FFT-accelerated
-  interpolation or `"fft_3k"` for the three-kernel variant of the latter
-  (one forward and three inverse FFTs per epoch instead of four each).
-  Defaults to `"bh"`.
+  interpolation, `"fft_3k"` for the three-kernel variant of the latter
+  (one forward and three inverse FFTs per epoch instead of four each) or
+  `"fft_spline"` for a spline grid that is closer to the exact forces
+  than the other two. Defaults to `"bh"`.
 
 - knn_method:
 

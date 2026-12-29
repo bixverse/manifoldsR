@@ -1,5 +1,50 @@
 # Changelog
 
+## manifoldsR 0.9.0
+
+### Breaking changes
+
+Expect different coordinates than 0.8.0 at the same seed for
+[`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md),
+[`densne()`](https://bixverse.github.io/manifoldsR/reference/densne.md)
+and
+[`dreams()`](https://bixverse.github.io/manifoldsR/reference/dreams.md),
+and rounding-level differences for
+[`pacmap()`](https://bixverse.github.io/manifoldsR/reference/pacmap.md),
+[`localmap()`](https://bixverse.github.io/manifoldsR/reference/localmap.md)
+and
+[`forceatlas2()`](https://bixverse.github.io/manifoldsR/reference/forceatlas2.md).
+
+- manifolds-rs 0.14.0 and ann-search-rs 0.15.1.
+
+### Features
+
+- [`anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/anchor_umap.md)
+  and
+  [`anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/anchor_tsne.md),
+  UMAP and t-SNE with an extra term that keeps the order of large
+  distances, after AnchorMap. 2D only. Knobs in
+  [`params_anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/params_anchor_umap.md)
+  and
+  [`params_anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_anchor_tsne.md).
+- [`tsne()`](https://bixverse.github.io/manifoldsR/reference/tsne.md),
+  [`densne()`](https://bixverse.github.io/manifoldsR/reference/densne.md)
+  and
+  [`dreams()`](https://bixverse.github.io/manifoldsR/reference/dreams.md):
+  `approx_type = "fft_spline"`, an FFT repulsion closer to the exact
+  forces than `"fft"` and `"fft_3k"`.
+
+### Bug fixes
+
+- Numeric parameters passed as an integer, e.g. `params_tsne(lr = 600L)`
+  or `params_densmap(lambda = 0L)`, no longer fall back to the default.
+  Results differ for calls that did so.
+
+### Other
+
+- The density vignette also covers global distances.
+- Website in the bixverse look.
+
 ## manifoldsR 0.8.0
 
 CRAN release: 2026-12-21

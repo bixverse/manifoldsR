@@ -49,8 +49,8 @@ rs_dreams_from_knn(
 
 - approx_type:
 
-  String. One of `c("bh", "bh_qd", "fft", "fft_3k")`. Which of the
-  approximations to use.
+  String. One of `c("bh", "bh_qd", "fft", "fft_3k", "fft_spline")`.
+  Which of the approximations to use.
 
 - dreams_params:
 

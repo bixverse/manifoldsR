@@ -19,6 +19,7 @@
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Using PaCMAP">
 <meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/bixverse/.github@2/profile/assets/bixverse-icon-light.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +47,7 @@
 <li><a class="dropdown-item" href="../articles/knn_searches.html">Nearest neighbour searches</a></li>
     <li><a class="dropdown-item" href="../articles/umap.html">Using UMAP</a></li>
     <li><a class="dropdown-item" href="../articles/tsne.html">Using t-SNE</a></li>
-    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density-preserving embeddings</a></li>
+    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density- and distance-preserving embeddings</a></li>
     <li><a class="dropdown-item" href="../articles/dreams.html">DREAMS</a></li>
     <li><a class="dropdown-item" href="../articles/phate.html">Using PHATE</a></li>
     <li><a class="dropdown-item" href="../articles/pacmap.html">Using PaCMAP</a></li>
@@ -80,7 +81,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using PaCMAP</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-12-22</p>
+      <p class="date">2026-12-29</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/pacmap.qmd" class="external-link"><code>vignettes/articles/pacmap.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -519,8 +520,8 @@
 <span><span class="co">#&gt; nanosecond times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;             expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;    manifold_umap 202.5921 204.6864 208.1495 206.7806 210.9281 215.0757     3</span></span>
-<span><span class="co">#&gt;  manifold_pacmap 191.4846 191.9154 194.6080 192.3463 196.1697 199.9932     3</span></span>
+<span><span class="co">#&gt;    manifold_umap 174.9848 178.5819 180.2451 182.1790 182.8753 183.5715     3</span></span>
+<span><span class="co">#&gt;  manifold_pacmap 146.6776 149.9136 151.1015 153.1497 153.3135 153.4773     3</span></span>
 <span><span class="co">#&gt;  cld</span></span>
 <span><span class="co">#&gt;   a </span></span>
 <span><span class="co">#&gt;    b</span></span></code></pre></div>

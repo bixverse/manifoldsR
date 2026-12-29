@@ -19,8 +19,11 @@
 <url><loc>https://bixverse.github.io/manifoldsR/authors.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/index.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/news/index.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/anchor_tsne.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/anchor_umap.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/apply_choice_rules.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/apply_qtest_rules.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/assertAnchorParams.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/assertCellTrajectories.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/assertClustersParams.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/assertDensParams.html</loc></url>
@@ -44,6 +47,7 @@
 <url><loc>https://bixverse.github.io/manifoldsR/reference/calc_ari.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/calc_inertia.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/calc_silhouette_score.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/checkAnchorParams.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/checkCellTrajectories.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/checkClustersParams.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/checkDensParams.html</loc></url>
@@ -68,6 +72,8 @@
 <url><loc>https://bixverse.github.io/manifoldsR/reference/densne.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/diffusion_maps.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/dim.NearestNeighbours.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/dot-prepare_anchor_tsne_params.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/dot-prepare_anchor_umap_params.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/dot-prepare_densmap_params.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/dot-prepare_densne_params.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/dot-prepare_diffusion_maps_params.html</loc></url>
@@ -104,6 +110,8 @@
 <url><loc>https://bixverse.github.io/manifoldsR/reference/new_kmeans_cluster.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/new_nearest_neighbour.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/pacmap.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/params_anchor_tsne.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/params_anchor_umap.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/params_clusters.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/params_densmap.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/params_densne.html</loc></url>
@@ -128,6 +136,10 @@
 <url><loc>https://bixverse.github.io/manifoldsR/reference/print.Evoc.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/print.KMeansCluster.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/print.NearestNeighbours.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/rs_anchor_tsne.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/rs_anchor_tsne_from_knn.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/rs_anchor_umap.html</loc></url>
+<url><loc>https://bixverse.github.io/manifoldsR/reference/rs_anchor_umap_from_knn.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/rs_approx_nearest_neighbours.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/rs_ari.html</loc></url>
 <url><loc>https://bixverse.github.io/manifoldsR/reference/rs_check_cluster_separation.html</loc></url>

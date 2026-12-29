@@ -493,8 +493,8 @@ microbenchmark::microbenchmark(
 #> nanosecond times to avoid potential integer overflows
 #> Unit: milliseconds
 #>             expr      min       lq     mean   median       uq      max neval
-#>    manifold_umap 202.5921 204.6864 208.1495 206.7806 210.9281 215.0757     3
-#>  manifold_pacmap 191.4846 191.9154 194.6080 192.3463 196.1697 199.9932     3
+#>    manifold_umap 174.9848 178.5819 180.2451 182.1790 182.8753 183.5715     3
+#>  manifold_pacmap 146.6776 149.9136 151.1015 153.1497 153.3135 153.4773     3
 #>  cld
 #>   a 
 #>    b

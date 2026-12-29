@@ -1,12 +1,17 @@
-# Density-preserving embeddings
+# Density- and distance-preserving embeddings
 
-## densMAP and den-SNE in manifoldsR
+## Preserving density and global distances in manifoldsR
 
-Both the UMAP and the t-SNE vignette carry the same warning: cluster
-sizes in the embedding mean nothing. A blob that looks twice as wide as
-its neighbour might be ten times tighter in the input space. That is not
-a bug, it falls out of the loss. Neither method has any term that cares
-how spread out a neighbourhood was to begin with.
+Both the UMAP and the t-SNE vignette carry the same two warnings.
+Cluster sizes in the embedding mean nothing, and neither do the
+distances between clusters. There is a fix for each: densMAP and den-SNE
+for the sizes, anchor UMAP and anchor t-SNE for the distances. Sizes
+first, [distances](#global-distances) further down.
+
+A blob that looks twice as wide as its neighbour might be ten times
+tighter in the input space. That is not a bug, it falls out of the loss.
+Neither method has any term that cares how spread out a neighbourhood
+was to begin with.
 
 densMAP and den-SNE fix that, and `manifoldsR` wraps the fast Rust
 implementations of both. Original work by [Narayan, Berger &
@@ -25,7 +30,7 @@ library(data.table)
 #>     %notin%
 ```
 
-### Intro
+### The density term
 
 The trick is a single extra term in the loss:
 
@@ -46,9 +51,8 @@ and
 [`params_densne()`](https://bixverse.github.io/manifoldsR/reference/params_densne.md):
 
 - `lambda`. Weight of the density term. `0` gets you plain UMAP or t-SNE
-  back, bit for bit. Defaults are `2.0` for densMAP and `0.5` for
-  den-SNE, higher than the reference implementations which defaults to
-  `0.1`.
+  back, bit for bit. Defaults are `2.0` for densMAP and `0.1` for
+  den-SNE, same as the reference implementations.
 - `frac`. Fraction of the epochs, at the end of the run, over which the
   term is active. Defaults to `0.3`. Switching it on from epoch zero
   fights the initialisation.
@@ -262,15 +266,15 @@ data.table(
 )
 #>     method   rho
 #>     <char> <num>
-#> 1:   t-SNE 0.082
-#> 2: den-SNE 0.596
+#> 1:   t-SNE 0.080
+#> 2: den-SNE 0.605
 ```
 
 t-SNE starts from a marginally better place than UMAP, since the
 exaggeration schedule leaves a little size variation intact, but it is
 still close to nothing. den-SNE pulls well clear of it, though it does
 not reach densMAP. That gap is real and expected: the default `lambda`
-is four times smaller, and the t-SNE repulsion fights the density term
+is twenty times smaller, and the t-SNE repulsion fights the density term
 harder.
 
 **Note:** den-SNE inherits every t-SNE constraint. Two dimensions only,
@@ -356,7 +360,7 @@ data.table(
 #>     method   rho
 #>     <char> <num>
 #> 1:    UMAP 0.298
-#> 2: densMAP 0.797
+#> 2: densMAP 0.794
 ```
 
 ### Using pre-computed kNN graphs
@@ -406,7 +410,7 @@ data.table(
 
 The usual framing is that `lambda` trades cluster separation against
 density fidelity. Sweep it and check whether that actually holds here.
-We wil will be using a smaller data set to do the sweep.
+We will be using a smaller data set to do the sweep.
 
 ``` r
 
@@ -516,7 +520,298 @@ result. Well-separated synthetic blobs are the friendly case, and `2.0`
 is a sane starting point precisely because it sits on the flat part of
 both curves.
 
-### Where to go next
+## Global distances
+
+Now the other warning. Plain UMAP and t-SNE only look at neighbours, so
+they are free to drop clusters anywhere. Two blobs next to each other
+might be miles apart in the input space.
+
+Anchor UMAP and anchor t-SNE add a term for that. The idea comes from
+[AnchorMap](https://github.com/jacobgil/anchormap) (Gildenblat & Pahnke,
+2026):
+
+``` math
+w \cdot (1 - \mathrm{Corr}(A, B))
+```
+
+$`A`$ is the square root of the distance in the embedding, $`B`$ the
+rank of the distance in the data. All pairs would be far too expensive,
+so every point is compared with a small set of random landmarks that
+gets redrawn every few epochs. Clusters that are close in the data end
+up close in the embedding.
+
+The knobs live in
+[`params_anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/params_anchor_umap.md)
+and
+[`params_anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/params_anchor_tsne.md):
+
+- `weight`. Weight of the term, `0` switches it off. Defaults to `0.2`
+  for UMAP and `0.01` for t-SNE. The two are not on the same scale.
+- `end` and `fade`. When the term stops and how long it takes to get
+  there, as fractions of the epochs. UMAP stops at `0.3`, so the
+  clusters can separate again. t-SNE keeps going and fades out over the
+  last `0.2`.
+- `n_landmarks` and `refresh`. How many landmarks, and for how many
+  epochs a set is kept. Defaults are `64` and `4`.
+
+Already read the DREAMS vignette? Same problem, different answer. DREAMS
+pulls towards a reference layout, PCA by default. The anchor methods
+need no reference, they work on the distances themselves.
+
+### Measuring the global layout
+
+Two numbers per embedding again. Global: the Spearman correlation
+between the cluster centroid distances in the input and in the
+embedding. Local: the fraction of each point’s 15 nearest neighbours
+that survive.
+
+``` r
+
+global_preservation <- function(data, embd, membership) {
+  centroid_dist <- function(x) {
+    as.vector(dist(rowsum(x, membership) / as.vector(table(membership))))
+  }
+  cor(centroid_dist(data), centroid_dist(embd), method = "spearman")
+}
+
+knn_preservation <- function(data, embd, k = 15L) {
+  idx <- function(x) {
+    generate_knn_graph(
+      data = x,
+      k = k,
+      knn_method = "kmknn",
+      .verbose = FALSE
+    ) %>%
+      get_idx_mat()
+  }
+  idx_data <- idx(data)
+  idx_embd <- idx(embd)
+  mean(vapply(
+    seq_len(nrow(idx_data)),
+    \(i) length(intersect(idx_data[i, ], idx_embd[i, ])) / k,
+    numeric(1)
+  ))
+}
+
+score_embeddings <- function(embeddings, data, membership) {
+  lapply(embeddings, \(embd) {
+    data.table(
+      global = round(global_preservation(data, embd, membership), 3),
+      local = round(knn_preservation(data, embd), 3)
+    )
+  }) %>%
+    rbindlist(idcol = "method")
+}
+```
+
+The hierarchical generator gives us 16 subclusters in 4 supergroups.
+Subclusters of one supergroup sit close together, the supergroups are
+far apart.
+
+``` r
+
+hierarchical_data <- manifold_synthetic_data(
+  type = "hierarchical",
+  n_samples = 5000L,
+  dim = 50L,
+  parameters = params_hierarchical(n_supergroups = 4L, n_subclusts = 4L)
+)
+
+subgroup <- hierarchical_data$membership$subgroup
+supergroup <- hierarchical_data$membership$supergroup
+```
+
+### Anchor UMAP and anchor t-SNE vs the plain versions
+
+[`anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/anchor_umap.md)
+runs on the ibUMAP optimiser by default,
+[`anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/anchor_tsne.md)
+on the spline FFT. We give the plain versions the same ones, so the
+extra term is what differs. For t-SNE there is also the learning rate:
+[`anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/anchor_tsne.md)
+picks a higher one if you leave it at `NULL`.
+
+``` r
+
+embeddings <- list(
+  UMAP = umap(
+    data = hierarchical_data$data,
+    umap_params = params_umap(optimiser = "ibumap"),
+    seed = 42L,
+    .verbose = FALSE
+  ),
+  `anchor UMAP` = anchor_umap(
+    data = hierarchical_data$data,
+    seed = 42L,
+    .verbose = FALSE
+  ),
+  `t-SNE` = tsne(
+    data = hierarchical_data$data,
+    approx_type = "fft_spline",
+    seed = 42L,
+    .verbose = FALSE
+  ),
+  `anchor t-SNE` = anchor_tsne(
+    data = hierarchical_data$data,
+    seed = 42L,
+    .verbose = FALSE
+  )
+)
+```
+
+``` r
+
+anchor_df <- lapply(embeddings, \(embd) {
+  data.table(
+    dim1 = embd[, 1],
+    dim2 = embd[, 2],
+    supergroup = as.factor(supergroup)
+  )
+}) %>%
+  rbindlist(idcol = "method") %>%
+  .[, method := factor(method, levels = names(embeddings))]
+
+ggplot(data = anchor_df, mapping = aes(x = dim1, y = dim2)) +
+  geom_point(mapping = aes(colour = supergroup), size = 0.5, alpha = 0.5) +
+  facet_wrap(~method, scales = "free") +
+  theme_bw() +
+  xlab("Dim 1") +
+  ylab("Dim 2") +
+  ggtitle("Hierarchical data, coloured by supergroup")
+```
+
+![](density_preserving_files/figure-html/anchor%20embeddings%20plot-1.png)
+
+``` r
+
+score_embeddings(embeddings, hierarchical_data$data, subgroup)
+#>          method global local
+#>          <char>  <num> <num>
+#> 1:         UMAP  0.596 0.108
+#> 2:  anchor UMAP  0.964 0.103
+#> 3:        t-SNE  0.529 0.235
+#> 4: anchor t-SNE  0.934 0.227
+```
+
+The global score goes from 0.6 to 0.96 for UMAP and from 0.53 to 0.93
+for t-SNE. The price is about a hundredth in the local score for either.
+Worth it.
+
+### Tuning the weight
+
+More weight, more global structure, and at some point you pay for it
+locally. Both sweeps reuse one kNN graph.
+[`anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/anchor_umap.md)
+cuts it to its own `k` and warns on stderr, same as
+[`umap()`](https://bixverse.github.io/manifoldsR/reference/umap.md).
+
+``` r
+
+knn_hierarchical <- generate_knn_graph(
+  data = hierarchical_data$data,
+  k = 90L,
+  knn_method = "kmknn",
+  .verbose = FALSE
+)
+
+sweep_tsne <- lapply(c(0, 0.001, 0.01, 0.1, 1), \(w) {
+  anchor_tsne(
+    data = hierarchical_data$data,
+    knn = knn_hierarchical,
+    anchor_params = params_anchor_tsne(weight = w),
+    seed = 42L,
+    .verbose = FALSE
+  )
+}) %>%
+  `names<-`(sprintf("anchor t-SNE, weight = %s", c(0, 0.001, 0.01, 0.1, 1)))
+
+sweep_umap <- lapply(c(0, 0.02, 0.2, 1, 5), \(w) {
+  anchor_umap(
+    data = hierarchical_data$data,
+    knn = knn_hierarchical,
+    anchor_params = params_anchor_umap(weight = w),
+    seed = 42L,
+    .verbose = FALSE
+  )
+}) %>%
+  `names<-`(sprintf("anchor UMAP, weight = %s", c(0, 0.02, 0.2, 1, 5)))
+
+score_embeddings(
+  c(sweep_tsne, sweep_umap),
+  hierarchical_data$data,
+  subgroup
+)
+#>                           method global local
+#>                           <char>  <num> <num>
+#>  1:     anchor t-SNE, weight = 0  0.479 0.235
+#>  2: anchor t-SNE, weight = 0.001  0.628 0.235
+#>  3:  anchor t-SNE, weight = 0.01  0.934 0.227
+#>  4:   anchor t-SNE, weight = 0.1  0.980 0.208
+#>  5:     anchor t-SNE, weight = 1  0.985 0.158
+#>  6:      anchor UMAP, weight = 0  0.595 0.109
+#>  7:   anchor UMAP, weight = 0.02  0.815 0.107
+#>  8:    anchor UMAP, weight = 0.2  0.964 0.105
+#>  9:      anchor UMAP, weight = 1  0.984 0.081
+#> 10:      anchor UMAP, weight = 5  0.985 0.087
+```
+
+The defaults sit about where you want them. Ten times more weight on
+anchor t-SNE buys another 0.05 of global score, a hundred times more
+costs a third of the neighbours. Anchor UMAP starts to lose neighbours
+at `1`. That is one synthetic data set, so sweep on your own data.
+
+### What the anchor methods do not do
+
+**Batch effects.** The term measures distances in whatever you hand in.
+A batch effect in there ends up in the arrangement, so correct for it
+first.
+
+**Density.** Global distances and local density are two different
+things. Same hierarchical data, scored on the local radii from the first
+half:
+
+``` r
+
+hierarchical_radii <- local_radii(hierarchical_data$data)
+
+densmap_hierarchical <- densmap(
+  data = hierarchical_data$data,
+  seed = 42L,
+  .verbose = FALSE
+)
+
+c(embeddings, list(densMAP = densmap_hierarchical)) %>%
+  lapply(\(embd) {
+    data.table(
+      density = dens_cor(embd, radii = hierarchical_radii),
+      global = round(
+        global_preservation(hierarchical_data$data, embd, subgroup),
+        3
+      )
+    )
+  }) %>%
+  rbindlist(idcol = "method")
+#>          method density global
+#>          <char>   <num>  <num>
+#> 1:         UMAP   0.056  0.596
+#> 2:  anchor UMAP   0.054  0.964
+#> 3:        t-SNE   0.600  0.529
+#> 4: anchor t-SNE   0.614  0.934
+#> 5:      densMAP   0.935  0.617
+```
+
+The global term leaves the density score where the plain method had it:
+next to nothing for UMAP, 0.6 for t-SNE on this data. densMAP is the
+other way round, great on density and no better than plain UMAP on the
+global layout. Pick the one that matches your question.
+
+Both are two-dimensional only.
+[`anchor_tsne()`](https://bixverse.github.io/manifoldsR/reference/anchor_tsne.md)
+takes the three FFT approximations,
+[`anchor_umap()`](https://bixverse.github.io/manifoldsR/reference/anchor_umap.md)
+the `"ibumap"`, `"ibumap_moments"` and `"adam_parallel"` optimisers.
+
+## Where to go next
 
 The obvious extension is exposing the local radii themselves rather than
 recomputing a proxy in R, so you could colour by what the optimiser

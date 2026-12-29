@@ -17,11 +17,11 @@ ForceAtlas2 (Jacomy et al., 2014)
 [doi:10.48550/arXiv.2412.15426](https://doi.org/10.48550/arXiv.2412.15426)
 , NCVis (Artemenkov and Panov, 2020)
 [doi:10.1145/3366423.3380061](https://doi.org/10.1145/3366423.3380061) ,
-DREAMS and diffusion maps. Also generates approximate nearest neighbour
-graphs that every method can reuse, plus EVoC, k-means and e-means
-(Bessa et al., 2026)
-[arXiv:2611.09501](https://arxiv.org/abs/2611.09501) clustering.
-Multi-threaded via 'Rayon'.
+DREAMS, anchor UMAP, anchor t-SNE and diffusion maps. Also generates
+approximate nearest neighbour graphs that every method can reuse, plus
+EVoC, k-means and e-means (Bessa et al., 2026)
+[doi:10.48550/arXiv.2611.09501](https://doi.org/10.48550/arXiv.2611.09501)
+clustering. Multi-threaded via 'Rayon'.
 
 ## See also
 

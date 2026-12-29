@@ -19,6 +19,7 @@
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Using diffusion maps">
 <meta property="og:image" content="https://bixverse.github.io/manifoldsR/logo.png">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/bixverse/.github@2/profile/assets/bixverse-icon-light.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -28,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">manifoldsR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.8.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +47,7 @@
 <li><a class="dropdown-item" href="../articles/knn_searches.html">Nearest neighbour searches</a></li>
     <li><a class="dropdown-item" href="../articles/umap.html">Using UMAP</a></li>
     <li><a class="dropdown-item" href="../articles/tsne.html">Using t-SNE</a></li>
-    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density-preserving embeddings</a></li>
+    <li><a class="dropdown-item" href="../articles/density_preserving.html">Density- and distance-preserving embeddings</a></li>
     <li><a class="dropdown-item" href="../articles/dreams.html">DREAMS</a></li>
     <li><a class="dropdown-item" href="../articles/phate.html">Using PHATE</a></li>
     <li><a class="dropdown-item" href="../articles/pacmap.html">Using PaCMAP</a></li>
@@ -80,7 +81,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using diffusion maps</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-12-22</p>
+      <p class="date">2026-12-29</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bixverse/manifoldsR/blob/main/vignettes/articles/diffusion_map.qmd" class="external-link"><code>vignettes/articles/diffusion_map.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -449,9 +450,9 @@
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;        expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;     destiny 9740.658 9740.658 9740.658 9740.658 9740.658 9740.658     1</span></span>
-<span><span class="co">#&gt;  manifoldsR  213.244  213.244  213.244  213.244  213.244  213.244     1</span></span></code></pre></div>
+<span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
+<span><span class="co">#&gt;     destiny 9775.2946 9775.2946 9775.2946 9775.2946 9775.2946 9775.2946     1</span></span>
+<span><span class="co">#&gt;  manifoldsR  184.0528  184.0528  184.0528  184.0528  184.0528  184.0528     1</span></span></code></pre></div>
 </div>
 <p>As elsewhere in <code>manifoldsR</code>, the whole pipeline (kNN, kernel, choosing t, eigendecomposition) stays inside Rust.</p>
 </section><section class="level3"><h4 id="full-operator-vs-landmarks">Full operator vs landmarks<a class="anchor" aria-label="anchor" href="#full-operator-vs-landmarks"></a>
@@ -493,9 +494,9 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;                expr       min        lq      mean    median        uq       max</span></span>
-<span><span class="co">#&gt;       full_operator  463.6057  463.6057  463.6057  463.6057  463.6057  463.6057</span></span>
-<span><span class="co">#&gt;  landmarks_spectral 1384.5670 1384.5670 1384.5670 1384.5670 1384.5670 1384.5670</span></span>
-<span><span class="co">#&gt;    landmarks_random  772.2238  772.2238  772.2238  772.2238  772.2238  772.2238</span></span>
+<span><span class="co">#&gt;       full_operator  438.5996  438.5996  438.5996  438.5996  438.5996  438.5996</span></span>
+<span><span class="co">#&gt;  landmarks_spectral 1296.1756 1296.1756 1296.1756 1296.1756 1296.1756 1296.1756</span></span>
+<span><span class="co">#&gt;    landmarks_random  729.0633  729.0633  729.0633  729.0633  729.0633  729.0633</span></span>
 <span><span class="co">#&gt;  neval</span></span>
 <span><span class="co">#&gt;      1</span></span>
 <span><span class="co">#&gt;      1</span></span>
