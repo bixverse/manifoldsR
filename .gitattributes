@@ -1,0 +1,3 @@
+# keep rendered vignettes and site styling out of the GitHub language stats
+vignettes/_freeze/** linguist-generated
+pkgdown/** linguist-documentation
