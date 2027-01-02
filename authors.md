@@ -15,14 +15,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/bixverse/manifoldsR/blob/main/DESCRIPTION)
 
-Lueg G, Neilson G (2026). *manifoldsR: Fast Low-Dimensional Embeddings
+Lueg G, Neilson G (2027). *manifoldsR: Fast Low-Dimensional Embeddings
 and Clustering via 'Rust'*. R package version 0.9.0,
 <https://bixverse.github.io/manifoldsR/>.
 
     @Manual{,
       title = {manifoldsR: Fast Low-Dimensional Embeddings and Clustering via 'Rust'},
       author = {Gregor Lueg and Grant Neilson},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.9.0},
       url = {https://bixverse.github.io/manifoldsR/},
     }
